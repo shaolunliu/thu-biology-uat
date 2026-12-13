@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><style>
-@keyframes a-swim{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-3px)}}
-@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes a-swim{0%,100%{transform:translate(0, 0)}50%{transform:translate(12px, -7.5px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.125)}}
 @keyframes a-flow16{to{stroke-dashoffset:-32}}
 @media (prefers-reduced-motion: no-preference){
-.a-cur{animation:a-flow16 2.5s linear infinite}
-.a-larva{animation:a-swim 5s ease-in-out infinite}
+.a-cur{animation:a-flow16 1.875s linear infinite}
+.a-larva{animation:a-swim 3.75s ease-in-out infinite}
 .a-l1{animation-delay:1s}.a-l2{animation-delay:2s}
-.a-pop{transform-box:fill-box;transform-origin:center;animation:a-pulse 4s ease-in-out infinite}
+.a-pop{transform-box:fill-box;transform-origin:center;animation:a-pulse 3s ease-in-out infinite}
 .a-p1{animation-delay:1s}.a-p2{animation-delay:2s}.a-p3{animation-delay:3s}
 }
 </style>

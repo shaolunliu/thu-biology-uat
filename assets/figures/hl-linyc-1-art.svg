@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><style>
-@keyframes a-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}
-@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes a-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(6.6deg)}75%{transform:rotate(-6.6deg)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.125)}}
 @media (prefers-reduced-motion: no-preference){
-.a-seed{transform-box:fill-box;transform-origin:center;animation:a-pulse 4s ease-in-out infinite}
-.a-tuber{transform-box:fill-box;transform-origin:center;animation:a-pulse 5s ease-in-out infinite}
-.a-flower{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 5s ease-in-out infinite}
+.a-seed{transform-box:fill-box;transform-origin:center;animation:a-pulse 3s ease-in-out infinite}
+.a-tuber{transform-box:fill-box;transform-origin:center;animation:a-pulse 3.75s ease-in-out infinite}
+.a-flower{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 3.75s ease-in-out infinite}
 .a-f1{animation-delay:1s}.a-f2{animation-delay:2s}
 }
 </style>

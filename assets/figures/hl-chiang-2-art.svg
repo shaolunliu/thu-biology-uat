@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><style>
-@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes a-drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(3px,-3px) rotate(5deg)}}
-@keyframes a-scan{0%,100%{transform:translate(0,0)}50%{transform:translate(-5px,3px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.125)}}
+@keyframes a-drift{0%,100%{transform:translate(0, 0) rotate(0)}50%{transform:translate(7.5px, -7.5px) rotate(11deg)}}
+@keyframes a-scan{0%,100%{transform:translate(0, 0)}50%{transform:translate(-12px, 7.5px)}}
 @media (prefers-reduced-motion: no-preference){
-.a-lens{animation:a-scan 6s ease-in-out infinite}
-.a-mp{transform-box:fill-box;transform-origin:center;animation:a-drift 5s ease-in-out infinite}
+.a-lens{animation:a-scan 4.5s ease-in-out infinite}
+.a-mp{transform-box:fill-box;transform-origin:center;animation:a-drift 3.75s ease-in-out infinite}
 .a-q1{animation-delay:1s}.a-q2{animation-delay:2s}.a-q3{animation-delay:3s}.a-q4{animation-delay:4s}
-.a-shield{transform-box:fill-box;transform-origin:center;animation:a-pulse 4s ease-in-out infinite}
+.a-shield{transform-box:fill-box;transform-origin:center;animation:a-pulse 3s ease-in-out infinite}
 }
 </style>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><style>
-@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes a-swim{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-3px)}}
-@keyframes a-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(3deg)}75%{transform:rotate(-3deg)}}
+@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes a-swim{0%,100%{transform:translate(0, 0)}50%{transform:translate(12px, -7.5px)}}
+@keyframes a-sway{0%,100%{transform:rotate(0)}25%{transform:rotate(6.6deg)}75%{transform:rotate(-6.6deg)}}
 @keyframes a-flow9{to{stroke-dashoffset:-18}}
 @media (prefers-reduced-motion: no-preference){
-.a-urchin{animation:a-bob 4s ease-in-out infinite}
-.a-turtle{animation:a-swim 6s ease-in-out infinite}
-.a-gra{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 5s ease-in-out infinite}
+.a-urchin{animation:a-bob 3s ease-in-out infinite}
+.a-turtle{animation:a-swim 4.5s ease-in-out infinite}
+.a-gra{transform-box:fill-box;transform-origin:50% 100%;animation:a-sway 3.75s ease-in-out infinite}
 .a-gra.a-d1{animation-delay:1.2s}
-.a-flow{animation:a-flow9 2s linear infinite}
+.a-flow{animation:a-flow9 1.5s linear infinite}
 }
 </style>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>

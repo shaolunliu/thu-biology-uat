@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
-<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-@keyframes a-fade{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes a-drift{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(-4px);opacity:.5}}
-@keyframes a-down{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-@media (prefers-reduced-motion: no-preference){.a-fly{animation:a-bob 4s ease-in-out infinite}.a-d1{animation-delay:.8s}.a-wave{animation:a-drift 3s ease-in-out infinite}.a-w1{animation-delay:.4s}.a-w2{animation-delay:.8s}.a-step{animation:a-down 3s ease-in-out infinite}.a-s1{animation-delay:.6s}.a-s2{animation-delay:1.2s}}
+<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7.5px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.125)}}
+@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7.5px)}}
+@keyframes a-fade{0%,100%{opacity:1}50%{opacity:0.35}}
+@keyframes a-drift{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(-10px);opacity:0.35}}
+@keyframes a-down{0%,100%{transform:translateY(0)}50%{transform:translateY(7.5px)}}
+@media (prefers-reduced-motion: no-preference){.a-fly{animation:a-bob 3s ease-in-out infinite}.a-d1{animation-delay:.8s}.a-wave{animation:a-drift 2.25s ease-in-out infinite}.a-w1{animation-delay:.4s}.a-w2{animation-delay:.8s}.a-step{animation:a-down 2.25s ease-in-out infinite}.a-s1{animation-delay:.6s}.a-s2{animation-delay:1.2s}}
 </style>
 <defs>
 <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>

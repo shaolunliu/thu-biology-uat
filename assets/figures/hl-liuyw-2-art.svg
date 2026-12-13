@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
-<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-@keyframes a-fade{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes a-swimk{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
-@keyframes a-wobble{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
-@media (prefers-reduced-motion: no-preference){.a-swim{animation:a-swimk 2.4s ease-in-out infinite}.a-trail{animation:a-fade 2.4s ease-in-out infinite}.a-weak{transform-box:fill-box;transform-origin:center;animation:a-wobble 7s ease-in-out infinite}}
+<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7.5px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.125)}}
+@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7.5px)}}
+@keyframes a-fade{0%,100%{opacity:1}50%{opacity:0.35}}
+@keyframes a-swimk{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@keyframes a-wobble{0%,100%{transform:rotate(0)}50%{transform:rotate(-4.4deg)}}
+@media (prefers-reduced-motion: no-preference){.a-swim{animation:a-swimk 1.8s ease-in-out infinite}.a-trail{animation:a-fade 1.8s ease-in-out infinite}.a-weak{transform-box:fill-box;transform-origin:center;animation:a-wobble 5.25s ease-in-out infinite}}
 </style>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>
 <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>

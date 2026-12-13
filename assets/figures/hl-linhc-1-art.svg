@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><style>
-@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes a-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
-@keyframes a-glow{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes a-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-11deg)}}
+@keyframes a-glow{0%,100%{opacity:1}50%{opacity:0.35}}
 @media (prefers-reduced-motion: no-preference){
-.a-food{animation:a-bob 4s ease-in-out infinite}
-.a-claw{transform-box:fill-box;transform-origin:0% 100%;animation:a-wave 3s ease-in-out infinite}
-.a-uv{animation:a-glow 3s ease-in-out infinite}
+.a-food{animation:a-bob 3s ease-in-out infinite}
+.a-claw{transform-box:fill-box;transform-origin:0% 100%;animation:a-wave 2.25s ease-in-out infinite}
+.a-uv{animation:a-glow 2.25s ease-in-out infinite}
 }
 </style>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>

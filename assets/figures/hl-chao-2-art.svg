@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
-<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-@keyframes a-fade{0%,100%{opacity:1}50%{opacity:.55}}
-@keyframes a-fakgo{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,4px)}}
-@keyframes a-grip{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@media (prefers-reduced-motion: no-preference){.a-fak{animation:a-fakgo 3s ease-in-out infinite}.a-foot{transform-box:fill-box;transform-origin:center;animation:a-grip 3s ease-in-out infinite}.a-f1{animation-delay:.5s}.a-f2{animation-delay:1s}.a-trail{animation:a-fade 3s ease-in-out infinite}.a-arr{animation:a-nudge 3s ease-in-out infinite}}
+<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7.5px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.125)}}
+@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7.5px)}}
+@keyframes a-fade{0%,100%{opacity:1}50%{opacity:0.35}}
+@keyframes a-fakgo{0%,100%{transform:translate(0, 0)}50%{transform:translate(7.5px, 10px)}}
+@keyframes a-grip{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@media (prefers-reduced-motion: no-preference){.a-fak{animation:a-fakgo 2.25s ease-in-out infinite}.a-foot{transform-box:fill-box;transform-origin:center;animation:a-grip 2.25s ease-in-out infinite}.a-f1{animation-delay:.5s}.a-f2{animation-delay:1s}.a-trail{animation:a-fade 2.25s ease-in-out infinite}.a-arr{animation:a-nudge 2.25s ease-in-out infinite}}
 </style>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>
 <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>

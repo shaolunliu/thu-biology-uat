@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif"><style>
-@keyframes a-side{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes a-side{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
 @keyframes a-flow8{to{stroke-dashoffset:-16}}
 @media (prefers-reduced-motion: no-preference){
 .a-drip{animation:a-flow8 1.5s linear infinite}
-.a-swimmer{animation:a-side 4s ease-in-out infinite}
+.a-swimmer{animation:a-side 3s ease-in-out infinite}
 .a-m1{animation-delay:1s}.a-m2{animation-delay:.5s}.a-m3{animation-delay:1.5s}
-.a-case{animation:a-side 7s ease-in-out infinite}
+.a-case{animation:a-side 5.25s ease-in-out infinite}
 .a-k1{animation-delay:2s}
 }
 </style>
