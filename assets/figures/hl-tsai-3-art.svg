@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes a-fade{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes a-drift{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(-4px);opacity:.5}}
+@keyframes a-down{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion: no-preference){.a-fly{animation:a-bob 4s ease-in-out infinite}.a-d1{animation-delay:.8s}.a-wave{animation:a-drift 3s ease-in-out infinite}.a-w1{animation-delay:.4s}.a-w2{animation-delay:.8s}.a-step{animation:a-down 3s ease-in-out infinite}.a-s1{animation-delay:.6s}.a-s2{animation-delay:1.2s}}
+</style>
 <defs>
 <marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>
 <g id="fly3" stroke="#1d2320" stroke-width="2">
@@ -17,10 +25,10 @@
 
 <!-- 左：正常 -->
 <text x="160" y="76" font-size="22" font-weight="700" text-anchor="middle" fill="#0072B2">正常雄果蠅</text>
-<use href="#fly3" transform="translate(80 190) scale(0.95)"/>
-<use href="#fly3" transform="translate(240 190) scale(0.95)"/>
+<g class="a-fly"><use href="#fly3" transform="translate(80 190) scale(0.95)"/></g>
+<g class="a-fly a-d1"><use href="#fly3" transform="translate(240 190) scale(0.95)"/></g>
 <g fill="none" stroke="#009E73" stroke-width="3" stroke-linecap="round">
-<path d="M190 150 q-8 10 0 20"/><path d="M174 144 q-12 16 0 32"/><path d="M158 138 q-16 22 0 44"/>
+<g class="a-wave a-w0"><path d="M190 150 q-8 10 0 20"/></g><g class="a-wave a-w1"><path d="M174 144 q-12 16 0 32"/></g><g class="a-wave a-w2"><path d="M158 138 q-16 22 0 44"/></g>
 </g>
 <text x="174" y="122" font-size="17" text-anchor="middle" fill="#00704f">cVA 氣味</text>
 <text x="160" y="288" font-size="20" font-weight="700" text-anchor="middle" fill="#1d2320">聞到 cVA</text>
@@ -36,9 +44,9 @@
 <rect x="350" y="222" width="260" height="40" rx="8" fill="#fff" stroke="#1d2320" stroke-width="2"/>
 <text x="480" y="249">Or67d 嗅覺神經變遲鈍</text>
 </g>
-<path d="M480 134 L480 154" stroke="#1d2320" stroke-width="3" marker-end="url(#ar3)"/>
-<path d="M480 198 L480 218" stroke="#1d2320" stroke-width="3" marker-end="url(#ar3)"/>
-<path d="M480 262 L480 282" stroke="#1d2320" stroke-width="3" marker-end="url(#ar3)"/>
+<g class="a-step a-s0"><path d="M480 134 L480 154" stroke="#1d2320" stroke-width="3" marker-end="url(#ar3)"/></g>
+<g class="a-step a-s1"><path d="M480 198 L480 218" stroke="#1d2320" stroke-width="3" marker-end="url(#ar3)"/></g>
+<g class="a-step a-s2"><path d="M480 262 L480 282" stroke="#1d2320" stroke-width="3" marker-end="url(#ar3)"/></g>
 <text x="480" y="306" font-size="20" font-weight="700" text-anchor="middle" fill="#1d2320">聞不到 cVA</text>
 <text x="480" y="334" font-size="20" font-weight="700" text-anchor="middle" fill="#1d2320">向雄果蠅求偶</text>
 </svg>

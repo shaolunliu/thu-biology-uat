@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<style>@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes a-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes a-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes a-fade{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes a-mflow{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion: no-preference){.a-tf{transform-box:fill-box;transform-origin:center;animation:a-pulse 3s ease-in-out infinite}.a-d1{animation-delay:.4s}.a-mrna path{animation:a-mflow 2s linear infinite}.a-ca{animation:a-bob 4s ease-in-out infinite}.a-c1{animation-delay:.7s}.a-c2{animation-delay:1.4s}}
+</style>
 <defs>
   <g id="ca8"><polygon points="0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5" fill="#009E73" stroke="#1d2320" stroke-width="2"/></g>
   <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker>
@@ -17,14 +24,14 @@
 <rect x="218" y="210" width="86" height="40" rx="8" fill="#fff" stroke="#009E73" stroke-width="3"/>
 <text x="261" y="237" text-anchor="middle" font-size="18" font-weight="700" fill="#1d2320">CA8 基因</text>
 <!-- p53 + Sp1 hugging on DNA -->
-<path d="M96 214 c-8 -38 20 -60 46 -52 c22 8 26 40 14 54 Z" fill="#0072B2" stroke="#1d2320" stroke-width="2"/>
+<g class="a-tf"><path d="M96 214 c-8 -38 20 -60 46 -52 c22 8 26 40 14 54 Z" fill="#0072B2" stroke="#1d2320" stroke-width="2"/></g>
 <text x="124" y="198" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">p53</text>
-<path d="M152 216 c-6 -34 14 -56 38 -50 c24 6 26 38 12 52 Z" fill="#E69F00" stroke="#1d2320" stroke-width="2"/>
+<g class="a-tf a-d1"><path d="M152 216 c-6 -34 14 -56 38 -50 c24 6 26 38 12 52 Z" fill="#E69F00" stroke="#1d2320" stroke-width="2"/></g>
 <text x="178" y="200" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2320">Sp1</text>
 <text x="150" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#1d2320">手牽手 ↓</text>
 <!-- mRNA out to cytoplasm, CA8 enzymes -->
-<path d="M282 208 C296 176 312 150 330 130" fill="none" stroke="#1d2320" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#ar)"/>
-<use href="#ca8" x="252" y="86"/><use href="#ca8" x="292" y="94"/><use href="#ca8" x="346" y="128"/><use href="#ca8" x="352" y="176"/><use href="#ca8" x="344" y="226"/><use href="#ca8" x="96" y="118"/>
+<g class="a-mrna"><path d="M282 208 C296 176 312 150 330 130" fill="none" stroke="#1d2320" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#ar)"/></g>
+<g class="a-ca a-c0"><use href="#ca8" x="252" y="86"/></g><g class="a-ca a-c1"><use href="#ca8" x="292" y="94"/></g><g class="a-ca a-c2"><use href="#ca8" x="346" y="128"/></g><g class="a-ca a-c0"><use href="#ca8" x="352" y="176"/></g><g class="a-ca a-c1"><use href="#ca8" x="344" y="226"/></g><g class="a-ca a-c2"><use href="#ca8" x="96" y="118"/></g>
 <text x="196" y="316" text-anchor="middle" font-size="21" font-weight="700" fill="#1d2320">CA8 很多 ▲</text>
 <!-- arrow to knockdown panel -->
 <path d="M390 196 H432" stroke="#1d2320" stroke-width="5" marker-end="url(#ar)"/>
@@ -36,6 +43,6 @@
 <path d="M486 214 c-6 -28 14 -44 34 -38 c16 6 18 28 10 38 Z" fill="none" stroke="#52605a" stroke-width="2.5" stroke-dasharray="5 4"/>
 <text x="508" y="203" text-anchor="middle" font-size="16" font-weight="700" fill="#52605a">p53</text>
 <text x="548" y="184" font-size="26" font-weight="700" fill="#D55E00">✕</text>
-<use href="#ca8" x="574" y="132"/>
+<g class="a-ca a-c0"><use href="#ca8" x="574" y="132"/></g>
 <text x="532" y="320" text-anchor="middle" font-size="21" font-weight="700" fill="#1d2320">CA8 變少 ▼</text>
 </svg>
