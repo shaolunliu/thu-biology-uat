@@ -847,7 +847,7 @@ def page_faculty_detail(p):
     if p.get("lab_photos"):  # 照片取自系上各年度月曆
         figs = "".join(
             f'<figure><img src="assets/img/lab/{e(x["file"])}" alt="{e(x["caption"])}" loading="lazy">'
-            f'<figcaption>{e(x["caption"])}<span class="g-credit">{e(x["credit"])}｜{e(x["year"])} 系曆</span></figcaption></figure>'
+            f'<figcaption>{e(x["caption"])}<span class="g-credit">{e(x["credit"])}{("｜" + e(x["year"]) + " 系曆") if x.get("year") else ""}</span></figcaption></figure>'
             for x in p["lab_photos"])
         lab = f'<section id="lab-photos"><h2>實驗室剪影</h2><div class="lab-photos">{figs}</div></section>'
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
