@@ -476,6 +476,18 @@
               "src": "assets/img/story/tmp-hare.jpg",
               "caption": "臺灣野兔是臺中都會公園與大肚臺地常見的原生哺乳動物。",
               "credit": "林宜靜老師實驗室 提供"
+            },
+            {
+              "video": "assets/video/news-20261214-1-hare-1.mp4",
+              "src": "assets/video/news-20261214-1-hare-1.jpg",
+              "caption": "自動相機影片：臺灣野兔在林下停留後跳開。",
+              "credit": "林宜靜老師實驗室 提供"
+            },
+            {
+              "video": "assets/video/news-20261214-1-hare-2.mp4",
+              "src": "assets/video/news-20261214-1-hare-2.jpg",
+              "caption": "自動相機影片：臺灣野兔從鏡頭前走過。",
+              "credit": "林宜靜老師實驗室 提供"
             }
           ]
         }
@@ -484,6 +496,13 @@
         {
           "label": "林宜靜老師的研究與近期論文",
           "url": "faculty-yi-ching-lin.html"
+        }
+      ],
+      "files": [
+        {
+          "id": "paper-20261214-yi-ching-lin",
+          "label": "論文全文：白鼻心與臺灣野兔於臺中都會公園的棲地利用",
+          "ext": ".pdf"
         }
       ]
     },

@@ -780,7 +780,9 @@ def page_news_detail(item):
             paras += f"<p>{e(x)}</p>"
             continue
         figs = "".join(
-            f'<figure><img src="{e(f["src"])}" alt="{e(f["caption"])}" loading="lazy"><figcaption>{e(f["caption"])}'
+            (f'<figure><video src="{e(f["video"])}" poster="{e(f["src"])}" controls muted playsinline preload="none" aria-label="{e(f["caption"])}"></video>'
+             if f.get("video") else f'<figure><img src="{e(f["src"])}" alt="{e(f["caption"])}" loading="lazy">')
+            + f'<figcaption>{e(f["caption"])}'
             + (f'<span class="g-credit">{e(f["credit"])}</span>' if f.get("credit") else "") + "</figcaption></figure>"
             for f in x.get("figs", []))
         paras += (f'<section class="story-sec"><h2>{e(x["h"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in x.get("p", []))
@@ -792,7 +794,8 @@ def page_news_detail(item):
 
 def pub_li(i, who=None):
     doi = i.get("doi")
-    t = (f'<a href="https://doi.org/{e(doi)}" target="_blank" rel="noopener">{rich(i["title"])}</a>' if doi else rich(i["title"]))
+    url = f"https://doi.org/{doi}" if doi else i.get("url")
+    t = (f'<a href="{e(url)}" target="_blank" rel="noopener">{rich(i["title"])}</a>' if url else rich(i["title"]))
     w = f'<span class="p-who">{who}</span>' if who else ""
     return f'<li class="pub">{w}<span class="p-title">{t}</span><span class="p-meta"><em>{e(i.get("journal", ""))}</em> {e(i.get("year", ""))}</span></li>'
 
