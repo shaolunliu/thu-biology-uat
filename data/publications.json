@@ -1,6 +1,6 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
   "by_teacher": {
     "yu-chen-tsai": [
@@ -457,6 +457,13 @@
     "colin-kuo-chang-wen": [
       {
         "year": 2026,
+        "date": "2026-12-01",
+        "title": "Gene flow and genetic retention in an endangered living fossil across a degraded strait seascape",
+        "journal": "iScience",
+        "doi": "10.1016/j.isci.2026.118360"
+      },
+      {
+        "year": 2026,
         "date": "2026-08-01",
         "title": "Status, habitat use, and gear-specific conservation of threatened seahorses: The first integrated assessment in Taiwan",
         "journal": "Biological Conservation",
@@ -517,13 +524,6 @@
         "title": "Directed conservation of the world’s reef sharks and rays",
         "journal": "Nature Ecology & Evolution",
         "doi": "10.1038/s41559-024-02386-9"
-      },
-      {
-        "year": 2023,
-        "date": "2023-08-01",
-        "title": "Acute noise is harmful on the anti-predator behaviour of commercially important juvenile coral reef fishes",
-        "journal": "Behavioural Processes",
-        "doi": "10.1016/j.beproc.2023.104908"
       }
     ],
     "chung-te-chang": [
