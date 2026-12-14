@@ -350,7 +350,15 @@
         ],
         "tunghai_only": true,
         "exclude_doi": [],
-        "extra": []
+        "extra": [
+          {
+            "year": 2026,
+            "date": "",
+            "title": "白鼻心與臺灣野兔於臺中都會公園的棲地利用",
+            "journal": "國家公園學報",
+            "doi": ""
+          }
+        ]
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8982b0b84eb639c282e0b6859a366335.jpg.w500_h375.jpg",
       "lab_photos": [
