@@ -545,6 +545,7 @@ def page_index():
   <div><p class="eyebrow">Department of Life Science · Tunghai University</p>
   <h1>{e(SITE['hero_title'])}<span class="h1-sub">{e(SITE['tagline'])}</span></h1><p class="hero-text">{e(SITE['hero_intro'])}</p>
   <p class="hero-cta"><a class="btn" href="{href('admissions')}">招生資訊</a>
+  <a class="btn btn-ghost" href="{href('admissions-highschool')}">高中生專區</a>
   <a class="btn btn-ghost" href="{e(SITE['quick_links'][1]['url'])}" target="_blank" rel="noopener">線上參觀系館</a></p></div>
 </div></section>
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>
