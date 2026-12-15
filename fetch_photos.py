@@ -86,7 +86,7 @@ def fetch_files():
             with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read()
             if len(data) < 1000 or data[:15].lower().startswith(b"<!doctype") or data[:6].lower() == b"<html>":
-                return f"! {f['label']}: 下載內容不是檔案"
+                return f"! {f['label']}: 下載內容不是檔案（{len(data)} bytes，{r.headers.get_content_type()}，開頭 {data[:80]!r}）"
             out.write_bytes(data)
             return f"✓ {f['label']} → {out.relative_to(ROOT)}（{len(data) // 1024} KB，{time.time() - t0:.0f} 秒）"
         except Exception as ex:
