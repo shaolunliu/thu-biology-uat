@@ -56,6 +56,7 @@
 - 結果寫入 `data/publications.json`（不要手改）與 `publications_report.md`（本週新增清單，給系辦檢查）。
 - 目前的 ORCID／OpenAlex 編號是依姓名比對取得，**請各老師確認**；同名作者或合併錯誤的資料庫檔案會造成誤收，處理方式是加 `exclude_doi` 或改填正確的 ORCID。
 - 建議請每位老師維護自己的 ORCID 公開著作清單，這是最準確的來源。
+- 老師提供 Google Scholar 個人頁時，填在 `scholar.google_scholar`，個人頁的「Google Scholar 搜尋」會換成她／他的個人頁連結（不影響論文自動更新）。
 
 ## SEO 注意事項
 

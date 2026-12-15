@@ -843,7 +843,10 @@ def page_faculty_detail(p):
         links.append({"label": "實驗室網站", "url": p["website"]})
     if sch.get("orcid"):
         links.append({"label": "ORCID", "url": f"https://orcid.org/{sch['orcid']}"})
-    links.append({"label": "Google Scholar 搜尋", "url": "https://scholar.google.com/scholar?q=" + p["name_en"].replace(" ", "+") + "+Tunghai"})
+    if sch.get("google_scholar"):
+        links.append({"label": "Google Scholar", "url": sch["google_scholar"]})
+    else:
+        links.append({"label": "Google Scholar 搜尋", "url": "https://scholar.google.com/scholar?q=" + p["name_en"].replace(" ", "+") + "+Tunghai"})
     tags = "".join(f"<li>{e(t)}</li>" for t in p.get("expertise", []))
     photo = avatar(p, "avatar-lg")
     lab = ""
