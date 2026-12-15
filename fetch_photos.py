@@ -10,7 +10,9 @@ import json
 import shutil
 import subprocess
 import sys
+import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -67,26 +69,33 @@ def fetch_files():
         items += json.loads(lf.read_text(encoding="utf-8")).get("files", [])
     d = ROOT / "assets/files"
     d.mkdir(parents=True, exist_ok=True)
-    seen = set()
+    seen, todo = set(), []
     for f in items:
         if f["id"] in seen:
             continue
         seen.add(f["id"])
         out = d / (f["id"] + f.get("ext", ".pdf"))
-        if out.exists() or not f.get("file_source"):
-            continue
+        if not out.exists() and f.get("file_source"):
+            todo.append((f, out))
+
+    def one(job):
+        f, out = job
+        t0 = time.time()
         try:
             req = urllib.request.Request(f["file_source"], headers={"User-Agent": "THU-Biology-site"})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 data = r.read()
             if len(data) < 1000 or data[:15].lower().startswith(b"<!doctype") or data[:6].lower() == b"<html>":
-                print(f"! {f['label']}: 下載內容不是檔案")
-                continue
+                return f"! {f['label']}: 下載內容不是檔案"
             out.write_bytes(data)
-            print(f"✓ {f['label']} → {out.relative_to(ROOT)}")
+            return f"✓ {f['label']} → {out.relative_to(ROOT)}（{len(data) // 1024} KB，{time.time() - t0:.0f} 秒）"
         except Exception as ex:
-            print(f"! {f['label']}: {ex}")
+            return f"! {f['label']}: {ex}（{time.time() - t0:.0f} 秒）"
 
+    print(f"附件：需下載 {len(todo)} 個", flush=True)
+    with ThreadPoolExecutor(8) as pool:
+        for msg in pool.map(one, todo):
+            print(msg, flush=True)
 
 OLD_SITE = "biology-o.thu.edu.tw"
 
@@ -120,26 +129,30 @@ def main():
         return
     force = "--force" in sys.argv
     IMG.mkdir(parents=True, exist_ok=True)
-    ok = fail = 0
-    for key, url, label in targets():
-        if not url or (existing(key) and not force):
-            continue
+    jobs = [(k, u, l) for k, u, l in targets() if u and (force or not existing(k))]
+
+    def one(job):
+        key, url, label = job
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "THU-Biology-site"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 ctype, data = r.headers.get_content_type(), r.read()
             if ctype not in TYPES or len(data) < 1500:
-                print(f"! {label}: 不是有效圖片（{ctype}, {len(data)} bytes）")
-                fail += 1
-                continue
+                return False, f"! {label}: 不是有效圖片（{ctype}, {len(data)} bytes）"
             for old in existing(key):
                 old.unlink()
             (IMG / (key + TYPES[ctype])).write_bytes(data)
-            ok += 1
-            print(f"✓ {label} → assets/img/{key}{TYPES[ctype]}")
+            return True, f"✓ {label} → assets/img/{key}{TYPES[ctype]}"
         except Exception as ex:
-            fail += 1
-            print(f"! {label}: {ex}")
+            return False, f"! {label}: {ex}"
+
+    ok = fail = 0
+    print(f"照片：需下載 {len(jobs)} 張", flush=True)
+    with ThreadPoolExecutor(8) as pool:
+        for good, msg in pool.map(one, jobs):
+            ok += good
+            fail += not good
+            print(msg, flush=True)
     print(f"完成：下載 {ok} 張，失敗 {fail} 張")
     fetch_files()
     make_previews()

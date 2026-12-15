@@ -44,7 +44,14 @@ jobs:
       - name: Install pdftoppm
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
-      - run: python3 fetch_photos.py
+      - name: Check old site
+        run: |
+          curl -sS -o /dev/null -w "biology-o HTTP %{http_code}, connect %{time_connect}s, total %{time_total}s\n" --max-time 60 https://biology-o.thu.edu.tw/ || echo "::warning::cannot reach biology-o.thu.edu.tw"
+
+      - name: Download photos and files
+        run: python3 -u fetch_photos.py
+        timeout-minutes: 25
+        continue-on-error: true
 
       - name: Keep files moved from the old site in the repo
         run: |
