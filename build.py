@@ -108,10 +108,10 @@ NAV = [
     ("index", "首頁", []),
     ("about", "關於本系", [("chair", "系主任的話"), ("divisions", "兩組特色"), ("giving", "基金捐款")]),
     ("faculty", "師資陣容", [("biomed", "生物醫學組"), ("ecology", "生態暨生物多樣性組"), ("adjunct", "兼任教師"), ("honorary", "榮譽講座教授"), ("retired", "退休教師"), ("memorial", "懷念師長"), ("staff", "行政人員"), ("assistants", "教學助教")]),
+    ("research", "研究成果", [("highlights", "研究亮點"), ("by-faculty", "各實驗室論文"), ("outputs", "學術成果")]),
     ("news", "最新消息", [(c["id"], c["name"]) for c in NEWS["categories"]]),
     ("academics", "課程與修業", [(s["id"], s["title"]) for s in PAGES["academics"]["sections"]]),
     ("admissions", "招生資訊", [(s["id"], s["title"]) for s in PAGES["admissions"]["sections"]]),
-    ("research", "研究成果", [("highlights", "研究亮點"), ("by-faculty", "各實驗室論文"), ("outputs", "學術成果")]),
     ("careers", "實習與就業", []),
     ("contact", "聯絡我們", []),
 ]
