@@ -62,6 +62,9 @@ def fetch_files():
                 items += pg.get("files", [])
     for it in json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))["items"]:
         items += it.get("files", [])
+    lf = ROOT / "data/legacy_files.json"
+    if lf.exists():
+        items += json.loads(lf.read_text(encoding="utf-8")).get("files", [])
     d = ROOT / "assets/files"
     d.mkdir(parents=True, exist_ok=True)
     seen = set()
@@ -74,7 +77,7 @@ def fetch_files():
             continue
         try:
             req = urllib.request.Request(f["file_source"], headers={"User-Agent": "THU-Biology-site"})
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=180) as r:
                 data = r.read()
             if len(data) < 1000 or data[:15].lower().startswith(b"<!doctype") or data[:6].lower() == b"<html>":
                 print(f"! {f['label']}: 下載內容不是檔案")
@@ -85,7 +88,36 @@ def fetch_files():
             print(f"! {f['label']}: {ex}")
 
 
+OLD_SITE = "biology-o.thu.edu.tw"
+
+
+def legacy_downloaded():
+    """從舊站下載到本機的照片與附件（給 GitHub Actions 提交進 repo，讓新站不再依賴舊站）"""
+    out = [p for key, url, _ in targets() if url and OLD_SITE in url for p in existing(key)]
+    items = []
+    p = ROOT / "data/courses.json"
+    if p.exists():
+        items += json.loads(p.read_text(encoding="utf-8")).get("files", [])
+    for name in ("academic_pages", "subpages"):
+        ap = ROOT / "data" / f"{name}.json"
+        if ap.exists():
+            for pg in json.loads(ap.read_text(encoding="utf-8"))["pages"]:
+                items += pg.get("files", [])
+    items += [f for it in json.loads((ROOT / "data/news.json").read_text(encoding="utf-8"))["items"] for f in it.get("files", [])]
+    lf = ROOT / "data/legacy_files.json"
+    if lf.exists():
+        items += json.loads(lf.read_text(encoding="utf-8")).get("files", [])
+    for f in items:
+        q = ROOT / "assets/files" / (f["id"] + f.get("ext", ".pdf"))
+        if OLD_SITE in (f.get("file_source") or "") and q.exists():
+            out.append(q)
+    return sorted({str(x.relative_to(ROOT)) for x in out})
+
+
 def main():
+    if "--list-legacy" in sys.argv:
+        print("\n".join(legacy_downloaded()))
+        return
     force = "--force" in sys.argv
     IMG.mkdir(parents=True, exist_ok=True)
     ok = fail = 0

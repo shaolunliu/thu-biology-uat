@@ -34,14 +34,14 @@
       "label": "招生資訊",
       "page": "admissions",
       "desc": "大學部、碩博士班與國際學生",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/2112b8994d7afd1c95784b823458f6d2.jpg"
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/2112b8994d7afd1c95784b823458f6d2.jpg"
     },
     {
       "id": "ql-tour",
       "label": "線上參觀系館",
       "url": "https://www.youtube.com/watch?v=Bw2QEaj1qu4",
       "desc": "生科系線上導覽影片",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/7bf3675010c3b7f28b7b35a657111ec4.jpg",
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/7bf3675010c3b7f28b7b35a657111ec4.jpg",
       "_照片": "2027 系曆：生命科學系館（卓承亞 攝）"
     },
     {
@@ -50,7 +50,7 @@
       "page": "admissions-highschool",
       "anchor": "biomed-apply",
       "desc": "生物醫學組書審表格與準備重點",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/40d85309ebec684bd2908bb72e37e35a.jpg"
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/40d85309ebec684bd2908bb72e37e35a.jpg"
     },
     {
       "id": "ql-ecology",
@@ -58,7 +58,7 @@
       "page": "admissions-highschool",
       "anchor": "ecology-apply",
       "desc": "生態暨生物多樣性組申請資料與準備重點",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/28dc5490d02fb7147e34eaae386689d1.jpg"
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/28dc5490d02fb7147e34eaae386689d1.jpg"
     },
     {
       "id": "ql-intl",
@@ -66,14 +66,14 @@
       "page": "admissions",
       "anchor": "international",
       "desc": "雙聯學位與國際學生",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/92e75bfbe9c70a739fc80c2aa7495c36.jpg",
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/92e75bfbe9c70a739fc80c2aa7495c36.jpg",
       "_照片": "2024 系曆：泰國國際田野課程（林宜靜 攝）"
     },
     {
       "id": "ql-student",
       "label": "系學會",
       "desc": "學生活動與系學會",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/41b2117d1637368c25166fa8e4040514.jpg",
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/41b2117d1637368c25166fa8e4040514.jpg",
       "page": "admissions-student-association"
     }
   ],
@@ -116,7 +116,7 @@
     {
       "id": "slide-biomed",
       "caption": "生物醫學研究人才培育",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/2f011000d503598228075059a137cf99.jpg"
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/2f011000d503598228075059a137cf99.jpg"
     },
     {
       "id": "slide-greenisland",
@@ -126,7 +126,7 @@
     {
       "id": "slide-lab",
       "caption": "完整細胞及分子生物實驗操作訓練",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/ec025d486c2387271f5cda3102c43150.jpg"
+      "image_source": "https://biology-o.thu.edu.tw/files/banner_pic/ec025d486c2387271f5cda3102c43150.jpg"
     },
     {
       "id": "slide-fishsurvey",

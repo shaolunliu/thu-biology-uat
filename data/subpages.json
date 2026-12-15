@@ -102,7 +102,7 @@
             },
             {
               "label": "2025 年度報告（含受獎學生感謝信，PDF）",
-              "url": "https://biology.thu.edu.tw/files/users/2954/2025%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf"
+              "url": "assets/files/report-2025-thanks.pdf"
             }
           ]
         }
@@ -127,55 +127,55 @@
         {
           "id": "sch-newstudent-rules",
           "label": "東海大學優秀新生入學獎勵辦法（PDF）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/1130612%E4%BF%AE%E8%A8%82-%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%84%AA%E7%A7%80%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E7%8D%8E%E5%8B%B5%E8%BE%A6%E6%B3%95(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/1130612%E4%BF%AE%E8%A8%82-%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%84%AA%E7%A7%80%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E7%8D%8E%E5%8B%B5%E8%BE%A6%E6%B3%95(1).pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-form-excellence",
           "label": "學業優異獎學金申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E5%AD%B8%E6%A5%AD%E5%84%AA%E7%95%B0%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8.odt",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E5%AD%B8%E6%A5%AD%E5%84%AA%E7%95%B0%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8.odt",
           "ext": ".odt"
         },
         {
           "id": "sch-form-progress",
           "label": "成績進步獎學金申請表（115-1）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E6%88%90%E7%B8%BE%E9%80%B2%E6%AD%A5%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8(2).odt",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E6%88%90%E7%B8%BE%E9%80%B2%E6%AD%A5%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8(2).odt",
           "ext": ".odt"
         },
         {
           "id": "sch-form-overseas-ug",
           "label": "大學部海外學習獎學金申請表（歐保羅教授獎學金）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E6%AD%90%E4%BF%9D%E7%BE%85%E6%B5%B7%E5%A4%96%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%A4%A7%E5%AD%B8%E9%83%A8%E7%94%B3%E8%AB%8B%E8%A1%A820230328(1).doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E6%AD%90%E4%BF%9D%E7%BE%85%E6%B5%B7%E5%A4%96%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%A4%A7%E5%AD%B8%E9%83%A8%E7%94%B3%E8%AB%8B%E8%A1%A820230328(1).doc",
           "ext": ".doc"
         },
         {
           "id": "sch-form-special",
           "label": "特殊境遇、金山助學金申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E7%89%B9%E6%AE%8A%E5%A2%83%E9%81%87%E3%80%81%E9%87%91%E5%B1%B1%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8%E6%A0%BC.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E7%89%B9%E6%AE%8A%E5%A2%83%E9%81%87%E3%80%81%E9%87%91%E5%B1%B1%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8%E6%A0%BC.docx",
           "ext": ".docx"
         },
         {
           "id": "sch-form-service",
           "label": "服務學習助學金申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/11308%E3%80%8C%E6%9C%8D%E5%8B%99%E5%AD%B8%E7%BF%92%E5%8A%A9%E5%AD%B8%E9%87%91%E3%80%8D%E7%94%B3%E8%AB%8B%E8%A1%A8(2).odt",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/11308%E3%80%8C%E6%9C%8D%E5%8B%99%E5%AD%B8%E7%BF%92%E5%8A%A9%E5%AD%B8%E9%87%91%E3%80%8D%E7%94%B3%E8%AB%8B%E8%A1%A8(2).odt",
           "ext": ".odt"
         },
         {
           "id": "sch-form-overseas-grad",
           "label": "研究所海外學習獎學金申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E6%B5%B7%E5%A4%96%E5%AD%B8%E7%BF%92%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8-%E7%A0%94%E7%A9%B6%E6%89%8020220414.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E6%B5%B7%E5%A4%96%E5%AD%B8%E7%BF%92%E7%8D%8E%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8-%E7%A0%94%E7%A9%B6%E6%89%8020220414.doc",
           "ext": ".doc"
         },
         {
           "id": "sch-rules-pdf",
           "label": "生命科學系獎助學金發放辦法（PDF）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/00%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/00%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-rules-docx",
           "label": "生命科學系獎助學金發放辦法（Word）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.docx",
           "ext": ".docx"
         }
       ],
@@ -279,13 +279,13 @@
         {
           "id": "sch-paul-info",
           "label": "歐保羅教授獎學金說明",
-          "file_source": "https://biology.thu.edu.tw/files/archive/1507_0f3a9798.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/archive/1507_0f3a9798.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-form-overseas-ug",
           "label": "大學部海外學習獎學金申請表（歐保羅教授獎學金）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E6%AD%90%E4%BF%9D%E7%BE%85%E6%B5%B7%E5%A4%96%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%A4%A7%E5%AD%B8%E9%83%A8%E7%94%B3%E8%AB%8B%E8%A1%A820230328(1).doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E6%AD%90%E4%BF%9D%E7%BE%85%E6%B5%B7%E5%A4%96%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%A4%A7%E5%AD%B8%E9%83%A8%E7%94%B3%E8%AB%8B%E8%A1%A820230328(1).doc",
           "ext": ".doc"
         }
       ]
@@ -329,7 +329,7 @@
         {
           "id": "sch-newstudent-rules",
           "label": "東海大學優秀新生入學獎勵辦法（PDF）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/1130612%E4%BF%AE%E8%A8%82-%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%84%AA%E7%A7%80%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E7%8D%8E%E5%8B%B5%E8%BE%A6%E6%B3%95(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/1130612%E4%BF%AE%E8%A8%82-%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%84%AA%E7%A7%80%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E7%8D%8E%E5%8B%B5%E8%BE%A6%E6%B3%95(1).pdf",
           "ext": ".pdf"
         }
       ]
@@ -431,7 +431,7 @@
           "links": [
             {
               "label": "2025 年度報告（PDF）",
-              "url": "https://biology.thu.edu.tw/files/users/2954/2025%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf"
+              "url": "assets/files/report-2025-thanks.pdf"
             }
           ]
         },
@@ -446,7 +446,7 @@
         {
           "id": "sch-ma-rules",
           "label": "馬氏基金會獎學金設置與管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E9%A6%AC%E6%B0%8F%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95%E8%8D%89%E6%A1%88V3_202304.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E9%A6%AC%E6%B0%8F%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95%E8%8D%89%E6%A1%88V3_202304.docx",
           "ext": ".docx"
         }
       ],
@@ -469,13 +469,13 @@
         {
           "id": "sch-bio-aid-rules",
           "label": "生物系助學金設置與管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/11%E7%94%9F%E7%89%A9%E7%B3%BB%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/11%E7%94%9F%E7%89%A9%E7%B3%BB%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-form-special",
           "label": "特殊境遇、金山助學金申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E7%89%B9%E6%AE%8A%E5%A2%83%E9%81%87%E3%80%81%E9%87%91%E5%B1%B1%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8%E6%A0%BC.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E7%89%B9%E6%AE%8A%E5%A2%83%E9%81%87%E3%80%81%E9%87%91%E5%B1%B1%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%94%B3%E8%AB%8B%E8%A1%A8%E6%A0%BC.docx",
           "ext": ".docx"
         }
       ]
@@ -513,7 +513,7 @@
         {
           "id": "sch-boyuan-rules",
           "label": "柏源助學金設置與管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/13%E6%9F%8F%E6%BA%90%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/13%E6%9F%8F%E6%BA%90%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
           "ext": ".pdf"
         }
       ]
@@ -559,7 +559,7 @@
         {
           "id": "giving-postal-form",
           "label": "郵政劃撥單",
-          "file_source": "https://biology.thu.edu.tw/files/users/2369/%E9%83%B5%E5%B1%80%E5%8A%83%E6%92%A5%E5%96%AE(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2369/%E9%83%B5%E5%B1%80%E5%8A%83%E6%92%A5%E5%96%AE(1).pdf",
           "ext": ".pdf"
         }
       ],
@@ -594,13 +594,13 @@
         {
           "id": "sch-rules-pdf",
           "label": "生命科學系獎助學金發放辦法（PDF）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/00%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/00%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-rules-docx",
           "label": "生命科學系獎助學金發放辦法（Word）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E7%8D%8E%E5%8A%A9%E5%AD%B8%E9%87%91%E7%99%BC%E6%94%BE%E8%BE%A6%E6%B3%9520240314.docx",
           "ext": ".docx"
         },
         {
@@ -646,31 +646,31 @@
         {
           "id": "sch-bio-aid-rules",
           "label": "生物系助學金設置與管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/11%E7%94%9F%E7%89%A9%E7%B3%BB%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/11%E7%94%9F%E7%89%A9%E7%B3%BB%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-boyuan-rules",
           "label": "柏源助學金設置與管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/13%E6%9F%8F%E6%BA%90%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/13%E6%9F%8F%E6%BA%90%E5%8A%A9%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95-20260319.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-edu-rules",
           "label": "生命科學系學生教育獎學金設置管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/14%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E5%AD%B8%E7%94%9F%E6%95%99%E8%82%B2%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%9520260917.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/14%E7%94%9F%E5%91%BD%E7%A7%91%E5%AD%B8%E7%B3%BB%E5%AD%B8%E7%94%9F%E6%95%99%E8%82%B2%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%9520260917.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sch-ma-rules",
           "label": "馬氏基金會獎學金設置與管理辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E9%A6%AC%E6%B0%8F%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95%E8%8D%89%E6%A1%88V3_202304.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E9%A6%AC%E6%B0%8F%E5%9F%BA%E9%87%91%E6%9C%83%E7%8D%8E%E5%AD%B8%E9%87%91%E8%A8%AD%E7%BD%AE%E8%88%87%E7%AE%A1%E7%90%86%E8%BE%A6%E6%B3%95%E8%8D%89%E6%A1%88V3_202304.docx",
           "ext": ".docx"
         },
         {
           "id": "sch-newstudent-rules",
           "label": "東海大學優秀新生入學獎勵辦法（PDF）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/1130612%E4%BF%AE%E8%A8%82-%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%84%AA%E7%A7%80%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E7%8D%8E%E5%8B%B5%E8%BE%A6%E6%B3%95(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/1130612%E4%BF%AE%E8%A8%82-%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%84%AA%E7%A7%80%E6%96%B0%E7%94%9F%E5%85%A5%E5%AD%B8%E7%8D%8E%E5%8B%B5%E8%BE%A6%E6%B3%95(1).pdf",
           "ext": ".pdf"
         }
       ]
@@ -684,31 +684,31 @@
         {
           "id": "report-2025",
           "label": "2025 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2025%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2025%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A(1).pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2024",
           "label": "2024 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2024%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A-114_1_%E5%90%AB%E5%B0%81%E9%9D%A2%E5%B0%81%E5%BA%95(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2024%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A-114_1_%E5%90%AB%E5%B0%81%E9%9D%A2%E5%B0%81%E5%BA%95(1).pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2023",
           "label": "2023 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2023%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%EF%BC%BF%E6%9C%80%E7%B5%82%E7%89%88_3.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2023%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%EF%BC%BF%E6%9C%80%E7%B5%82%E7%89%88_3.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2022",
           "label": "2022 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2022%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A-%E6%9C%80%E7%B5%82%E7%89%88.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2022%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A-%E6%9C%80%E7%B5%82%E7%89%88.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2021",
           "label": "2021 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2021%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2021%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A(1).pdf",
           "ext": ".pdf"
         },
         {
@@ -719,61 +719,61 @@
         {
           "id": "report-2019",
           "label": "2019 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2019%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2019%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2018",
           "label": "2018 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2018%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2018%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2017",
           "label": "2017 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2017%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2017%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2016",
           "label": "2016 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2016%20%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2016%20%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2015",
           "label": "2015 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2015%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2015%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2014",
           "label": "2014 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2014%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2014%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2013",
           "label": "2013 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2013%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2013%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2012",
           "label": "2012 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2012%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8_%E4%B8%8A%E7%B6%B2%E7%89%88_1221.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2012%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8_%E4%B8%8A%E7%B6%B2%E7%89%88_1221.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2011",
           "label": "2011 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2011%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2011%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
           "ext": ".pdf"
         },
         {
           "id": "report-2010",
           "label": "2010 年度報告",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/2010%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2010%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A%E6%9B%B8.pdf",
           "ext": ".pdf"
         }
       ],
@@ -1189,17 +1189,17 @@
       "images": [
         {
           "id": "highschool-wintercamp",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/messageImage_1734416989085.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/messageImage_1734416989085.jpg",
           "alt": "國高中冬令營海報"
         },
         {
           "id": "highschool-biomed",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/S__174432263.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/S__174432263.jpg",
           "alt": "生物醫學組招生資訊"
         },
         {
           "id": "highschool-ecology",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/113%E7%94%9F%E6%85%8B%E7%B5%84.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/113%E7%94%9F%E6%85%8B%E7%B5%84.jpg",
           "alt": "生態暨生物多樣性組招生資訊"
         }
       ],
@@ -1226,13 +1226,13 @@
         {
           "id": "apply-biomed-form1",
           "label": "表格一：就讀動機（Word）",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=927d97edfebcf7fcc582692d5638ff70.docx&title=%E7%94%B3%E8%AB%8B%E5%85%A5%E5%AD%B8%E8%A1%A8%E6%A0%BC%E4%B8%80%20%E5%B0%B1%E8%AE%80%E5%8B%95%E6%A9%9F%20%E6%9D%B1%E6%B5%B7%E7%94%9F%E7%A7%91%E7%94%9F%E9%86%AB",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=927d97edfebcf7fcc582692d5638ff70.docx&title=%E7%94%B3%E8%AB%8B%E5%85%A5%E5%AD%B8%E8%A1%A8%E6%A0%BC%E4%B8%80%20%E5%B0%B1%E8%AE%80%E5%8B%95%E6%A9%9F%20%E6%9D%B1%E6%B5%B7%E7%94%9F%E7%A7%91%E7%94%9F%E9%86%AB",
           "ext": ".docx"
         },
         {
           "id": "apply-biomed-form2",
           "label": "表格二：未來學習計畫（Word）",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=cabc7a9be12726f4a8c14492d620172f.docx&title=%E7%94%B3%E8%AB%8B%E5%85%A5%E5%AD%B8%E8%A1%A8%E6%A0%BC%E4%BA%8C%20%E6%9C%AA%E4%BE%86%E5%AD%B8%E7%BF%92%E8%A8%88%E7%95%AB%20%E6%9D%B1%E6%B5%B7%E7%94%9F%E7%A7%91%E7%94%9F%E9%86%AB",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=cabc7a9be12726f4a8c14492d620172f.docx&title=%E7%94%B3%E8%AB%8B%E5%85%A5%E5%AD%B8%E8%A1%A8%E6%A0%BC%E4%BA%8C%20%E6%9C%AA%E4%BE%86%E5%AD%B8%E7%BF%92%E8%A8%88%E7%95%AB%20%E6%9D%B1%E6%B5%B7%E7%94%9F%E7%A7%91%E7%94%9F%E9%86%AB",
           "ext": ".docx"
         }
       ]
@@ -1263,27 +1263,27 @@
       "images": [
         {
           "id": "sa-welcome",
-          "image_source": "https://biology.thu.edu.tw/files/users/2985/%E8%BF%8E%E6%96%B0%E8%8C%B6%E6%9C%83%E7%85%A7%E7%89%87_201212_0.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2985/%E8%BF%8E%E6%96%B0%E8%8C%B6%E6%9C%83%E7%85%A7%E7%89%87_201212_0.jpg",
           "alt": "迎新茶會"
         },
         {
           "id": "sa-2",
-          "image_source": "https://biology.thu.edu.tw/files/users/2985/DSC00301.JPG",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2985/DSC00301.JPG",
           "alt": "導生聚會"
         },
         {
           "id": "sa-3",
-          "image_source": "https://biology.thu.edu.tw/files/users/2985/DSC00529.JPG",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2985/DSC00529.JPG",
           "alt": "新生自我介紹"
         },
         {
           "id": "sa-4",
-          "image_source": "https://biology.thu.edu.tw/files/users/2985/IMG_4868%20(2).JPG",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2985/IMG_4868%20(2).JPG",
           "alt": "新生認直屬學長姊"
         },
         {
           "id": "sa-5",
-          "image_source": "https://biology.thu.edu.tw/files/users/2985/109%E7%B3%BB%E9%9C%B2%EF%BC%88%E6%89%8B%E6%A9%9F_201024.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2985/109%E7%B3%BB%E9%9C%B2%EF%BC%88%E6%89%8B%E6%A9%9F_201024.jpg",
           "alt": "109 學年度系露"
         }
       ],
@@ -1610,97 +1610,97 @@
         {
           "id": "int-1",
           "label": "表一 學生校外實習機構評估表（教師用）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A81%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E8%A9%95%E4%BC%B0%E8%A1%A8.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A81%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E8%A9%95%E4%BC%B0%E8%A1%A8.doc",
           "ext": ".doc"
         },
         {
           "id": "int-2",
           "label": "表二 學生校外實習家長同意須知",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A82%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E5%AE%B6%E9%95%B7%E5%90%8C%E6%84%8F%E9%A0%88%E7%9F%A5.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A82%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E5%AE%B6%E9%95%B7%E5%90%8C%E6%84%8F%E9%A0%88%E7%9F%A5.doc",
           "ext": ".doc"
         },
         {
           "id": "int-3a",
           "label": "表三 實習合約書（有工資版）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A83%E5%AF%A6%E7%BF%92%E5%90%88%E7%B4%84%E6%9B%B8_%E5%B7%A5%E8%B3%87%E7%89%88_.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A83%E5%AF%A6%E7%BF%92%E5%90%88%E7%B4%84%E6%9B%B8_%E5%B7%A5%E8%B3%87%E7%89%88_.docx",
           "ext": ".docx"
         },
         {
           "id": "int-3b",
           "label": "表三 實習合約書（無工資版）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A83%E5%AF%A6%E7%BF%92%E5%90%88%E7%B4%84%E6%9B%B8_%E7%84%A1%E5%B7%A5%E8%B3%87%E7%89%88_.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A83%E5%AF%A6%E7%BF%92%E5%90%88%E7%B4%84%E6%9B%B8_%E7%84%A1%E5%B7%A5%E8%B3%87%E7%89%88_.docx",
           "ext": ".docx"
         },
         {
           "id": "int-3c",
           "label": "表三 實習合約書（三方合約範本）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8-%E8%A1%A83%E5%AF%A6%E7%BF%92%E5%90%88%E7%B4%84%E6%9B%B8-%E4%B8%89%E6%96%B9%E5%90%88%E7%B4%84-%E7%AF%84%E6%9C%AC.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8-%E8%A1%A83%E5%AF%A6%E7%BF%92%E5%90%88%E7%B4%84%E6%9B%B8-%E4%B8%89%E6%96%B9%E5%90%88%E7%B4%84-%E7%AF%84%E6%9C%AC.docx",
           "ext": ".docx"
         },
         {
           "id": "int-4",
           "label": "表四 學生實習計畫書",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E8%A1%A82_%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E5%AF%A6%E7%BF%92%E8%A8%88%E7%95%AB%E6%9B%B8_ISF2306(01)-%E4%B8%AD02(1).docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E8%A1%A82_%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E5%AF%A6%E7%BF%92%E8%A8%88%E7%95%AB%E6%9B%B8_ISF2306(01)-%E4%B8%AD02(1).docx",
           "ext": ".docx"
         },
         {
           "id": "int-5",
           "label": "表五 學生校外實習輔導訪視紀錄",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A85%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E8%BC%94%E5%B0%8E%E8%A8%AA%E8%A6%96%E7%B4%80%E9%8C%84.docx",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A85%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E8%BC%94%E5%B0%8E%E8%A8%AA%E8%A6%96%E7%B4%80%E9%8C%84.docx",
           "ext": ".docx"
         },
         {
           "id": "int-6a",
           "label": "表六 實習成效考評表（校方）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A86-1%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%88%90%E6%95%88%E8%80%83%E8%A9%95%E8%A1%A8-%E6%A0%A1%E6%96%B9.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A86-1%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%88%90%E6%95%88%E8%80%83%E8%A9%95%E8%A1%A8-%E6%A0%A1%E6%96%B9.doc",
           "ext": ".doc"
         },
         {
           "id": "int-6b",
           "label": "表六 實習成效考評表（實習機構）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A86-2%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%88%90%E6%95%88%E8%80%83%E8%A9%95%E8%A1%A8-%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A86-2%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%88%90%E6%95%88%E8%80%83%E8%A9%95%E8%A1%A8-%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B.doc",
           "ext": ".doc"
         },
         {
           "id": "int-7",
           "label": "表七 轉換實習機構申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A87%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E8%BD%89%E6%8F%9B%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E7%94%B3%E8%AB%8B%E8%A1%A8.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A87%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E8%BD%89%E6%8F%9B%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E7%94%B3%E8%AB%8B%E8%A1%A8.doc",
           "ext": ".doc"
         },
         {
           "id": "int-8",
           "label": "表八 終止實習申請表",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A88%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E7%B5%82%E6%AD%A2%E5%AF%A6%E7%BF%92%E7%94%B3%E8%AB%8B%E8%A1%A8.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A88%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E7%B5%82%E6%AD%A2%E5%AF%A6%E7%BF%92%E7%94%B3%E8%AB%8B%E8%A1%A8.doc",
           "ext": ".doc"
         },
         {
           "id": "int-9a",
           "label": "表九 實習機構對學生意見回饋",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A8%EF%BC%99-1%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E5%B0%8D%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E6%84%8F%E8%A6%8B%E5%9B%9E%E9%A5%8B%E8%AA%BF%E6%9F%A5.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A8%EF%BC%99-1%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E5%B0%8D%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E6%84%8F%E8%A6%8B%E5%9B%9E%E9%A5%8B%E8%AA%BF%E6%9F%A5.doc",
           "ext": ".doc"
         },
         {
           "id": "int-9b",
           "label": "表九 學生對實習機構意見回饋",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E8%A1%A8%EF%BC%99-2%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E5%B0%8D%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E6%84%8F%E8%A6%8B%E5%9B%9E%E9%A5%8B%E8%AA%BF%E6%9F%A5.doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E8%A1%A8%EF%BC%99-2%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AF%A6%E7%BF%92%E5%AD%B8%E7%94%9F%E5%B0%8D%E5%AF%A6%E7%BF%92%E6%A9%9F%E6%A7%8B%E6%84%8F%E8%A6%8B%E5%9B%9E%E9%A5%8B%E8%AA%BF%E6%9F%A5.doc",
           "ext": ".doc"
         },
         {
           "id": "int-rules-dept",
           "label": "生科系學生校外實習辦法（110.06.24）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2954/%E7%94%9F%E7%A7%91%E7%B3%BB%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E8%BE%A6%E6%B3%95(1100624).doc",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E7%94%9F%E7%A7%91%E7%B3%BB%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E8%BE%A6%E6%B3%95(1100624).doc",
           "ext": ".doc"
         },
         {
           "id": "int-rules-univ",
           "label": "東海大學學生校外實習辦法",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E8%BE%A6%E6%B3%95-107%E5%B9%B411%E6%9C%8813%E6%97%A5%E7%AC%AC161%E6%AC%A1%E6%95%99%E5%8B%99%E6%9C%83%E8%AD%B0%E4%BF%AE%E6%AD%A3.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E8%BE%A6%E6%B3%95-107%E5%B9%B411%E6%9C%8813%E6%97%A5%E7%AC%AC161%E6%AC%A1%E6%95%99%E5%8B%99%E6%9C%83%E8%AD%B0%E4%BF%AE%E6%AD%A3.pdf",
           "ext": ".pdf"
         },
         {
           "id": "int-rules-univ-detail",
           "label": "東海大學學生校外實習施行細則（中英對照）",
-          "file_source": "https://biology.thu.edu.tw/files/users/2392/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%96%BD%E8%A1%8C%E7%B4%B0%E5%89%87_%E4%B8%AD%E8%8B%B1%E5%B0%8D%E7%85%A7_(1).pdf",
+          "file_source": "https://biology-o.thu.edu.tw/files/users/2392/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%A0%A1%E5%A4%96%E5%AF%A6%E7%BF%92%E6%96%BD%E8%A1%8C%E7%B4%B0%E5%89%87_%E4%B8%AD%E8%8B%B1%E5%B0%8D%E7%85%A7_(1).pdf",
           "ext": ".pdf"
         }
       ],

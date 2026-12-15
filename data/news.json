@@ -75,13 +75,13 @@
         {
           "id": "news-2096-1",
           "label": "2026 ICDL 資訊安全能力競賽公文",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=43ca7da81fbf3c320cfdb9376ece9183.PDF",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=43ca7da81fbf3c320cfdb9376ece9183.PDF",
           "ext": ".pdf"
         },
         {
           "id": "news-2096-2",
           "label": "2026 ICDL 資訊安全能力競賽簡章",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=a0686c5549d1713051b5cbd41209cacc.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=a0686c5549d1713051b5cbd41209cacc.pdf",
           "ext": ".pdf"
         }
       ]
@@ -101,7 +101,7 @@
         {
           "id": "news-2095-1",
           "label": "2027 台積電生物多樣性獎學金說明會海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=d0ad446dcce0582b1ef10849e9d0ee73.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=d0ad446dcce0582b1ef10849e9d0ee73.pdf",
           "ext": ".pdf"
         }
       ],
@@ -127,7 +127,7 @@
       "images": [
         {
           "id": "news-2075-img",
-          "image_source": "http://biology.thu.edu.tw/files/users/2954/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E4%B8%83%E5%8D%81%E4%B8%80%E9%80%B1%E5%B9%B4%E6%A6%AE%E8%AD%BD%E8%AC%9B%E5%BA%A7%E9%A0%92%E6%8E%88%E5%85%B8%E7%A6%AE.png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/%E6%9D%B1%E6%B5%B7%E5%A4%A7%E5%AD%B8%E4%B8%83%E5%8D%81%E4%B8%80%E9%80%B1%E5%B9%B4%E6%A6%AE%E8%AD%BD%E8%AC%9B%E5%BA%A7%E9%A0%92%E6%8E%88%E5%85%B8%E7%A6%AE.png",
           "alt": "東海大學七十一週年榮譽講座頒授典禮"
         }
       ],
@@ -150,7 +150,7 @@
       "images": [
         {
           "id": "news-2049-img",
-          "image_source": "http://biology.thu.edu.tw/files/users/2954/image-20260701152112-1.png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/image-20260701152112-1.png",
           "alt": "生醫組徵聘教師"
         }
       ],
@@ -197,31 +197,31 @@
         {
           "id": "seminar-1151028",
           "label": "10/28 陳小樺 海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=c7881b1c4dad46de50510cd140b0de47.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=c7881b1c4dad46de50510cd140b0de47.pdf",
           "ext": ".pdf"
         },
         {
           "id": "seminar-1151125",
           "label": "11/25 曾廣瑜 海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=fd8d8aa8e13a704e187a22e008ff0540.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=fd8d8aa8e13a704e187a22e008ff0540.pdf",
           "ext": ".pdf"
         },
         {
           "id": "seminar-1151202",
           "label": "12/02 詹仕凡 海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=7382249588001b50ee52ffd3eb685728.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=7382249588001b50ee52ffd3eb685728.pdf",
           "ext": ".pdf"
         },
         {
           "id": "seminar-1151209",
           "label": "12/09 鄭元誠 海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=072b050c0937c063eafad425f0939462.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=072b050c0937c063eafad425f0939462.pdf",
           "ext": ".pdf"
         },
         {
           "id": "seminar-1151223",
           "label": "12/23 鄭琬萱 海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=7f05f6964e00335b18a6435c595dc669.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=7f05f6964e00335b18a6435c595dc669.pdf",
           "ext": ".pdf"
         }
       ]
@@ -243,19 +243,19 @@
         {
           "id": "news-2090-1",
           "label": "啟新集團實習申請相關說明",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=700d83b593091a234c5ff0cd366b29c3.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=700d83b593091a234c5ff0cd366b29c3.pdf",
           "ext": ".pdf"
         },
         {
           "id": "news-2090-2",
           "label": "啟新集團實習生職缺介紹",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=58c817c590239acb0db9a1c1097eaff2.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=58c817c590239acb0db9a1c1097eaff2.pdf",
           "ext": ".pdf"
         },
         {
           "id": "news-2090-3",
           "label": "面試問題回覆表",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=4ebd7e522f4ab726028c069ef4da0aad.xlsx",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=4ebd7e522f4ab726028c069ef4da0aad.xlsx",
           "ext": ".xlsx"
         }
       ],
@@ -276,13 +276,13 @@
         {
           "id": "news-2091-1",
           "label": "實習實施計畫",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=97d8114780418e21a645dc769e9b8a7b.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=97d8114780418e21a645dc769e9b8a7b.pdf",
           "ext": ".pdf"
         },
         {
           "id": "news-2091-2",
           "label": "實習申請表",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=1aef599a8acacb30aec29c28c6cf8a11.odt",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=1aef599a8acacb30aec29c28c6cf8a11.odt",
           "ext": ".odt"
         }
       ]
@@ -303,31 +303,31 @@
         {
           "id": "news-2089-1",
           "label": "高鐵公文",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=c7e50f7a3e83fefce84b03473abf4dfc.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=c7e50f7a3e83fefce84b03473abf4dfc.pdf",
           "ext": ".pdf"
         },
         {
           "id": "news-2089-2",
           "label": "實習方案說明",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=5831d44cb4aaef5b3239c32747b3cdf9.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=5831d44cb4aaef5b3239c32747b3cdf9.pdf",
           "ext": ".pdf"
         },
         {
           "id": "news-2089-3",
           "label": "報名名冊（xls）",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=a26e1e1ce5a342f4c65a35ff6736e0e1.xls",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=a26e1e1ce5a342f4c65a35ff6736e0e1.xls",
           "ext": ".xls"
         },
         {
           "id": "news-2089-4",
           "label": "報名資料（xlsx）",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=b6760a7016262d5ebcafa30e3655a51f.xlsx",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=b6760a7016262d5ebcafa30e3655a51f.xlsx",
           "ext": ".xlsx"
         },
         {
           "id": "news-2089-5",
           "label": "人事資料表",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=75e2c93df11326a74511bc196708c0e1.docx",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=75e2c93df11326a74511bc196708c0e1.docx",
           "ext": ".docx"
         }
       ]
@@ -348,13 +348,13 @@
         {
           "id": "news-2076-1",
           "label": "領航就業實習計畫簡章",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=5bbe17f69a105357b15dd2409450c256.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=5bbe17f69a105357b15dd2409450c256.pdf",
           "ext": ".pdf"
         },
         {
           "id": "news-2076-2",
           "label": "領航就業實習計畫報名表",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=e91be69a42924459115b4b939c06ac35.docx",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=e91be69a42924459115b4b939c06ac35.docx",
           "ext": ".docx"
         }
       ]
@@ -373,7 +373,7 @@
       "images": [
         {
           "id": "news-2085-poster",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/image(286).png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/image(286).png",
           "alt": "專題演講海報"
         }
       ]
@@ -392,7 +392,7 @@
       "images": [
         {
           "id": "news-2087-poster",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/image(291).png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/image(291).png",
           "alt": "專題演講海報"
         }
       ]
@@ -411,7 +411,7 @@
       "images": [
         {
           "id": "news-2084-poster",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/image(285).png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/image(285).png",
           "alt": "專題演講海報"
         }
       ]
@@ -430,7 +430,7 @@
       "images": [
         {
           "id": "news-2083-poster",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/image(284).png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/image(284).png",
           "alt": "專題演講海報"
         }
       ]
@@ -448,7 +448,7 @@
       "images": [
         {
           "id": "news-2082-poster",
-          "image_source": "https://biology.thu.edu.tw/files/users/2954/image(283).png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2954/image(283).png",
           "alt": "專題演講海報"
         }
       ]
@@ -681,7 +681,7 @@
       "category": "feature",
       "title": "海洋保育的科學守護者：揭開澎湖南方四島魚類「成年的秘密」",
       "date": "2026-04-16",
-      "image_source": "https://biology.thu.edu.tw/files/news/acc78bd460069331d151bc638597232d.jpg",
+      "image_source": "https://biology-o.thu.edu.tw/files/news/acc78bd460069331d151bc638597232d.jpg",
       "source_url": "https://biology.thu.edu.tw/redirect.php?ID=news3&Sn=2033",
       "body": [
         "本系團隊研究澎湖南方四島國家公園的礁岩魚類，成果發表於國際保育期刊，並獲中央社、自由時報等媒體報導。",
@@ -691,17 +691,17 @@
       "images": [
         {
           "id": "news-2033-1",
-          "image_source": "https://biology.thu.edu.tw/files/users/2392/%E6%BD%9B%E6%B0%B4%E8%AA%BF%E6%9F%A5%E5%B7%A5%E4%BD%9C.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2392/%E6%BD%9B%E6%B0%B4%E8%AA%BF%E6%9F%A5%E5%B7%A5%E4%BD%9C.jpg",
           "alt": "潛水調查工作"
         },
         {
           "id": "news-2033-2",
-          "image_source": "https://biology.thu.edu.tw/files/users/2392/%E6%BE%8E%E6%B9%96%20%E8%B1%B9%E9%B1%A0%E7%9F%B3%E6%96%91.JPG",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2392/%E6%BE%8E%E6%B9%96%20%E8%B1%B9%E9%B1%A0%E7%9F%B3%E6%96%91.JPG",
           "alt": "澎湖的豹鱠石斑"
         },
         {
           "id": "news-2033-3",
-          "image_source": "https://biology.thu.edu.tw/files/users/2392/%E6%BE%8E%E6%B9%96%E8%AA%BF%E6%9F%A52024_%E5%B3%B6%E6%BE%B3%E4%B8%83%E4%B8%83%E6%8F%90%E4%BE%9B02.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2392/%E6%BE%8E%E6%B9%96%E8%AA%BF%E6%9F%A52024_%E5%B3%B6%E6%BE%B3%E4%B8%83%E4%B8%83%E6%8F%90%E4%BE%9B02.jpg",
           "alt": "2024 年澎湖調查"
         }
       ],
@@ -729,7 +729,7 @@
       "category": "feature",
       "title": "系友施明哲、唐堂榮膺中研院第 33 屆院士",
       "date": "2022-07-10",
-      "image_source": "https://biology.thu.edu.tw/files/news/cache.ef8fac8d5728fc71610a5955964ba319.jpg.w500_h268.jpg",
+      "image_source": "https://biology-o.thu.edu.tw/files/news/cache.ef8fac8d5728fc71610a5955964ba319.jpg.w500_h268.jpg",
       "source_url": "https://biology.thu.edu.tw/redirect.php?ID=news3&Sn=1604",
       "body": [
         "中央研究院公布第 33 屆院士名單，本系前身東海大學生物系的兩位系友施明哲與唐堂，同時當選生命科學組院士。",
@@ -739,12 +739,12 @@
       "images": [
         {
           "id": "news-1604-1",
-          "image_source": "http://biology.thu.edu.tw/files/users/22/%E4%B8%AD%E7%A0%94%E9%99%A2%E5%A3%AB%E6%96%BD%E6%98%8E%E5%93%B2.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/22/%E4%B8%AD%E7%A0%94%E9%99%A2%E5%A3%AB%E6%96%BD%E6%98%8E%E5%93%B2.jpg",
           "alt": "中研院第 33 屆院士施明哲"
         },
         {
           "id": "news-1604-2",
-          "image_source": "http://biology.thu.edu.tw/files/users/22/%E4%B8%AD%E7%A0%94%E9%99%A2%E5%A3%AB%E5%94%90%E5%A0%82.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/22/%E4%B8%AD%E7%A0%94%E9%99%A2%E5%A3%AB%E5%94%90%E5%A0%82.jpg",
           "alt": "中研院第 33 屆院士唐堂"
         }
       ],
@@ -755,7 +755,7 @@
       "category": "feature",
       "title": "《生生不息》東海大學生物系／生命科學系 60 週年特輯",
       "date": "2020-02-27",
-      "image_source": "https://biology.thu.edu.tw/files/news/066da210f0dfa442390ba8ae30eddc58.jpg",
+      "image_source": "https://biology-o.thu.edu.tw/files/news/066da210f0dfa442390ba8ae30eddc58.jpg",
       "source_url": "https://biology.thu.edu.tw/redirect.php?ID=news3",
       "body": [
         "東海大學生物系／生命科學系 60 週年特輯《生生不息》免費線上閱讀。林惠真老師在特輯中回顧系史，從 1955 年創校時的七個學系之一，到 2004 年更名為生命科學系並分為生態與生物醫學兩組。",
@@ -764,12 +764,12 @@
       "images": [
         {
           "id": "news-60th-1",
-          "image_source": "https://biology.thu.edu.tw/files/users/2369/%E7%94%9F%E7%94%9F%E4%B8%8D%E6%81%AF2.png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2369/%E7%94%9F%E7%94%9F%E4%B8%8D%E6%81%AF2.png",
           "alt": "《生生不息》60 週年特輯"
         },
         {
           "id": "news-60th-2",
-          "image_source": "https://biology.thu.edu.tw/files/users/2369/13%E4%BD%8D%E7%B3%BB%E5%8F%8B.png",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2369/13%E4%BD%8D%E7%B3%BB%E5%8F%8B.png",
           "alt": "特輯收錄的 13 位系友與師長"
         }
       ],
@@ -777,13 +777,13 @@
         {
           "id": "sheng-sheng-cover",
           "label": "《生生不息》封面",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=d2aec709b49467b9a7deffa17f621be9.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=d2aec709b49467b9a7deffa17f621be9.pdf",
           "ext": ".pdf"
         },
         {
           "id": "sheng-sheng-body",
           "label": "《生生不息》內文",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=219e1b875767162b09eeb9c321ba9150.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=219e1b875767162b09eeb9c321ba9150.pdf",
           "ext": ".pdf"
         }
       ]
@@ -818,17 +818,17 @@
       "images": [
         {
           "id": "coral-1",
-          "image_source": "https://biology.thu.edu.tw/files/users/2369/S__23699506.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2369/S__23699506.jpg",
           "alt": "水下潛水訓練"
         },
         {
           "id": "coral-2",
-          "image_source": "https://biology.thu.edu.tw/files/users/2369/S__23699505.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2369/S__23699505.jpg",
           "alt": "在綠島與海蛇一起訓練"
         },
         {
           "id": "coral-3",
-          "image_source": "https://biology.thu.edu.tw/files/users/2369/30420656_425576424557380_1544009025066754481_o.jpg",
+          "image_source": "https://biology-o.thu.edu.tw/files/users/2369/30420656_425576424557380_1544009025066754481_o.jpg",
           "alt": "傳統的水下結業典禮"
         }
       ],
@@ -853,7 +853,7 @@
         {
           "id": "seminar-1151223",
           "label": "12/23 鄭琬萱 海報",
-          "file_source": "https://biology.thu.edu.tw/download.php?dir=news&filename=7f05f6964e00335b18a6435c595dc669.pdf",
+          "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=7f05f6964e00335b18a6435c595dc669.pdf",
           "ext": ".pdf",
           "preview": true
         }

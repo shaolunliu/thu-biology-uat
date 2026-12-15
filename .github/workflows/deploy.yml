@@ -46,6 +46,17 @@ jobs:
 
       - run: python3 fetch_photos.py
 
+      - name: Keep files moved from the old site in the repo
+        run: |
+          # 從舊站 biology-o.thu.edu.tw 下載到的附件與照片提交進 repo，新站之後不再依賴舊站
+          git config user.name "thu-biology-bot"
+          git config user.email "biology@thu.edu.tw"
+          python3 fetch_photos.py --list-legacy | while IFS= read -r f; do git add -f -- "$f"; done
+          if ! git diff --cached --quiet; then
+            git commit -m "從舊站搬入附件與照片 [skip ci]"
+            git push origin HEAD:main || echo "::warning::舊站檔案的 commit 推送失敗，下次建置會再試"
+          fi
+
       - name: Build site
         env:
           SITE_STAGING: ${{ vars.SITE_STAGING || '0' }}

@@ -58,6 +58,15 @@ def page_ref(pid):
     return pid, "", href(page, anc)
 
 
+def child_ref(parent, c):
+    """子頁代號：先找同一主頁下的子頁，找不到再找其他主頁（例如獎助學金子頁放在 admissions 底下）"""
+    if c.split("-")[0] in PARENT_TITLE or c in SUB:
+        return c
+    if f"{parent}-{c}" in SUB:
+        return f"{parent}-{c}"
+    return next((k for k, v in SUB.items() if v["id"] == c), f"{parent}-{c}")
+
+
 def page_cards(ids):
     lis = ""
     for pid in ids:
@@ -470,7 +479,7 @@ def page_sub(pid, a):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("children"):
         body += '<section><h2>' + ("冠名獎助學金" if a["id"] in ("scholarships", "fund-regulations") else "相關頁面") + "</h2>" + page_cards(
-            [c if c.split("-")[0] in PARENT_TITLE else f"{parent}-{c}" for c in a["children"]]) + "</section>"
+            [child_ref(parent, c) for c in a["children"]]) + "</section>"
     used = {i for blk in a.get("blocks", []) for i in blk.get("files", [])}
     rest = dict((k, a[k]) for k in ("images", "files", "links") if k in a)
     if "files" in rest:
@@ -724,7 +733,7 @@ def page_sections(key):
         paras = "".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))
         links = link_list(s["links"]) if s.get("links") else ""
         if s.get("pages"):
-            links += page_cards([x if "-" in x or "#" in x else "academics-" + x for x in s["pages"]])
+            links += page_cards(["academics-" + x if x.partition("#")[0] in ACAD else x for x in s["pages"]])
         money = money_html() if s.get("builtin") == "money" else (outcomes_html() if s.get("builtin") == "outcomes" else "")
         secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{paras}{money}{links}</section>'
     if p.get("faq"):

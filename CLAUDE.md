@@ -72,6 +72,7 @@
   - `deadline` 過期、`event_date` 已過，網頁會自動標示「已截止」「已結束」，不需手動改。
 - 教師：`group` 為 `biomed` 或 `ecology`；`photo` 可填 `assets/img/xxx.jpg`，沒填會顯示姓氏圓章。
 - 檔案（PDF、照片）放 `assets/files/`、`assets/img/`，連結寫相對路徑如 `assets/files/handbook.pdf`。
+- 舊站檔案的原始網址一律寫 `https://biology-o.thu.edu.tw/...`（`biology.thu.edu.tw` 已是新站，舊路徑會 404）。GitHub Actions 建置時下載後會自動提交進 repo；只在內文連結用到、沒掛在 `files` 清單的檔案，登記在 `data/legacy_files.json`。
 
 ## 寫作規範
 

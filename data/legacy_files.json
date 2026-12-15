@@ -1,0 +1,11 @@
+{
+  "_說明": "沒有掛在任何頁面 files 清單、但內文連結會用到的舊站檔案。fetch_photos.py 會下載到 assets/files/<id><ext>，連結請寫 assets/files/<id><ext>。",
+  "files": [
+    {
+      "id": "report-2025-thanks",
+      "label": "2025 年度報告（含受獎學生感謝信）",
+      "file_source": "https://biology-o.thu.edu.tw/files/users/2954/2025%E5%B9%B4%E5%BA%A6%E5%A0%B1%E5%91%8A.pdf",
+      "ext": ".pdf"
+    }
+  ]
+}
