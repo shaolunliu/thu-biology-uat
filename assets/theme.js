@@ -83,16 +83,29 @@
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "xmas-music"; btn.setAttribute("aria-pressed", "false");
     function label() { btn.innerHTML = (on ? "⏸ <span class=\"xm-long\">暫停</span>" : "♪ <span class=\"xm-long\">播放</span>") + M.label; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
-    btn.addEventListener("click", function () {
+    function setOn(v) {
+      if (v === on) return;
       if (!ctx) {
         ctx = new AC(); out = ctx.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = 2200; out.connect(ctx.destination);
       }
-      on = !on;
+      on = v;
       if (on) { ctx.resume(); var st = ctx.currentTime + 0.15; tracks.forEach(function (tr) { tr.i = 0; tr.t = st; }); schedule(); timer = setInterval(schedule, 250); }
       else { clearInterval(timer); ctx.suspend(); }
       label();
+    }
+    var KEY = "xmas-music-off", off = false;
+    try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation(); setOn(!on);
+      try { if (on) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "1"); } catch (e) {}
     });
     label(); document.body.appendChild(btn);
+    /* 瀏覽器不允許網頁一打開就出聲，所以在訪客第一次點擊或按鍵時自動開始；按過暫停的人不再自動播放 */
+    if (!off) {
+      var go = function () { ["pointerdown", "keydown", "touchend"].forEach(function (t) { document.removeEventListener(t, go, true); }); setOn(true); };
+      ["pointerdown", "keydown", "touchend"].forEach(function (t) { document.addEventListener(t, go, true); });
+      try { var probe = new AC(); if (probe.state === "running") { probe.close(); go(); } else probe.close(); } catch (e) {}
+    }
   }
   document.addEventListener("DOMContentLoaded", function () {
     var M = T.music, mq = false;
