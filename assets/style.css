@@ -493,3 +493,6 @@ ul.plain{list-style:none;padding:0;margin:0}
 .xmas-music:focus-visible{outline:3px solid #F0E442;outline-offset:2px}
 @media print{.xmas-music{display:none}}
 @media (max-width:600px){.xmas-music{font-size:.95rem;padding:9px 14px;right:10px;bottom:10px}.xmas-music .xm-long{display:none}}
+/* 手機上音樂按鈕縮小，並在頁尾留空間，避免蓋住內容 */
+@media (max-width:600px){.xmas-music{font-size:.85rem;padding:7px 12px;opacity:.92}}
+body:has(.xmas-music){padding-bottom:64px}

@@ -100,7 +100,7 @@
     }
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "xmas-music"; btn.setAttribute("aria-pressed", "false");
-    function label() { btn.innerHTML = (on ? "⏸ <span class=\"xm-long\">暫停</span>" : "♪ <span class=\"xm-long\">播放</span>") + M.label; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+    function label() { btn.innerHTML = (on ? "♪ 暫停" : "♪ 播放") + M.label; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
     function setOn(v) {
       if (v === on) return;
       if (!ctx) {
