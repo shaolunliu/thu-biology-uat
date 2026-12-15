@@ -48,8 +48,8 @@ jobs:
 
       - name: Build site
         env:
-          SITE_STAGING: ${{ vars.SITE_STAGING || '1' }}
-          BASE_PATH: ${{ vars.BASE_PATH || github.event.repository.name }}
+          SITE_STAGING: ${{ vars.SITE_STAGING || '0' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
         run: python3 build.py
 
       - uses: actions/configure-pages@v5
