@@ -47,97 +47,32 @@
     var el = document.createElement("div"); el.className = "xmas-lights"; el.innerHTML = s + "</div>";
     hdr.appendChild(el);
   }
-  /* 聖誕音樂：訪客按下才播放，用 Web Audio 即時合成柔和的音樂盒音色；曲目〈平安夜〉與〈普世歡騰〉輪流循環（皆為公版），無音檔 */
-  var SN_MEL = "G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,"
-    + "A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,"
-    + "D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1,G4 1,E4 1,G4 1.5,F4 .5,D4 1,C4 6,- 3";
-  var SN_BASS = "C3 3,C3 3,C3 3,C3 3,G2 3,G2 3,C3 3,C3 3,F2 3,F2 3,C3 3,C3 3,F2 3,F2 3,C3 3,C3 3,G2 3,G2 3,C3 3,C3 3,C3 3,G2 3,C3 6,- 3";
-  var JW_MEL = "C5 2,B4 1.5,A4 .5,G4 3,F4 1,E4 2,D4 2,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 6,"
-    + "C5 1,C5 1,B4 1,A4 1,G4 1,G4 1.5,F4 .5,E4 1,C5 1,C5 1,B4 1,A4 1,G4 1,G4 1.5,F4 .5,E4 1,"
-    + "E4 1,E4 1,E4 1,E4 .5,F4 .5,G4 3,F4 .5,E4 .5,D4 1,D4 1,D4 1,D4 .5,E4 .5,F4 3,E4 .5,D4 .5,"
-    + "C4 1,C5 2,A4 1,G4 1.5,F4 .5,E4 1,F4 1,E4 2,D4 2,C4 4,- 4";
-  function parse(str) {
-    var S = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-    return str.split(",").map(function (x) {
-      var p = x.trim().split(" "), m = /^([A-G])(s?)(\d)$/.exec(p[0]);
-      return [m ? 12 * (parseInt(m[3], 10) + 1) + S[m[1]] + (m[2] ? 1 : 0) : null, parseFloat(p[1])];
-    });
-  }
+  /* 聖誕音樂：〈平安夜〉與〈普世歡騰〉（皆為公版）的音樂盒版本，assets/audio/xmas.mp3，循環播放。
+     用 <audio> 播放，手機（含 iPhone 靜音鍵）較穩定；瀏覽器規定要在訪客第一次點擊後才能出聲。 */
   function music(M) {
-    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    /* 兩首輪流循環：〈平安夜〉（1818）、〈普世歡騰〉（1839），皆為公版 */
-    var SONGS = [[[SN_MEL, 0.09], [SN_BASS, 0.035]], [[JW_MEL, 0.095]]].map(function (song) {
-      var ev = [], len = 0;
-      song.forEach(function (tr) {
-        var t = 0;
-        parse(tr[0]).forEach(function (n) { if (n[0] !== null) ev.push([t, n[0], n[1], tr[1]]); t += n[1]; });
-        len = Math.max(len, t);
-      });
-      ev.sort(function (x, y) { return x[0] - y[0]; });
-      return { ev: ev, len: len };
-    });
-    var cur = 0, ei = 0, base = 0;
-    var ctx = null, out = null, timer = null, on = false, beat = 60 / 76;
-    function tone(midi, t, d, vol) {
-      var f = 440 * Math.pow(2, (midi - 69) / 12), g = ctx.createGain(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
-      o.type = "sine"; o.frequency.value = f; o2.type = "sine"; o2.frequency.value = f * 2; g2.gain.value = 0.08;
-      var len = Math.max(1.2, d * beat * 1.3);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(out);
-      o.start(t); o2.start(t); o.stop(t + len + 0.1); o2.stop(t + len + 0.1);
-    }
-    function schedule() {
-      for (;;) {
-        var S = SONGS[cur];
-        if (ei >= S.ev.length) {
-          if (base + S.len * beat > ctx.currentTime + 0.8) return;
-          base += S.len * beat; cur = (cur + 1) % SONGS.length; ei = 0; continue;
-        }
-        var e = S.ev[ei], t = base + e[0] * beat;
-        if (t > ctx.currentTime + 0.8) return;
-        tone(e[1], t, e[2], e[3]); ei++;
-      }
-    }
-    var btn = document.createElement("button");
+    var au = new Audio(); au.src = M.src || "assets/audio/xmas.mp3"; au.loop = true; au.preload = "none"; au.volume = 0.6;
+    au.setAttribute("playsinline", "");
+    var on = false, btn = document.createElement("button");
     btn.type = "button"; btn.className = "xmas-music"; btn.setAttribute("aria-pressed", "false");
-    function label() { btn.innerHTML = (on ? "♪ 暫停" : "♪ 播放") + M.label; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+    function label() { btn.textContent = (on ? "♪ 暫停" : "♪ 播放") + M.label; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
     function setOn(v) {
-      if (v === on) return;
-      if (!ctx) {
-        /* iPhone：設為播放型音訊，靜音鍵開著也能出聲（Safari 16.4 以上） */
-        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
-        ctx = new AC(); out = ctx.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = 2200; out.connect(ctx.destination);
-        /* 在使用者手勢中播一段無聲緩衝，iOS 才會解鎖音訊 */
-        try { var bs = ctx.createBufferSource(); bs.buffer = ctx.createBuffer(1, 1, 22050); bs.connect(ctx.destination); bs.start(0); } catch (e) {}
-      }
-      on = v;
-      if (on) { ctx.resume(); cur = 0; ei = 0; base = ctx.currentTime + 0.15; schedule(); timer = setInterval(schedule, 250); }
-      else { clearInterval(timer); ctx.suspend(); }
+      if (v) { var pr = au.play(); on = true; if (pr && pr.catch) pr.catch(function () { on = false; label(); }); }
+      else { au.pause(); on = false; }
       label();
     }
-    var KEY = "xmas-music-off", off = false, EVTS_OFF = function () {};
+    var KEY = "xmas-music-off", off = false, EVTS = ["touchend", "click", "keydown"];
     try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    function stopAuto() { EVTS.forEach(function (t) { document.removeEventListener(t, go, true); }); }
+    function go(ev) {
+      if (ev && ev.target && btn.contains(ev.target)) return; /* 直接按音樂按鈕時交給按鈕處理 */
+      stopAuto(); if (!on) setOn(true);
+    }
     btn.addEventListener("click", function (ev) {
-      ev.stopPropagation(); setOn(!on);
-      if (on) EVTS_OFF();
+      ev.stopPropagation(); stopAuto(); setOn(!on);
       try { if (on) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "1"); } catch (e) {}
     });
     label(); document.body.appendChild(btn);
-    document.addEventListener("visibilitychange", function () { if (on && ctx && document.visibilityState === "visible") ctx.resume(); });
-    /* 瀏覽器不允許網頁一打開就出聲，所以在訪客第一次點擊或按鍵時自動開始；按過暫停的人不再自動播放 */
-    if (!off) {
-      /* 手機只認 touchend／click 為可出聲的手勢，所以不用 pointerdown */
-      var EVTS = ["touchend", "click", "keydown"];
-      var go = function (ev) {
-        if (ev && ev.target && btn.contains(ev.target)) return; /* 直接按音樂按鈕時交給按鈕處理 */
-        setOn(true);
-        if (ctx && ctx.state === "running") EVTS.forEach(function (t) { document.removeEventListener(t, go, true); });
-        else if (ctx) ctx.resume();
-      };
-      EVTS.forEach(function (t) { document.addEventListener(t, go, true); });
-      EVTS_OFF = function () { EVTS.forEach(function (t) { document.removeEventListener(t, go, true); }); };
-      try { var probe = new AC(); if (probe.state === "running") { probe.close(); go(); } else probe.close(); } catch (e) {}
-    }
+    if (!off) EVTS.forEach(function (t) { document.addEventListener(t, go, true); });
   }
   document.addEventListener("DOMContentLoaded", function () {
     var M = T.music, mq = false;
