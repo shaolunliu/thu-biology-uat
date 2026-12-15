@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif">
+<title>東海生科近五年合作單位類型</title><rect width="640" height="360" fill="#fbfaf6" style="fill:var(--paper,#fbfaf6)"/>
+<line x1="320" y1="180" x2="226" y2="136" stroke="#0072B2" stroke-width="4"/>
+<line x1="320" y1="180" x2="414" y2="136" stroke="#D55E00" stroke-width="4"/>
+<line x1="320" y1="180" x2="226" y2="224" stroke="#009E73" stroke-width="4"/>
+<line x1="320" y1="180" x2="414" y2="224" stroke="#9A6B00" stroke-width="4" stroke-dasharray="10 7"/>
+<rect x="16" y="16" width="210" height="120" rx="12" fill="#fff" stroke="#0072B2" stroke-width="3"/>
+<circle cx="46" cy="50" r="12" fill="#0072B2"/>
+<text x="70" y="62" font-size="36" font-weight="700" fill="#0072B2">28<tspan font-size="20" dx="4" fill="#333">所</tspan></text>
+<text x="34" y="96" font-size="19" font-weight="700" fill="#222">國內大學</text>
+<text x="34" y="122" font-size="16" fill="#444">臺大、中興、臺師大</text>
+<rect x="414" y="16" width="210" height="120" rx="12" fill="#fff" stroke="#D55E00" stroke-width="3"/>
+<rect x="433" y="39" width="22" height="22" fill="#D55E00"/>
+<text x="468" y="62" font-size="36" font-weight="700" fill="#D55E00">12<tspan font-size="20" dx="4" fill="#333">家</tspan></text>
+<text x="432" y="96" font-size="19" font-weight="700" fill="#222">醫院</text>
+<text x="432" y="122" font-size="16" fill="#444">臺中榮總、彰基</text>
+<rect x="16" y="224" width="210" height="120" rx="12" fill="#fff" stroke="#009E73" stroke-width="3"/>
+<polygon points="46,245 59,269 33,269" fill="#009E73"/>
+<text x="70" y="270" font-size="36" font-weight="700" fill="#009E73">8<tspan font-size="20" dx="4" fill="#333">個</tspan></text>
+<text x="34" y="304" font-size="19" font-weight="700" fill="#222">研究機構與政府單位</text>
+<text x="34" y="330" font-size="16" fill="#444">中研院、科博館、林試所</text>
+<rect x="414" y="224" width="210" height="120" rx="12" fill="#fff" stroke="#9A6B00" stroke-width="3" stroke-dasharray="10 6"/>
+<polygon points="444,244 458,258 444,272 430,258" fill="#9A6B00"/>
+<text x="468" y="270" font-size="36" font-weight="700" fill="#9A6B00">72<tspan font-size="20" dx="4" fill="#333">個</tspan></text>
+<text x="432" y="304" font-size="19" font-weight="700" fill="#222">國家／地區（國外）</text>
+<text x="432" y="330" font-size="16" fill="#444">美、中、日、澳、英、法</text>
+<circle cx="320" cy="180" r="62" fill="#1f4d3a" style="fill:var(--green,#1f4d3a)"/>
+<text x="320" y="176" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">東海生科</text>
+<text x="320" y="204" font-size="18" fill="#fff" text-anchor="middle">153 篇論文</text>
+<text x="320" y="352" font-size="16" fill="#444" text-anchor="middle">實線：國內　虛線：國外</text>
+</svg>

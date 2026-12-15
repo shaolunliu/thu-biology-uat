@@ -496,3 +496,13 @@ ul.plain{list-style:none;padding:0;margin:0}
 /* 手機上音樂按鈕縮小，並在頁尾留空間，避免蓋住內容 */
 @media (max-width:600px){.xmas-music{font-size:.85rem;padding:7px 12px;opacity:.92}}
 body:has(.xmas-music){padding-bottom:64px}
+
+/* 研究成果頁：合作網絡 */
+.collab figure{margin:1rem 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:760px}
+.collab figure img,.collab figure svg{display:block;width:100%;height:auto}
+.collab figcaption{font-size:.9rem;color:var(--muted);padding:6px 12px}
+.collab-cases{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px}
+.collab-case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px}
+.collab-case h3{margin:0 0 .4rem;font-size:1.1rem}
+.collab-case p{margin:0}
+@media (max-width:640px){.collab-cases{grid-template-columns:1fr}}

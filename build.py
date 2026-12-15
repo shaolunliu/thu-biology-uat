@@ -35,6 +35,12 @@ PEOPLE = load("people")
 NEWS = load("news")
 PAGES = load("pages")
 PUBS = load("publications")["by_teacher"]
+PUB_N = load("publications").get("counts", {})
+
+
+def npubs(slug):
+    """近五年論文總數（清單只列最近 10 篇）"""
+    return max(PUB_N.get(slug, 0), len(PUBS.get(slug, [])))
 COURSES = load("courses") if (DATA / "courses.json").exists() else None
 ACAD = {x["id"]: x for x in load("academic_pages")["pages"]} if (DATA / "academic_pages.json").exists() else {}
 SUB = {f'{x["parent"]}-{x["id"]}': x for x in load("subpages")["pages"]} if (DATA / "subpages.json").exists() else {}
@@ -117,7 +123,7 @@ NAV = [
     ("index", "首頁", []),
     ("about", "關於本系", [("chair", "系主任的話"), ("divisions", "兩組特色"), ("giving", "基金捐款")]),
     ("faculty", "師資陣容", [("biomed", "生物醫學組"), ("ecology", "生態暨生物多樣性組"), ("adjunct", "兼任教師"), ("honorary", "榮譽講座教授"), ("retired", "退休教師"), ("memorial", "懷念師長"), ("staff", "行政人員"), ("assistants", "教學助教")]),
-    ("research", "研究成果", [("highlights", "研究亮點"), ("by-faculty", "各實驗室論文"), ("outputs", "學術成果")]),
+    ("research", "研究成果", [("collab", "合作網絡"), ("highlights", "研究亮點"), ("by-faculty", "各實驗室論文"), ("outputs", "學術成果")]),
     ("news", "最新消息", [(c["id"], c["name"]) for c in NEWS["categories"]]),
     ("academics", "課程與修業", [(s["id"], s["title"]) for s in PAGES["academics"]["sections"]]),
     ("admissions", "招生資訊", [(s["id"], s["title"]) for s in PAGES["admissions"]["sections"]]),
@@ -278,7 +284,7 @@ def faculty_card(p):
   <p class="f-title">{e(p['title'])}<span class="f-group">｜{e(g['name'])}</span></p>
   <ul class="tags">{tags}</ul>
   <p class="f-contact"><a href="mailto:{e(p['email'])}">{e(p['email'])}</a><br>分機 {e(p['ext'])}</p>{site}
-  <p class="f-more"><a href="{href('faculty-' + p['slug'])}">研究與近期論文{f"（{len(PUBS.get(p['slug'], []))} 篇）" if PUBS.get(p['slug']) else ""}</a></p></div>
+  <p class="f-more"><a href="{href('faculty-' + p['slug'])}">研究與近期論文{f"（{npubs(p['slug'])} 篇）" if npubs(p['slug']) else ""}</a></p></div>
 </article>"""
 
 
@@ -722,11 +728,26 @@ def outcomes_html():
             + (bar_chart(o["trend"]) if o.get("trend") else ""))
 
 
+def collab_html(s):
+    # 圖直接內嵌，中心圓與底色跟著四季／節慶配色（CSS 變數）變化；單獨開檔時用預設色
+    svg = (ROOT / s["figure"]).read_text(encoding="utf-8")
+    svg = svg.replace("<svg ", f'<svg role="img" aria-label="{e(s["alt"])}" ', 1)
+    cases = "".join(
+        f'<article class="collab-case hl-{e(c["group"])}"><h3>{e(c["title"])}</h3><p>{e(c["text"])}</p></article>'
+        for c in s.get("cases", []))
+    return f"""<section id="{s['id']}" class="collab"><h2>{e(s['title'])}</h2><p>{e(s['lead'])}</p>
+<figure><a href="{e(s['figure'])}" target="_blank" rel="noopener" title="開新視窗放大圖片">{svg}</a>
+<figcaption>{e(s['caption'])}</figcaption></figure><div class="collab-cases">{cases}</div></section>"""
+
+
 def page_sections(key):
     p = PAGES[key]
     toc = "".join(f'<li><a href="{href(key, s["id"])}">{e(s["title"])}</a></li>' for s in p["sections"]) if len(p["sections"]) > 1 else ""
     secs = ""
     for s in p["sections"]:
+        if s.get("builtin") == "collab":
+            secs += collab_html(s)
+            continue
         if s.get("builtin") == "coursemap":
             secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{course_map_html()}</section>'
             continue
@@ -870,7 +891,7 @@ def page_faculty_detail(p):
 <div class="wrap content narrow">
 <section class="prof">{photo}<div><h2>研究專長</h2><ul class="tags">{tags}</ul>
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
-{lab}<section id="publications"><h2>近期論文</h2>{plist}
+{lab}<section id="publications"><h2>近期論文</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
 <p class="note">資料來源：ORCID／OpenAlex，每週自動更新（最近更新 {e(load('publications').get('updated', ''))}）。</p></section>
 <section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
@@ -881,7 +902,7 @@ def research_by_faculty():
     for g in PEOPLE["groups"]:
         lis = "".join(
             f'<li><a href="{href("faculty-" + f["slug"])}">{e(f["name"])}</a>：{e("、".join(f["expertise"][:3]))}'
-            f'{f"（近期論文 {len(PUBS.get(f["slug"], []))} 篇）" if PUBS.get(f["slug"]) else ""}</li>'
+            f'{f"（近五年論文 {npubs(f["slug"])} 篇）" if npubs(f["slug"]) else ""}</li>'
             for f in PEOPLE["faculty"] if f["group"] == g["id"])
         rows += f'<h3>{e(g["name"])}</h3><ul class="by-fac">{lis}</ul>'
     return f'<section id="by-faculty"><h2>各實驗室研究與論文</h2>{rows}</section>'

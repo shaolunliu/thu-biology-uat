@@ -52,7 +52,7 @@
 
 ## 論文自動更新
 
-- `update_publications.py` 每週由 GitHub Actions 執行：ORCID 優先，其次 OpenAlex（預設只收作者單位含東海大學的論文），每人保留近 5 年最新 10 篇。
+- `update_publications.py` 每週由 GitHub Actions 執行：ORCID 優先，其次 OpenAlex（預設只收作者單位含東海大學的論文），每人保留近 5 年最新 10 篇，近 5 年總篇數另存在 `counts`（研究成果頁與師資頁顯示總數）。
 - 結果寫入 `data/publications.json`（不要手改）與 `publications_report.md`（本週新增清單，給系辦檢查）。
 - 目前的 ORCID／OpenAlex 編號是依姓名比對取得，**請各老師確認**；同名作者或合併錯誤的資料庫檔案會造成誤收，處理方式是加 `exclude_doi` 或改填正確的 ORCID。
 - 建議請每位老師維護自己的 ORCID 公開著作清單，這是最準確的來源。

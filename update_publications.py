@@ -122,14 +122,14 @@ def clean(items, sch):
         seen.add(key)
         out.append(it)
     out.sort(key=lambda i: (i.get("date") or str(i.get("year") or "")), reverse=True)
-    return out[:MAX_ITEMS]
+    return out  # 完整清單；網站只列前 MAX_ITEMS 篇，總數另存 counts
 
 
 def main():
     people = json.loads(PEOPLE.read_text(encoding="utf-8"))
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"by_teacher": {}}
     since = date.today().year - YEARS
-    result, report = {}, []
+    result, counts, report = {}, {}, []
     for f in people["faculty"]:
         sch = f.get("scholar", {})
         slug, items, src = f["slug"], [], ""
@@ -141,21 +141,27 @@ def main():
         except Exception as ex:  # 網路錯誤：沿用舊資料
             print(f"! {f['name']}: {ex}；沿用舊資料")
             result[slug] = old["by_teacher"].get(slug, [])
+            if slug in old.get("counts", {}):
+                counts[slug] = old["counts"][slug]
             continue
-        items = clean(items, sch)
+        full = clean(items, sch)
+        items = full[:MAX_ITEMS]
+        counts[slug] = len(full)
         if not items and old["by_teacher"].get(slug):
             items = old["by_teacher"][slug]  # 新來源查無資料時不清空
+            counts[slug] = old.get("counts", {}).get(slug, len(items))
         old_keys = {norm_doi(i.get("doi")) or i["title"].lower() for i in old["by_teacher"].get(slug, [])}
         new = [i for i in items if (norm_doi(i.get("doi")) or i["title"].lower()) not in old_keys]
         for i in new:
             report.append(f"- **{f['name']}**（{src}）{i.get('year')}：{i['title']} — {i.get('journal','')} {('https://doi.org/' + i['doi']) if i.get('doi') else ''}")
         result[slug] = items
-        print(f"✓ {f['name']}: {len(items)} 篇（{src}，新增 {len(new)}）")
+        print(f"✓ {f['name']}: {counts[slug]} 篇（列出 {len(items)}）（{src}，新增 {len(new)}）")
         time.sleep(0.3)
     OUT.write_text(json.dumps({
         "_說明": old.get("_說明", "由 update_publications.py 自動產生"),
         "updated": date.today().isoformat(),
         "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
+        "counts": counts,
         "by_teacher": result}, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(f"# 論文更新報告 {date.today().isoformat()}\n\n"
                       + ("\n".join(report) if report else "本次沒有新增論文。")
