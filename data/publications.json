@@ -1,6 +1,6 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
   "by_teacher": {
     "yu-chen-tsai": [
@@ -191,25 +191,39 @@
     ],
     "ya-lan-chang": [
       {
+        "year": 2025,
+        "date": "2025-11-05",
+        "title": "Hsp90 co-chaperone FKBP4 facilitates CCT8 folding and connects Hsp90 to chaperonin-dependent proteostasis",
+        "journal": "Journal of Biological Chemistry",
+        "doi": "10.1016/j.jbc.2025.110914"
+      },
+      {
+        "year": 2025,
+        "date": "2025-06-07",
+        "title": "EGFR phosphorylates DNAJB1 to suppress α-synuclein aggregation in Parkinson's disease",
+        "journal": "npj Parkinson's Disease",
+        "doi": "10.1038/s41531-025-01006-y"
+      },
+      {
         "year": 2023,
-        "date": "2023-10-03",
-        "title": "DHA alleviated hepatic and adipose inflammation with increased adipocyte browning in high-fat diet-induced obese mice",
-        "journal": "The Journal of Nutritional Biochemistry",
-        "doi": "10.1016/j.jnutbio.2023.109457"
+        "date": "2023-12-18",
+        "title": "The HSP40 family chaperone isoform DNAJB6b prevents neuronal cells from tau aggregation",
+        "journal": "BMC Biology",
+        "doi": "10.1186/s12915-023-01798-6"
       },
       {
-        "year": 2021,
-        "date": "2021-02-19",
-        "title": "Exosomal HMGB1 Promoted Cancer Malignancy",
-        "journal": "Cancers",
-        "doi": "10.3390/cancers13040877"
+        "year": 2017,
+        "date": "2017-07-04",
+        "title": "Yeast Cip1 is activated by environmental stress to inhibit Cdk1–G1 cyclins via Mcm1 and Msn2/4",
+        "journal": "Nature Communications",
+        "doi": "10.1038/s41467-017-00080-y"
       },
       {
-        "year": 2021,
-        "date": "2021-01-21",
-        "title": "DHA attenuated Japanese Encephalitis virus infection-induced neuroinflammation and neuronal cell death in cultured rat Neuron/glia",
-        "journal": "Brain Behavior and Immunity",
-        "doi": "10.1016/j.bbi.2021.01.012"
+        "year": 2015,
+        "date": "2015-03-01",
+        "title": "Instability of succinate dehydrogenase in SDHD polymorphism connects reactive oxygen species production to nuclear and mitochondrial genomic mutations in yeast",
+        "journal": "Antioxidants & Redox Signaling",
+        "doi": "10.1089/ars.2014.5966"
       }
     ],
     "hui-chen-lin": [
