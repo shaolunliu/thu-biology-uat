@@ -229,17 +229,61 @@
       "title": "助理教授",
       "group": "biomed",
       "expertise": [
-        "老化生物學"
+        "老化生物學",
+        "蛋白質品質管制",
+        "神經退化性疾病",
+        "細胞壓力反應",
+        "酵母菌模式生物"
       ],
       "email": "yalanchang@thu.edu.tw",
-      "ext": "32430",
+      "ext": "32430（辦公室）、32431（實驗室）",
       "website": "",
       "scholar": {
         "orcid": "",
         "openalex": [],
         "tunghai_only": true,
-        "exclude_doi": [],
-        "extra": []
+        "exclude_doi": [
+          "10.1016/j.jnutbio.2023.109457",
+          "10.3390/cancers13040877",
+          "10.1016/j.bbi.2021.01.012"
+        ],
+        "extra": [
+          {
+            "year": 2025,
+            "date": "2025-11-05",
+            "title": "Hsp90 co-chaperone FKBP4 facilitates CCT8 folding and connects Hsp90 to chaperonin-dependent proteostasis",
+            "journal": "Journal of Biological Chemistry",
+            "doi": "10.1016/j.jbc.2025.110914"
+          },
+          {
+            "year": 2025,
+            "date": "2025-06-07",
+            "title": "EGFR phosphorylates DNAJB1 to suppress α-synuclein aggregation in Parkinson's disease",
+            "journal": "npj Parkinson's Disease",
+            "doi": "10.1038/s41531-025-01006-y"
+          },
+          {
+            "year": 2023,
+            "date": "2023-12-18",
+            "title": "The HSP40 family chaperone isoform DNAJB6b prevents neuronal cells from tau aggregation",
+            "journal": "BMC Biology",
+            "doi": "10.1186/s12915-023-01798-6"
+          },
+          {
+            "year": 2017,
+            "date": "2017-07-04",
+            "title": "Yeast Cip1 is activated by environmental stress to inhibit Cdk1–G1 cyclins via Mcm1 and Msn2/4",
+            "journal": "Nature Communications",
+            "doi": "10.1038/s41467-017-00080-y"
+          },
+          {
+            "year": 2015,
+            "date": "2015-03-01",
+            "title": "Instability of succinate dehydrogenase in SDHD polymorphism connects reactive oxygen species production to nuclear and mitochondrial genomic mutations in yeast",
+            "journal": "Antioxidants & Redox Signaling",
+            "doi": "10.1089/ars.2014.5966"
+          }
+        ]
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/8d12f37569d82f8205d1b6eb899a2217.jpg"
     },

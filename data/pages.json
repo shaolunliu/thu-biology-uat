@@ -1030,6 +1030,32 @@
         "figure": "assets/figures/hl-chen-3-art.svg"
       },
       {
+        "id": "hl-changyl-1",
+        "group": "biomed",
+        "teacher": "ya-lan-chang",
+        "topic": "神經退化疾病",
+        "headline": "分子伴護蛋白能減少 tau 蛋白結塊嗎？",
+        "summary": [
+          "阿茲海默症患者的神經細胞裡，tau 蛋白會異常聚集成塊。細胞內有一群稱為分子伴護蛋白的蛋白質，負責協助其他蛋白質正確摺疊。研究團隊以人類神經母細胞瘤細胞株 SH-SY5Y 為模式，探討 HSP40 家族成員 DNAJB6 與 tau 聚集的關係。",
+          "降低 DNAJB6 的表現會讓 tau 聚集增加，大量表現它的異構體 DNAJB6b 則能減少聚集，而且需要 DNAJB6b 的 J 結構域才有這個效果。DNAJB6b 會和 tau 結合；在 tau 病變的小鼠模式中，也看到 DNAJB6 表現下降、tau 聚集增加。張雅嵐老師是第一作者，這項研究是她加入東海前在臺灣大學完成。"
+        ],
+        "skills": [
+          "細胞模式",
+          "蛋白質聚集分析",
+          "基因表現操控",
+          "蛋白質交互作用分析"
+        ],
+        "paper": {
+          "title": "The HSP40 family chaperone isoform DNAJB6b prevents neuronal cells from tau aggregation",
+          "journal": "BMC Biology",
+          "year": 2023,
+          "doi": "10.1186/s12915-023-01798-6"
+        },
+        "role": "加入東海前研究",
+        "figure": "assets/figures/hl-changyl-1-art.svg",
+        "alt": "插畫。降低 DNAJB6 時，神經細胞裡的 tau 蛋白結塊增加；大量表現 DNAJB6b 時，它與 tau 結合，結塊減少，這個效果需要 J 結構域。"
+      },
+      {
         "id": "hl-wen-2",
         "group": "ecology",
         "teacher": "colin-kuo-chang-wen",
