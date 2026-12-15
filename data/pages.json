@@ -1030,6 +1030,58 @@
         "figure": "assets/figures/hl-chen-3-art.svg"
       },
       {
+        "id": "hl-changyl-2",
+        "group": "biomed",
+        "teacher": "ya-lan-chang",
+        "topic": "蛋白質摺疊",
+        "headline": "細胞裡的摺疊幫手會互相支援嗎？",
+        "summary": [
+          "蛋白質要摺成正確的立體形狀才能發揮功能。真核細胞裡有 Hsp70、Hsp90 和伴護素複合體三套分子伴護蛋白系統協助摺疊，但它們之間怎麼合作還不太清楚。FKBP4 是 Hsp90 的輔助蛋白，在多種癌症中表現量會升高。",
+          "研究團隊用鄰近生物素標記（BioID）找出靠近 FKBP4–Hsp90 複合體的蛋白質，發現伴護素複合體的次單元 CCT8 是其中之一。降低 FKBP4 會讓 CCT8 聚集，由 CCT8 協助摺疊的 CDK2 和 α-tubulin 也變得不穩定，顯示兩套摺疊系統之間有合作關係。張雅嵐老師是第二作者，這項研究是她加入東海前在臺灣大學完成。"
+        ],
+        "skills": [
+          "鄰近標記蛋白質體學",
+          "質譜分析",
+          "基因表現操控",
+          "蛋白質聚集分析"
+        ],
+        "paper": {
+          "title": "Hsp90 co-chaperone FKBP4 facilitates CCT8 folding and connects Hsp90 to chaperonin-dependent proteostasis",
+          "journal": "Journal of Biological Chemistry",
+          "year": 2025,
+          "doi": "10.1016/j.jbc.2025.110914"
+        },
+        "role": "加入東海前研究",
+        "figure": "assets/figures/hl-changyl-2-art.svg",
+        "alt": "插畫。正常細胞裡 FKBP4 與 Hsp90 協助 CCT8 摺疊，CDK2 與 α-tubulin 穩定；降低 FKBP4 時，CCT8 結塊，CDK2 與 α-tubulin 變得不穩定。"
+      },
+      {
+        "id": "hl-changyl-3",
+        "group": "biomed",
+        "teacher": "ya-lan-chang",
+        "topic": "神經退化疾病",
+        "headline": "細胞怎麼清除帕金森氏症的蛋白質結塊？",
+        "summary": [
+          "帕金森氏症的特徵之一，是 α-synuclein 蛋白在多巴胺神經元裡累積。先前的試管實驗發現 DNAJB1 能拆解 α-synuclein 纖維，但它在神經細胞裡怎麼運作、受什麼調控，還不清楚。",
+          "研究團隊發現 DNAJB1 會透過 Hsp70 分子伴護系統幫忙清除 α-synuclein。表皮生長因子受體（EGFR）會把 DNAJB1 第 5 號酪胺酸磷酸化，讓它和 Hsp70 結合得更好，這一步是減少 α-synuclein 聚集的關鍵；這條路徑失調時，聚集會更嚴重。帕金森氏症患者的腦組織裡，EGFR 與 DNAJB1 的量也比較低。張雅嵐老師是共同作者，這項研究是她加入東海前在臺灣大學完成。"
+        ],
+        "skills": [
+          "細胞模式",
+          "蛋白質磷酸化分析",
+          "蛋白質聚集分析",
+          "人類腦組織分析"
+        ],
+        "paper": {
+          "title": "EGFR phosphorylates DNAJB1 to suppress α-synuclein aggregation in Parkinson's disease",
+          "journal": "npj Parkinson's Disease",
+          "year": 2025,
+          "doi": "10.1038/s41531-025-01006-y"
+        },
+        "role": "加入東海前研究",
+        "figure": "assets/figures/hl-changyl-3-art.svg",
+        "alt": "插畫。EGFR 把 DNAJB1 磷酸化後，DNAJB1 與 Hsp70 結合，α-synuclein 結塊變小；這條路徑失調時，α-synuclein 結塊變多。"
+      },
+      {
         "id": "hl-changyl-1",
         "group": "biomed",
         "teacher": "ya-lan-chang",

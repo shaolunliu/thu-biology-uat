@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<style>@keyframes a-grow{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}@keyframes a-shrink{0%,100%{transform:scale(1)}50%{transform:scale(.78)}}@keyframes a-bind{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}@keyframes a-fade{0%,100%{opacity:1}50%{opacity:.35}}@keyframes a-flow{to{stroke-dashoffset:-20}}@media (prefers-reduced-motion: no-preference){.a-o{transform-box:fill-box;transform-origin:center}.a-grow{animation:a-grow 2.4s ease-in-out infinite}.a-shrink{animation:a-shrink 2.4s ease-in-out infinite}.a-bind{animation:a-bind 2.4s ease-in-out infinite}.a-fade{animation:a-fade 2.4s ease-in-out infinite}.a-flow{animation:a-flow 1s linear infinite}.a-d1{animation-delay:.4s}.a-d2{animation-delay:.8s}}</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d2320"/></marker></defs>
+<rect width="640" height="360" fill="#fbfaf6"/>
+<text x="20" y="36" font-size="23" font-weight="700" text-anchor="start" fill="#1d2320">FKBP4 與 Hsp90 協助 CCT8 摺疊</text>
+<line x1="320" y1="58" x2="320" y2="318" stroke="#ddd6c4" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="165" y="76" font-size="19" font-weight="700" text-anchor="middle" fill="#1d2320">正常細胞</text>
+<rect x="52" y="96" width="92" height="38" rx="10" fill="#0072B2" stroke="#1d2320" stroke-width="2"/><text x="98.0" y="121.0" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">Hsp90</text>
+<g class="a-o a-bind"><rect x="150" y="96" width="98" height="38" rx="10" fill="#009E73" stroke="#1d2320" stroke-width="2"/><text x="199.0" y="121.0" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">FKBP4</text></g>
+<line x1="165" y1="138" x2="165" y2="160" stroke="#1d2320" stroke-width="3" marker-end="url(#ah)"/>
+<g class="a-o a-grow"><circle cx="165" cy="196" r="30" fill="#fff4dc" stroke="#E69F00" stroke-width="9"/><text x="165" y="202" font-size="16" font-weight="700" text-anchor="middle" fill="#1d2320">CCT8</text></g>
+<line x1="140" y1="222" x2="104" y2="244" stroke="#1d2320" stroke-width="3" marker-end="url(#ah)"/>
+<line x1="190" y1="222" x2="222" y2="244" stroke="#1d2320" stroke-width="3" marker-end="url(#ah)"/>
+<rect x="52" y="248" width="92" height="34" rx="10" fill="#CC79A7" stroke="#1d2320" stroke-width="2"/><text x="98.0" y="271.0" font-size="17" font-weight="700" text-anchor="middle" fill="#1d2320">CDK2</text>
+<rect x="176" y="248" width="112" height="34" rx="10" fill="#CC79A7" stroke="#1d2320" stroke-width="2"/><text x="232.0" y="271.0" font-size="17" font-weight="700" text-anchor="middle" fill="#1d2320">α-tubulin</text>
+<text x="165" y="310" font-size="16" font-weight="400" text-anchor="middle" fill="#52605a">CCT8 摺疊正常，下游蛋白穩定</text>
+<text x="475" y="76" font-size="19" font-weight="700" text-anchor="middle" fill="#1d2320">降低 FKBP4</text>
+<rect x="372" y="96" width="92" height="38" rx="10" fill="#0072B2" stroke="#1d2320" stroke-width="2"/><text x="418.0" y="121.0" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">Hsp90</text>
+<g class="a-o a-fade"><rect x="470" y="96" width="98" height="38" rx="10" fill="none" stroke="#52605a" stroke-width="2" stroke-dasharray="6 5"/><text x="519.0" y="121.0" font-size="17" font-weight="700" text-anchor="middle" fill="#52605a">FKBP4</text></g>
+<g class="a-o a-grow"><circle cx="470.0" cy="196.0" r="14.9" fill="#E69F00" stroke="#1d2320" stroke-width="2"/><circle cx="488.4" cy="186.8" r="12.6" fill="#E69F00" stroke="#1d2320" stroke-width="2"/><circle cx="452.8" cy="189.1" r="11.5" fill="#E69F00" stroke="#1d2320" stroke-width="2"/><circle cx="476.9" cy="210.9" r="12.6" fill="#E69F00" stroke="#1d2320" stroke-width="2"/><circle cx="458.5" cy="209.8" r="10.3" fill="#E69F00" stroke="#1d2320" stroke-width="2"/><circle cx="493.0" cy="206.3" r="10.3" fill="#E69F00" stroke="#1d2320" stroke-width="2"/><circle cx="467.7" cy="176.4" r="10.3" fill="#E69F00" stroke="#1d2320" stroke-width="2"/></g>
+<text x="548" y="202" font-size="16" font-weight="700" text-anchor="start" fill="#1d2320">CCT8 結塊</text>
+<g class="a-o a-fade a-d1"><rect x="372" y="248" width="92" height="34" rx="10" fill="none" stroke="#52605a" stroke-width="2" stroke-dasharray="6 5"/><text x="418.0" y="271.0" font-size="17" font-weight="700" text-anchor="middle" fill="#52605a">CDK2</text></g>
+<g class="a-o a-fade a-d2"><rect x="496" y="248" width="112" height="34" rx="10" fill="none" stroke="#52605a" stroke-width="2" stroke-dasharray="6 5"/><text x="552.0" y="271.0" font-size="17" font-weight="700" text-anchor="middle" fill="#52605a">α-tubulin</text></g>
+<text x="475" y="310" font-size="16" font-weight="400" text-anchor="middle" fill="#52605a">CCT8 聚集，CDK2、α-tubulin 不穩定</text>
+<text x="20" y="346" font-size="16" font-weight="400" text-anchor="start" fill="#52605a">實線框：蛋白質正常存在　虛線框：量變少或不穩定</text>
+</svg>
