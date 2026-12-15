@@ -104,24 +104,38 @@
     function setOn(v) {
       if (v === on) return;
       if (!ctx) {
+        /* iPhone：設為播放型音訊，靜音鍵開著也能出聲（Safari 16.4 以上） */
+        try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
         ctx = new AC(); out = ctx.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = 2200; out.connect(ctx.destination);
+        /* 在使用者手勢中播一段無聲緩衝，iOS 才會解鎖音訊 */
+        try { var bs = ctx.createBufferSource(); bs.buffer = ctx.createBuffer(1, 1, 22050); bs.connect(ctx.destination); bs.start(0); } catch (e) {}
       }
       on = v;
       if (on) { ctx.resume(); cur = 0; ei = 0; base = ctx.currentTime + 0.15; schedule(); timer = setInterval(schedule, 250); }
       else { clearInterval(timer); ctx.suspend(); }
       label();
     }
-    var KEY = "xmas-music-off", off = false;
+    var KEY = "xmas-music-off", off = false, EVTS_OFF = function () {};
     try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
     btn.addEventListener("click", function (ev) {
       ev.stopPropagation(); setOn(!on);
+      if (on) EVTS_OFF();
       try { if (on) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "1"); } catch (e) {}
     });
     label(); document.body.appendChild(btn);
+    document.addEventListener("visibilitychange", function () { if (on && ctx && document.visibilityState === "visible") ctx.resume(); });
     /* 瀏覽器不允許網頁一打開就出聲，所以在訪客第一次點擊或按鍵時自動開始；按過暫停的人不再自動播放 */
     if (!off) {
-      var go = function () { ["pointerdown", "keydown", "touchend"].forEach(function (t) { document.removeEventListener(t, go, true); }); setOn(true); };
-      ["pointerdown", "keydown", "touchend"].forEach(function (t) { document.addEventListener(t, go, true); });
+      /* 手機只認 touchend／click 為可出聲的手勢，所以不用 pointerdown */
+      var EVTS = ["touchend", "click", "keydown"];
+      var go = function (ev) {
+        if (ev && ev.target && btn.contains(ev.target)) return; /* 直接按音樂按鈕時交給按鈕處理 */
+        setOn(true);
+        if (ctx && ctx.state === "running") EVTS.forEach(function (t) { document.removeEventListener(t, go, true); });
+        else if (ctx) ctx.resume();
+      };
+      EVTS.forEach(function (t) { document.addEventListener(t, go, true); });
+      EVTS_OFF = function () { EVTS.forEach(function (t) { document.removeEventListener(t, go, true); }); };
       try { var probe = new AC(); if (probe.state === "running") { probe.close(); go(); } else probe.close(); } catch (e) {}
     }
   }
