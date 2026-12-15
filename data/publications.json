@@ -2,6 +2,24 @@
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
   "updated": "2026-12-15",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
+  "counts": {
+    "yu-chen-tsai": 6,
+    "mingli-hsieh": 9,
+    "seng-sheen-fan": 0,
+    "yi-wen-liu": 2,
+    "wei-ting-chao": 6,
+    "ren-shiang-chen": 2,
+    "ya-lan-chang": 5,
+    "hui-chen-lin": 7,
+    "i-min-tso": 11,
+    "yi-ching-lin": 3,
+    "jyh-min-chiang": 3,
+    "shao-lun-liu": 18,
+    "colin-kuo-chang-wen": 16,
+    "chung-te-chang": 17,
+    "li-wei-wu": 10,
+    "bin-yan-hsu": 3
+  },
   "by_teacher": {
     "yu-chen-tsai": [
       {
