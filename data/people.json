@@ -492,8 +492,46 @@
           "A5153656051"
         ],
         "tunghai_only": true,
-        "exclude_doi": [],
-        "extra": []
+        "exclude_doi": [
+          "10.2139/ssrn.4176023"
+        ],
+        "extra": [
+          {
+            "year": 2025,
+            "date": "2025-04-22",
+            "title": "Microbial Community Shifts and Nitrogen Utilization in Peritidal Microbialites: The Role of Salinity and pH in Microbially Induced Carbonate Precipitation",
+            "journal": "Microbial Ecology",
+            "doi": "10.1007/s00248-025-02532-1"
+          },
+          {
+            "year": 2024,
+            "date": "2024-08-27",
+            "title": "Virescentia asiatica sp. nov. (Batrachospermales, Rhodophyta), a New Freshwater Red Alga from East Asia",
+            "journal": "Cryptogamie Algologie",
+            "doi": "10.5252/cryptogamie-algologie2024v45a7"
+          },
+          {
+            "year": 2024,
+            "date": "2024-05-29",
+            "title": "Accumulation and bio-oxidation of arsenite mediated by thermoacidophilic Cyanidiales: innate potential biomaterials toward arsenic remediation",
+            "journal": "Bioresource Technology",
+            "doi": "10.1016/j.biortech.2024.130912"
+          },
+          {
+            "year": 2024,
+            "date": "2024-04-24",
+            "title": "Seaweed diversification driven by Taiwan’s emergence and the Kuroshio Current: insights from the cryptic diversity and phylogeography of Dichotomaria (Galaxauraceae, Rhodophyta)",
+            "journal": "Frontiers in Ecology and Evolution",
+            "doi": "10.3389/fevo.2024.1346199"
+          },
+          {
+            "year": 2024,
+            "date": "2024-01-01",
+            "title": "Temporal dynamics in a red alga dominated geothermal feature in Yellowstone National Park",
+            "journal": "ISME Communications",
+            "doi": "10.1093/ismeco/ycae151"
+          }
+        ]
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.10ecab3a0a27e5d281fe840c16ba1c0f.jpg.w375_h500.jpg",
       "lab_photos": [
