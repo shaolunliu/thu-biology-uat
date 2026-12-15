@@ -333,7 +333,7 @@ def highlights_html(home=True):
 <span class="hl-who">{e(t['name'])}老師實驗室</span><span class="hl-mini-p">{rich(first)}</span><span class="hl-more">閱讀全文</span></span></a></article>"""
                 continue
             cards += f"""<article class="hl-card hl-{e(g['id'])}{hidden}" id="{e(it['id'])}" data-lab="{e(it['teacher'])}">
-<figure><a href="{e(fig_path(it))}" target="_blank" rel="noopener" title="開新視窗放大示意圖"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360"></a><figcaption>點圖可放大</figcaption></figure>
+<figure><a href="{e(fig_path(it))}" target="_blank" rel="noopener" title="開新視窗放大圖片"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360"></a><figcaption>點圖可放大</figcaption></figure>
 <div class="hl-body"><p class="hl-tags"><span class="tag">{e(it['topic'])}</span><span class="tag tag-role">{e(it['role'])}</span></p>
 <h4>{e(it['headline'])}</h4>
 <p class="hl-who"><a href="{href('faculty-' + t['slug'])}">{e(t['name'])}老師實驗室</a></p>{paras}
@@ -348,8 +348,7 @@ def highlights_html(home=True):
     lead = H["lead"] if home else "各實驗室近年的代表性研究，依師資順序排列。"
     rot = f' data-rotate="{show}"' if home else ""
     return f"""<section class="wrap highlights" id="highlights"{rot}><p class="eyebrow">Research Highlights</p><h2>{e(H['title'])}</h2>
-<p class="lead-dark">{e(lead)}</p>{ctrl}{groups}
-<p class="note">示意圖為依論文摘要繪製的概念圖，詳細內容請見原文。</p></section>"""
+<p class="lead-dark">{e(lead)}</p>{ctrl}{groups}</section>"""
 
 
 def file_href(f):
