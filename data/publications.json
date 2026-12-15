@@ -14,7 +14,7 @@
     "i-min-tso": 11,
     "yi-ching-lin": 3,
     "jyh-min-chiang": 3,
-    "shao-lun-liu": 18,
+    "shao-lun-liu": 22,
     "colin-kuo-chang-wen": 16,
     "chung-te-chang": 17,
     "li-wei-wu": 10,
@@ -444,6 +444,34 @@
         "doi": "10.1002/ece3.73106"
       },
       {
+        "year": 2025,
+        "date": "2025-04-22",
+        "title": "Microbial Community Shifts and Nitrogen Utilization in Peritidal Microbialites: The Role of Salinity and pH in Microbially Induced Carbonate Precipitation",
+        "journal": "Microbial Ecology",
+        "doi": "10.1007/s00248-025-02532-1"
+      },
+      {
+        "year": 2024,
+        "date": "2024-08-27",
+        "title": "Virescentia asiatica sp. nov. (Batrachospermales, Rhodophyta), a New Freshwater Red Alga from East Asia",
+        "journal": "Cryptogamie Algologie",
+        "doi": "10.5252/cryptogamie-algologie2024v45a7"
+      },
+      {
+        "year": 2024,
+        "date": "2024-05-29",
+        "title": "Accumulation and bio-oxidation of arsenite mediated by thermoacidophilic Cyanidiales: innate potential biomaterials toward arsenic remediation",
+        "journal": "Bioresource Technology",
+        "doi": "10.1016/j.biortech.2024.130912"
+      },
+      {
+        "year": 2024,
+        "date": "2024-04-24",
+        "title": "Seaweed diversification driven by Taiwan’s emergence and the Kuroshio Current: insights from the cryptic diversity and phylogeography of Dichotomaria (Galaxauraceae, Rhodophyta)",
+        "journal": "Frontiers in Ecology and Evolution",
+        "doi": "10.3389/fevo.2024.1346199"
+      },
+      {
         "year": 2024,
         "date": "2024-04-01",
         "title": "Testing sea urchin and green sea turtle consumption of the allelopathic macroalga Galaxaura divaricata",
@@ -456,34 +484,6 @@
         "title": "Diversity in Cyanidiophyceae: Cyanidiofrigus pintoensis gen. et sp. nov . within polyextremophilic red algae (Rhodophyta)",
         "journal": "Phycologia",
         "doi": "10.1080/00318884.2024.2324424"
-      },
-      {
-        "year": 2024,
-        "date": "2024-01-01",
-        "title": "Water depth outweighs reef condition in shaping non-geniculate coralline algae-associated microbial communities in coral reefs: A case study from Thailand",
-        "journal": "Heliyon",
-        "doi": "10.1016/j.heliyon.2024.e25486"
-      },
-      {
-        "year": 2023,
-        "date": "2023-06-01",
-        "title": "Revised classification of the Cyanidiophyceae based on plastid genome data with descriptions of the Cavernulicolales ord. nov. and Galdieriales ord. nov. (Rhodophyta)",
-        "journal": "Journal of Phycology",
-        "doi": "10.1111/jpy.13322"
-      },
-      {
-        "year": 2023,
-        "date": "2023-04-01",
-        "title": "Species diversity and distribution of the calcareous green macroalgae Halimeda in Taiwan, Spratly Island, and Dongsha Atoll, with the proposal of Halimeda taiwanensis sp. nov.",
-        "journal": "Phycological Research",
-        "doi": "10.1111/pre.12516"
-      },
-      {
-        "year": 2023,
-        "date": "2023-01-01",
-        "title": "Dances with wolves: The demographic consequence of asymmetric competition and intraguild predation in a native-invasive skink system",
-        "journal": "Functional Ecology",
-        "doi": "10.1111/1365-2435.14276"
       }
     ],
     "colin-kuo-chang-wen": [
