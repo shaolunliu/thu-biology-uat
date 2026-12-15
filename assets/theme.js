@@ -47,11 +47,15 @@
     var el = document.createElement("div"); el.className = "xmas-lights"; el.innerHTML = s + "</div>";
     hdr.appendChild(el);
   }
-  /* 聖誕音樂：訪客按下才播放，用 Web Audio 即時合成柔和的音樂盒音色；曲目〈平安夜〉（1818，公版），無音檔 */
+  /* 聖誕音樂：訪客按下才播放，用 Web Audio 即時合成柔和的音樂盒音色；曲目〈平安夜〉與〈普世歡騰〉輪流循環（皆為公版），無音檔 */
   var SN_MEL = "G4 1.5,A4 .5,G4 1,E4 3,G4 1.5,A4 .5,G4 1,E4 3,D5 2,D5 1,B4 3,C5 2,C5 1,G4 3,"
     + "A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,A4 2,A4 1,C5 1.5,B4 .5,A4 1,G4 1.5,A4 .5,G4 1,E4 3,"
     + "D5 2,D5 1,F5 1.5,D5 .5,B4 1,C5 3,E5 3,C5 1,G4 1,E4 1,G4 1.5,F4 .5,D4 1,C4 6,- 3";
   var SN_BASS = "C3 3,C3 3,C3 3,C3 3,G2 3,G2 3,C3 3,C3 3,F2 3,F2 3,C3 3,C3 3,F2 3,F2 3,C3 3,C3 3,G2 3,G2 3,C3 3,C3 3,C3 3,G2 3,C3 6,- 3";
+  var JW_MEL = "C5 2,B4 1.5,A4 .5,G4 3,F4 1,E4 2,D4 2,C4 3,G4 1,A4 3,A4 1,B4 3,B4 1,C5 6,"
+    + "C5 1,C5 1,B4 1,A4 1,G4 1,G4 1.5,F4 .5,E4 1,C5 1,C5 1,B4 1,A4 1,G4 1,G4 1.5,F4 .5,E4 1,"
+    + "E4 1,E4 1,E4 1,E4 .5,F4 .5,G4 3,F4 .5,E4 .5,D4 1,D4 1,D4 1,D4 .5,E4 .5,F4 3,E4 .5,D4 .5,"
+    + "C4 1,C5 2,A4 1,G4 1.5,F4 .5,E4 1,F4 1,E4 2,D4 2,C4 4,- 4";
   function parse(str) {
     var S = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
     return str.split(",").map(function (x) {
@@ -61,7 +65,18 @@
   }
   function music(M) {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    var tracks = [{ n: parse(SN_MEL), vol: 0.09, i: 0, t: 0 }, { n: parse(SN_BASS), vol: 0.035, i: 0, t: 0 }];
+    /* 兩首輪流循環：〈平安夜〉（1818）、〈普世歡騰〉（1839），皆為公版 */
+    var SONGS = [[[SN_MEL, 0.09], [SN_BASS, 0.035]], [[JW_MEL, 0.095]]].map(function (song) {
+      var ev = [], len = 0;
+      song.forEach(function (tr) {
+        var t = 0;
+        parse(tr[0]).forEach(function (n) { if (n[0] !== null) ev.push([t, n[0], n[1], tr[1]]); t += n[1]; });
+        len = Math.max(len, t);
+      });
+      ev.sort(function (x, y) { return x[0] - y[0]; });
+      return { ev: ev, len: len };
+    });
+    var cur = 0, ei = 0, base = 0;
     var ctx = null, out = null, timer = null, on = false, beat = 60 / 76;
     function tone(midi, t, d, vol) {
       var f = 440 * Math.pow(2, (midi - 69) / 12), g = ctx.createGain(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
@@ -72,13 +87,16 @@
       o.start(t); o2.start(t); o.stop(t + len + 0.1); o2.stop(t + len + 0.1);
     }
     function schedule() {
-      tracks.forEach(function (tr) {
-        while (tr.t < ctx.currentTime + 0.8) {
-          var n = tr.n[tr.i], d = n[1] * beat;
-          if (n[0] !== null) tone(n[0], tr.t, n[1], tr.vol);
-          tr.t += d; tr.i = (tr.i + 1) % tr.n.length;
+      for (;;) {
+        var S = SONGS[cur];
+        if (ei >= S.ev.length) {
+          if (base + S.len * beat > ctx.currentTime + 0.8) return;
+          base += S.len * beat; cur = (cur + 1) % SONGS.length; ei = 0; continue;
         }
-      });
+        var e = S.ev[ei], t = base + e[0] * beat;
+        if (t > ctx.currentTime + 0.8) return;
+        tone(e[1], t, e[2], e[3]); ei++;
+      }
     }
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "xmas-music"; btn.setAttribute("aria-pressed", "false");
@@ -89,7 +107,7 @@
         ctx = new AC(); out = ctx.createBiquadFilter(); out.type = "lowpass"; out.frequency.value = 2200; out.connect(ctx.destination);
       }
       on = v;
-      if (on) { ctx.resume(); var st = ctx.currentTime + 0.15; tracks.forEach(function (tr) { tr.i = 0; tr.t = st; }); schedule(); timer = setInterval(schedule, 250); }
+      if (on) { ctx.resume(); cur = 0; ei = 0; base = ctx.currentTime + 0.15; schedule(); timer = setInterval(schedule, 250); }
       else { clearInterval(timer); ctx.suspend(); }
       label();
     }
