@@ -47,7 +47,45 @@
     var el = document.createElement("div"); el.className = "xmas-lights"; el.innerHTML = s + "</div>";
     hdr.appendChild(el);
   }
+  /* 聖誕音樂：訪客按下才播放，用 Web Audio 合成音樂盒音色（公版曲目，無音檔） */
+  function music(M) {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    var N = { C5: 72, D5: 74, E5: 76, F5: 77, Fs5: 78, G5: 79, A5: 81, B5: 83, C6: 84, D6: 86, E6: 88 };
+    var jb = "E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,"
+      + "E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,G5 1,G5 1,F5 1,D5 1,C5 4,- 2";
+    var ww = "D5 1,G5 1,G5 .5,A5 .5,G5 .5,Fs5 .5,E5 1,E5 1,E5 1,A5 1,A5 .5,B5 .5,A5 .5,G5 .5,Fs5 1,D5 1,D5 1,B5 1,B5 .5,C6 .5,B5 .5,A5 .5,G5 1,E5 1,D5 .5,D5 .5,E5 1,A5 1,Fs5 1,G5 3,- 2";
+    var song = (jb + "," + ww).split(",").map(function (x) { var a = x.trim().split(" "); return [a[0], parseFloat(a[1])]; });
+    var ctx = null, timer = null, on = false, idx = 0, t0 = 0, beat = 60 / 132;
+    function tone(midi, t, d) {
+      var f = 440 * Math.pow(2, (midi - 69) / 12), g = ctx.createGain(), o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain();
+      o1.type = "sine"; o1.frequency.value = f; o2.type = "sine"; o2.frequency.value = f * 2; g2.gain.value = 0.25;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.5, d * 1.6));
+      o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(ctx.destination);
+      o1.start(t); o2.start(t); o1.stop(t + 2); o2.stop(t + 2);
+    }
+    function schedule() {
+      while (t0 < ctx.currentTime + 0.6) {
+        var n = song[idx], d = n[1] * beat;
+        if (n[0] !== "-") tone(N[n[0]], t0, d);
+        t0 += d; idx = (idx + 1) % song.length;
+      }
+    }
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "xmas-music"; btn.setAttribute("aria-pressed", "false");
+    function label() { btn.innerHTML = (on ? "⏸ <span class=\"xm-long\">暫停</span>" : "♪ <span class=\"xm-long\">播放</span>") + M.label; btn.setAttribute("aria-pressed", on ? "true" : "false"); }
+    btn.addEventListener("click", function () {
+      if (!ctx) ctx = new AC();
+      on = !on;
+      if (on) { ctx.resume(); t0 = ctx.currentTime + 0.1; schedule(); timer = setInterval(schedule, 200); }
+      else { clearInterval(timer); ctx.suspend(); }
+      label();
+    });
+    label(); document.body.appendChild(btn);
+  }
   document.addEventListener("DOMContentLoaded", function () {
+    var M = T.music, mq = false;
+    try { mq = new URLSearchParams(location.search).get("music") === "1"; } catch (e) {}
+    if (M && (mq || (ymd >= M.start && ymd <= M.end))) music(M);
     var note = document.querySelector(".theme-note");
     if (note && pal) note.textContent = "　目前配色：" + pal.name;
     if (fest && fest.decor === "lights") lights();
