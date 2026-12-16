@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">
+<style>@keyframes a-grow{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}@keyframes a-drift{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(-8px,-54px);opacity:0}}@keyframes a-flow{to{stroke-dashoffset:-40}}@keyframes a-spin{to{transform:rotate(-360deg)}}@keyframes a-wig{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}@keyframes a-climb{0%,10%{transform:translate(0,0)}75%,100%{transform:translate(50px,-98px)}}@media (prefers-reduced-motion: no-preference){.a-o{transform-box:fill-box;transform-origin:center}.a-grow{animation:a-grow 2.4s ease-in-out infinite}.a-drift{animation:a-drift 3s linear infinite}.a-flow{animation:a-flow 1.6s linear infinite}.a-spin{animation:a-spin 6s linear infinite}.a-wig{animation:a-wig 1.6s ease-in-out infinite}.a-climb{animation:a-climb 3.6s ease-in-out infinite}.a-d1{animation-delay:.8s}.a-d2{animation-delay:1.6s}}</style>
+<rect width="640" height="360" fill="#fbfaf6"/>
+<text x="20" y="36" font-size="24" font-weight="700" text-anchor="start" fill="#1d2320">台灣招潮蟹：各地族群如何保持連結</text>
+<rect x="20" y="54" width="300" height="292" rx="10" fill="#e3f1f8"/>
+<path d="M300 54 C318 90 290 120 306 160 S292 230 308 270 S296 320 304 346 L404 346 L404 54 Z" fill="#eef4ea" stroke="#6aa07f" stroke-width="3"/>
+<text x="356" y="330" font-size="16" font-weight="700" text-anchor="middle" fill="#3d6b4f">陸地</text>
+<path d="M356 112 L356 76" stroke="#1d2320" stroke-width="3"/><path d="M348 86 L356 72 L364 86 Z" fill="#1d2320"/><text x="356" y="132" font-size="17" font-weight="700" text-anchor="middle" fill="#1d2320">北</text>
+<line x1="52" y1="334" x2="52" y2="100" stroke="#009E73" stroke-width="9" stroke-dasharray="22 18" class="a-flow"/>
+<path d="M34 102 L52 70 L70 102 Z" fill="#009E73"/>
+<text x="76" y="88" font-size="17" font-weight="700" text-anchor="start" fill="#00634a">沿岸海流</text><text x="76" y="110" font-size="16" font-weight="400" text-anchor="start" fill="#00634a">由南往北</text>
+<path d="M284 320 C 110 310 100 130 278 96" fill="none" stroke="#D55E00" stroke-width="3.5" stroke-dasharray="10 6"/><path d="M268 88 L286 95 L271 108 Z" fill="#D55E00"/>
+<g transform="translate(145,214)"><g class="a-o a-spin"><circle cx="0" cy="0" r="7" fill="#fbfaf6" stroke="#555" stroke-width="3"/><path d="M0 0 m7 0 q 14 2 16 16" fill="none" stroke="#555" stroke-width="4" stroke-linecap="round"/><path d="M0 0 m-7 0 q -14 -2 -16 -16" fill="none" stroke="#555" stroke-width="4" stroke-linecap="round"/><path d="M0 0 m0 -7 q 2 -14 16 -16" fill="none" stroke="#555" stroke-width="4" stroke-linecap="round"/><path d="M0 0 m0 7 q -2 14 -16 16" fill="none" stroke="#555" stroke-width="4" stroke-linecap="round"/></g></g>
+<g class="a-o a-grow"><circle cx="298" cy="84" r="13" fill="#E69F00" stroke="#1d2320" stroke-width="2.5"/></g>
+<g class="a-o a-grow a-d1"><circle cx="304" cy="144" r="13" fill="#E69F00" stroke="#1d2320" stroke-width="2.5"/></g>
+<g class="a-o a-grow a-d2"><circle cx="296" cy="204" r="13" fill="#E69F00" stroke="#1d2320" stroke-width="2.5"/></g>
+<g class="a-o a-grow"><circle cx="304" cy="262" r="13" fill="#E69F00" stroke="#1d2320" stroke-width="2.5"/></g>
+<g class="a-o a-grow a-d1"><circle cx="298" cy="318" r="13" fill="#E69F00" stroke="#1d2320" stroke-width="2.5"/></g>
+<g class="a-o a-drift"><circle cx="282" cy="138" r="4.5" fill="#0072B2"/><circle cx="273" cy="145" r="4.5" fill="#0072B2"/><circle cx="264" cy="152" r="4.5" fill="#0072B2"/></g>
+<g class="a-o a-drift a-d1"><circle cx="274" cy="198" r="4.5" fill="#0072B2"/><circle cx="265" cy="205" r="4.5" fill="#0072B2"/><circle cx="256" cy="212" r="4.5" fill="#0072B2"/></g>
+<g class="a-o a-drift a-d2"><circle cx="282" cy="256" r="4.5" fill="#0072B2"/><circle cx="273" cy="263" r="4.5" fill="#0072B2"/><circle cx="264" cy="270" r="4.5" fill="#0072B2"/></g>
+<g class="a-o a-drift"><circle cx="276" cy="312" r="4.5" fill="#0072B2"/><circle cx="267" cy="319" r="4.5" fill="#0072B2"/><circle cx="258" cy="326" r="4.5" fill="#0072B2"/></g>
+<text x="522" y="76" font-size="19" font-weight="700" text-anchor="middle" fill="#1d2320">連結靠三件事</text>
+<rect x="420" y="92" width="204" height="48" rx="10" fill="#fff" stroke="#9aa39a" stroke-width="2"/>
+<g class="" transform="translate(444,120) scale(0.85)"><g><line x1="-9" y1="-1" x2="-19" y2="5" stroke="#1d2320" stroke-width="2.4" stroke-linecap="round"/><line x1="-9" y1="2" x2="-19" y2="8" stroke="#1d2320" stroke-width="2.4" stroke-linecap="round"/><line x1="-9" y1="5" x2="-19" y2="11" stroke="#1d2320" stroke-width="2.4" stroke-linecap="round"/><line x1="-8" y1="-5" x2="-14" y2="-12" stroke="#1d2320" stroke-width="2.4"/><circle cx="-15" cy="-14" r="5" fill="#D55E00" stroke="#1d2320" stroke-width="1.8"/><line x1="9" y1="-1" x2="19" y2="5" stroke="#1d2320" stroke-width="2.4" stroke-linecap="round"/><line x1="9" y1="2" x2="19" y2="8" stroke="#1d2320" stroke-width="2.4" stroke-linecap="round"/><line x1="9" y1="5" x2="19" y2="11" stroke="#1d2320" stroke-width="2.4" stroke-linecap="round"/><line x1="8" y1="-5" x2="14" y2="-12" stroke="#1d2320" stroke-width="2.4"/><circle cx="15" cy="-14" r="5" fill="#D55E00" stroke="#1d2320" stroke-width="1.8"/><ellipse cx="0" cy="0" rx="13" ry="8.5" fill="#D55E00" stroke="#1d2320" stroke-width="2"/><circle cx="-4" cy="-7" r="2" fill="#1d2320"/><circle cx="4" cy="-7" r="2" fill="#1d2320"/></g></g>
+<text x="468" y="122" font-size="16" font-weight="700" text-anchor="start" fill="#1d2320">成蟹移動範圍有限</text>
+<rect x="420" y="152" width="204" height="48" rx="10" fill="#fff" stroke="#9aa39a" stroke-width="2"/>
+<circle cx="444" cy="176" r="11" fill="#E69F00" stroke="#1d2320" stroke-width="2.5"/>
+<text x="468" y="182" font-size="16" font-weight="700" text-anchor="start" fill="#1d2320">一連串踏腳石族群</text>
+<rect x="420" y="212" width="204" height="48" rx="10" fill="#fff" stroke="#9aa39a" stroke-width="2"/>
+<line x1="444" y1="252" x2="444" y2="228" stroke="#009E73" stroke-width="7"/><path d="M434 232 L444 218 L454 232 Z" fill="#009E73"/>
+<text x="468" y="242" font-size="16" font-weight="700" text-anchor="start" fill="#1d2320">沿岸海流</text>
+<line x1="420" y1="290" x2="458" y2="290" stroke="#D55E00" stroke-width="3.5" stroke-dasharray="10 6"/><text x="466" y="296" font-size="16" font-weight="400" text-anchor="start" fill="#1d2320">颱風偶爾把幼生帶遠</text>
+<circle cx="426" cy="324" r="4.5" fill="#0072B2"/><circle cx="438" cy="324" r="4.5" fill="#0072B2"/><circle cx="450" cy="324" r="4.5" fill="#0072B2"/><text x="466" y="330" font-size="16" font-weight="400" text-anchor="start" fill="#1d2320">隨海流漂送的幼生</text>
+</svg>

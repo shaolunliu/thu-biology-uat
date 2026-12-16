@@ -1368,96 +1368,56 @@
         "alt": "插畫。泥沙多的桃園藻礁由兩個耐埋的優勢種大面積覆蓋；泥沙少的新北珊瑚礁覆蓋率較低但種類較多。埋沙實驗顯示兩個優勢種最能忍受長期掩埋。"
       },
       {
-        "id": "hl-linhc-1",
-        "group": "ecology",
-        "teacher": "hui-chen-lin",
-        "topic": "行為生態",
-        "headline": "吃得好，招潮蟹的大螯就更亮",
-        "summary": [
-          "清白招潮蟹的雄蟹會揮舞大螯求偶，交配發生在地下洞穴裡。研究團隊想知道食物多寡，會不會影響雄蟹的吸引力。",
-          "實驗發現食物越多，雄蟹大螯的紫外光亮度越高、洞穴品質也越好，而大螯越亮的雄蟹求偶越成功。換句話說，食物資源會影響雄蟹在雌蟹眼中的魅力。四位作者都來自本系。"
-        ],
-        "skills": [
-          "野外與實驗室觀察",
-          "動物行為",
-          "光譜量測",
-          "統計分析"
-        ],
-        "paper": {
-          "title": "Eat Better to Look Better: The Relationship between Food Availability, UV Brightness of the Major Claw, and Mating Success of the Fiddler Crab Austruca lactea.",
-          "journal": "Zoological Studies",
-          "year": 2022,
-          "doi": "10.6620/zs.2022.61-43"
-        },
-        "role": "本系主導",
-        "figure_spec": {
-          "title": "食物、大螯亮度與求偶",
-          "steps": [
-            [
-              "食物增加",
-              "營養充足"
-            ],
-            [
-              "大螯紫外光亮度",
-              "變亮"
-            ],
-            [
-              "洞穴品質",
-              "變好"
-            ],
-            [
-              "求偶成功",
-              "提高"
-            ]
-          ],
-          "finding": "食物資源影響雄蟹的吸引力"
-        },
-        "alt": "插畫。食物增加讓招潮蟹大螯更亮、洞穴更好，求偶成功率提高。",
-        "figure": "assets/figures/hl-linhc-1-art.svg"
-      },
-      {
-        "id": "hl-linhc-2",
+        "id": "hl-linhc-4",
         "group": "ecology",
         "teacher": "hui-chen-lin",
         "topic": "保育遺傳",
-        "headline": "台灣特有的招潮蟹，族群還連在一起嗎？",
+        "headline": "族群越來越少，台灣招潮蟹為什麼還能保持基因交流？",
         "summary": [
-          "台灣招潮蟹是台灣西海岸唯一的特有種招潮蟹，四十年來棲地與族群受到土地利用等人為活動影響。研究團隊用 TE-AFLP 與 COI 基因標記，分析各地族群的遺傳多樣性與基因交流。",
-          "結果顯示族群內的遺傳多樣性高於族群之間，各地差異很小，推測幼生隨著沿岸海流漂送，讓各地族群保持連結。不過作者提醒，族群若持續減少仍可能走向滅絕，建議長期監測。林惠真老師為最後作者。"
+          "台灣招潮蟹（<i>Xeruca formosensis</i>）是瀕危的特有種，只分布在台灣西海岸。雖然棲地破碎、族群持續減少，各地族群之間的基因連結卻意外地強。研究團隊結合全基因組 SNP 分析與幼生擴散的生物物理模型，找出背後的原因。",
+          "結果發現，族群相連主要不是靠幼生很會游，而是成蟹移動範圍有限、沿岸有一連串「踏腳石」族群，再加上沿岸海流，三者共同作用；台灣海峽的主要海流由南往北。用十年資料模擬也顯示，颱風雖會破壞成蟹棲地，卻可能偶爾把幼生帶到遠方，連起原本孤立的族群。作者建議保育時優先保護提供幼生的關鍵族群，並保住中間的踏腳石棲地。兩位作者都來自本系，林惠真老師為通訊作者。"
         ],
         "skills": [
-          "分子標記",
+          "全基因組 SNP 分析",
+          "幼生擴散模擬",
           "族群遺傳學",
-          "野外採樣",
-          "保育生物學"
+          "保育規劃"
         ],
         "paper": {
-          "title": "Genetic Structure of the Endemic Fiddler Crab Uca (Xeruca) formosensis on the West Coast of Taiwan.",
-          "journal": "Zoological Studies",
-          "year": 2023,
-          "doi": "10.6620/zs.2023.62-24"
+          "title": "Coupling fine-scale molecular approaches with hydrodynamic modeling to inform conservation management of the endangered and endemic fiddler crab Xeruca formosensis",
+          "journal": "Journal of Environmental Management",
+          "year": 2026,
+          "doi": "10.1016/j.jenvman.2026.129863"
         },
         "role": "本系主導",
-        "figure_spec": {
-          "title": "台灣招潮蟹的族群遺傳",
-          "steps": [
-            [
-              "西海岸各地",
-              "採集樣本"
-            ],
-            [
-              "基因標記",
-              "TE-AFLP、COI"
-            ],
-            [
-              "分析",
-              "遺傳多樣性與交流"
-            ]
-          ],
-          "finding": "幼生隨海流漂送，各地族群仍相連"
+        "alt": "插畫。台灣西海岸一串招潮蟹族群像踏腳石，幼生隨由南往北的沿岸海流漂送；颱風偶爾把幼生帶到遠處的族群。",
+        "figure": "assets/figures/hl-linhc-4-art.svg"
+      },
+      {
+        "id": "hl-linhc-5",
+        "group": "ecology",
+        "teacher": "hui-chen-lin",
+        "topic": "道路生態",
+        "headline": "海堤改成斜坡，能幫陸蟹躲過路殺嗎？",
+        "summary": [
+          "在台中高美濕地，海堤和道路把陸蟹的棲地和潮間帶隔開，陸蟹要到繁殖地點並不容易，過馬路時還可能被車輾斃。一項減少路殺的試辦工程，把海堤靠陸地那一面從垂直改成斜坡。研究團隊用野外實驗和代理人基模型（agent-based modeling）評估這項改善的效果。",
+          "行為實驗顯示，陸蟹比較願意爬斜坡海堤。模型模擬改善後，留在地面的陸蟹比例下降 28%，和改善前後三個繁殖季的路殺調查結果相符；模擬也指出找出路殺熱點很重要。這是與彰化師範大學的合作研究，林惠真老師為通訊作者。"
+        ],
+        "skills": [
+          "野外行為實驗",
+          "路殺調查",
+          "代理人基模型",
+          "保育評估"
+        ],
+        "paper": {
+          "title": "Assessment for seawall modifications to mitigate land crabs roadkills from field experiments and agent-based modeling",
+          "journal": "Journal of Environmental Management",
+          "year": 2025,
+          "doi": "10.1016/j.jenvman.2025.127162"
         },
-        "alt": "插畫。分析西海岸各地台灣招潮蟹的基因，發現族群之間仍有基因交流。",
-        "figure": "assets/figures/hl-linhc-2-art.svg"
+        "role": "跨院校合作",
+        "alt": "插畫。改善前的垂直海堤，陸蟹爬不上去、留在道路旁；改善後的斜坡海堤，陸蟹比較願意爬上去。模型模擬留在地面的陸蟹比例下降 28%。",
+        "figure": "assets/figures/hl-linhc-5-art.svg"
       },
       {
         "id": "hl-linhc-3",
