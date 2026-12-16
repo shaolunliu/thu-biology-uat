@@ -134,12 +134,14 @@
       "ext": "32432（辦公室）、32433（實驗室）",
       "website": "http://thdlsywliu.wixsite.com/yiwenliulab",
       "scholar": {
-        "orcid": "",
+        "orcid": "0000-0003-0455-1013",
         "openalex": [
           "A5100770939"
         ],
         "tunghai_only": true,
-        "exclude_doi": [],
+        "exclude_doi": [
+          "10.1101/2022.12.30.522294"
+        ],
         "extra": []
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.0ecf9e0ea990fbee6abe9657daddc691.jpg.w303_h500.jpg"
