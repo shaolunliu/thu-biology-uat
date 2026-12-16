@@ -311,7 +311,9 @@
         "exclude_doi": [
           "10.1016/j.cbpa.2020.110802"
         ],
-        "extra": []
+        "extra": [],
+        "google_scholar": "https://scholar.google.com/citations?user=4o02bfAAAAAJ&hl=zh-TW",
+        "confirmed": "2026-12-16"
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8dfc4534cd1bfb26c63b72ece5ce4b40.jpeg.w334_h500.jpeg",
       "lab_photos": [
@@ -578,7 +580,9 @@
         ],
         "tunghai_only": true,
         "exclude_doi": [],
-        "extra": []
+        "extra": [],
+        "google_scholar": "https://scholar.google.com/citations?user=nJNK4loAAAAJ&hl=en",
+        "confirmed": "2026-12-16"
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.0bf83fec6052d665a34661299b1d2f83.jpg.w500_h376.jpg",
       "lab_photos": [
@@ -691,7 +695,9 @@
         ],
         "tunghai_only": false,
         "exclude_doi": [],
-        "extra": []
+        "extra": [],
+        "google_scholar": "https://scholar.google.com/citations?user=KN6yYf0AAAAJ&hl=en",
+        "confirmed": "2026-12-16"
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/86b3c3b3cbe87f47f7c5ffd027f039b2.jpg",
       "lab_photos": [

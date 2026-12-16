@@ -104,6 +104,13 @@ def from_openalex(sch, name_en, since):
     return oa_query(f)
 
 
+def from_openalex_orcid(orcid, since):
+    """用 ORCID 編號查 OpenAlex（作者本人確認過 ORCID 時使用，不限東海單位）"""
+    today = date.today().isoformat()
+    return oa_query([f"from_publication_date:{since}-01-01", f"to_publication_date:{today}",
+                     f"author.orcid:https://orcid.org/{orcid}"])
+
+
 # ---------------------------------------------------------------- main
 def tidy(t):
     """去掉多餘空白、換行與 HTML 符號（&amp; 等）"""
@@ -139,6 +146,14 @@ def main():
         try:
             if sch.get("orcid"):
                 items, src = from_orcid(sch["orcid"], since), "ORCID"
+                if sch.get("confirmed"):
+                    # 老師本人確認過 ORCID：ORCID 清單不完整時，用 OpenAlex 依同一 ORCID 補齊
+                    try:
+                        more = from_openalex_orcid(sch["orcid"], since)
+                        if more:
+                            items, src = items + more, "ORCID＋OpenAlex"
+                    except Exception as ex:
+                        print(f"! {f['name']}: OpenAlex 補充失敗（{ex}），只用 ORCID")
             if not items:
                 items, src = from_openalex(sch, f["name_en"], since), "OpenAlex"
         except Exception as ex:  # 網路錯誤：沿用舊資料
@@ -163,7 +178,7 @@ def main():
     OUT.write_text(json.dumps({
         "_說明": old.get("_說明", "由 update_publications.py 自動產生"),
         "updated": date.today().isoformat(),
-        "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
+        "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
         "counts": counts,
         "by_teacher": result}, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(f"# 論文更新報告 {date.today().isoformat()}\n\n"
