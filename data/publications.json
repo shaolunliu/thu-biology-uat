@@ -1,6 +1,6 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
   "counts": {
     "yu-chen-tsai": 6,
@@ -10,10 +10,10 @@
     "wei-ting-chao": 6,
     "ren-shiang-chen": 2,
     "ya-lan-chang": 5,
-    "hui-chen-lin": 7,
+    "hui-chen-lin": 10,
     "i-min-tso": 11,
     "yi-ching-lin": 3,
-    "jyh-min-chiang": 3,
+    "jyh-min-chiang": 11,
     "shao-lun-liu": 22,
     "colin-kuo-chang-wen": 16,
     "chung-te-chang": 17,
@@ -246,29 +246,50 @@
     ],
     "hui-chen-lin": [
       {
+        "year": 2026,
+        "date": "2026-05-01",
+        "title": "Coupling fine-scale molecular approaches with hydrodynamic modeling to inform conservation management of the endangered and endemic fiddler crab Xeruca formosensis",
+        "journal": "Journal of Environmental Management",
+        "doi": "10.1016/j.jenvman.2026.129863"
+      },
+      {
+        "year": 2025,
+        "date": "2025-10-01",
+        "title": "Assessment for seawall modifications to mitigate land crabs roadkills from field experiments and agent-based modeling",
+        "journal": "Journal of Environmental Management",
+        "doi": "10.1016/j.jenvman.2025.127162"
+      },
+      {
         "year": 2024,
-        "date": "2024-05-24",
+        "date": "2024-07-01",
+        "title": "邁向多尺度跨域治理架構的長期社會生態研究：國際回顧與臺灣前瞻",
+        "journal": "臺灣土地研究",
+        "doi": "10.6677/jtlr.202407_26(2).0002"
+      },
+      {
+        "year": 2024,
+        "date": "2024-01-01",
         "title": "Machine learning prediction on wetland succession and the impact of artificial structures from a decade of field data",
-        "journal": "The Science of The Total Environment",
+        "journal": "Science of the Total Environment",
         "doi": "10.1016/j.scitotenv.2024.173426"
       },
       {
-        "year": 2023,
-        "date": "2023-10-04",
+        "year": 2024,
+        "date": "2024-01-01",
         "title": "Respiration: An introduction",
-        "journal": "Elsevier eBooks",
+        "journal": "Encyclopedia of Fish Physiology",
         "doi": "10.1016/b978-0-323-90801-6.00100-2"
       },
       {
         "year": 2023,
         "date": "2023-01-01",
-        "title": "Genetic Structure of the Endemic Fiddler Crab Uca (Xeruca) formosensis on the West Coast of Taiwan.",
-        "journal": "PubMed Central",
+        "title": "Genetic Structure of the Endemic Fiddler Crab Uca (Xeruca) formosensis on the West Coast of Taiwan",
+        "journal": "Zoological Studies",
         "doi": "10.6620/zs.2023.62-24"
       },
       {
         "year": 2022,
-        "date": "2022-06-02",
+        "date": "2022-01-01",
         "title": "A Multi-Species Comparison and Evolutionary Perspectives on Ion Regulation in the Antennal Gland of Brachyurans",
         "journal": "Frontiers in Physiology",
         "doi": "10.3389/fphys.2022.902937"
@@ -276,23 +297,23 @@
       {
         "year": 2022,
         "date": "2022-01-01",
-        "title": "Eat Better to Look Better: The Relationship between Food Availability, UV Brightness of the Major Claw, and Mating Success of the Fiddler Crab Austruca lactea.",
-        "journal": "PubMed Central",
+        "title": "Eat Better to Look Better: The Relationship between Food Availability, UV Brightness of the Major Claw, and Mating Success of the Fiddler Crab Austruca lactea",
+        "journal": "Zoological Studies",
         "doi": "10.6620/zs.2022.61-43"
       },
       {
         "year": 2021,
-        "date": "2021-10-15",
-        "title": "Structure-Based Functional Analysis of a Hormone Belonging to an Ecdysozoan Peptide Superfamily: Revelation of a Common Molecular Architecture and Residues Possibly for Receptor Interaction",
-        "journal": "International Journal of Molecular Sciences",
-        "doi": "10.3390/ijms222011142"
+        "date": "2021-01-01",
+        "title": "Multiple Environmental Factors Increase the Niche Complexity and Species Diversity of Brachyuran Crabs in an Intertidal Algal Reef Ecosystem in Northwestern Taiwan",
+        "journal": "Zoological Studies",
+        "doi": "10.6620/zs.2021.60-73"
       },
       {
         "year": 2021,
         "date": "2021-01-01",
-        "title": "Multiple Environmental Factors Increase the Niche Complexity and Species Diversity of Brachyuran Crabs in an Intertidal Algal Reef Ecosystem in Northwestern Taiwan.",
-        "journal": "PubMed Central",
-        "doi": "10.6620/zs.2021.60-73"
+        "title": "Structure-Based Functional Analysis of a Hormone Belonging to an Ecdysozoan Peptide Superfamily: Revelation of a Common Molecular Architecture and Residues Possibly for Receptor Interaction",
+        "journal": "International Journal of Molecular Sciences",
+        "doi": "10.3390/ijms222011142"
       }
     ],
     "i-min-tso": [
@@ -393,11 +414,25 @@
     ],
     "jyh-min-chiang": [
       {
+        "year": 2027,
+        "date": "2027-02-01",
+        "title": "Spatiotemporal dynamics of canopy litterfall and fine-root production in subtropical humid forests and challenges for remote sensing-based regional monitoring",
+        "journal": "Forest Ecology and Management",
+        "doi": "10.1016/j.foreco.2026.124447"
+      },
+      {
         "year": 2026,
         "date": "2026-08-01",
         "title": "Microplastics and organic pollutants in marketed seafood products: a risk assessment in the Central Visayas, Philippines",
         "journal": "Journal of Food Science and Technology",
         "doi": "10.1007/s13197-025-06441-6"
+      },
+      {
+        "year": 2025,
+        "date": "2025-12-01",
+        "title": "Comparison of climate-phenology-hydrology associations at two long-term studied forest watersheds in subtropical mountainous Taiwan",
+        "journal": "Ecological Informatics",
+        "doi": "10.1016/j.ecoinf.2025.103257"
       },
       {
         "year": 2025,
@@ -407,11 +442,46 @@
         "doi": "10.1016/j.aspen.2025.102432"
       },
       {
+        "year": 2025,
+        "date": "2025-08-20",
+        "title": "Delineating Forest Canopy Phenology: Insights from Long-Term Phenocam Observations in North America",
+        "journal": "Remote Sensing",
+        "doi": "10.3390/rs17162893"
+      },
+      {
+        "year": 2024,
+        "date": "2024-01-01",
+        "title": "Divergent effect of landscape patterns on stream water chemistry and seasonal variations across mountainous watersheds in a Northwest Pacific island",
+        "journal": "Ecological Indicators",
+        "doi": "10.1016/j.ecolind.2024.111581"
+      },
+      {
         "year": 2023,
         "date": "2023-10-25",
         "title": "Remote Sensing of Climate-Vegetation Dynamics and Their Effects on Ecosystems",
         "journal": "Remote Sensing",
         "doi": "10.3390/rs15215097"
+      },
+      {
+        "year": 2023,
+        "date": "2023-10-19",
+        "title": "Mycorrhizal feedbacks influence global forest structure and diversity",
+        "journal": "Communications Biology",
+        "doi": "10.1038/s42003-023-05410-z"
+      },
+      {
+        "year": 2022,
+        "date": "2022-12-01",
+        "title": "Characterizing the climate-phenology-hydrology associations in a subtropical forested watershed, central Taiwan",
+        "journal": "Ecological Indicators",
+        "doi": "10.1016/j.ecolind.2022.109650"
+      },
+      {
+        "year": 2022,
+        "date": "2022-06-01",
+        "title": "水土保持樹種碳存量估算參數之資料庫",
+        "journal": "中華水土保持學報",
+        "doi": "10.29417/jcswc.202206_53(2).0003"
       }
     ],
     "shao-lun-liu": [
