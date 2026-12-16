@@ -26,6 +26,6 @@
 <text x="432" y="330" font-size="16" fill="#444">美、中、日、澳、英、法</text>
 <circle cx="320" cy="180" r="62" fill="#1f4d3a" style="fill:var(--green,#1f4d3a)"/>
 <text x="320" y="176" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">東海生科</text>
-<text x="320" y="204" font-size="18" fill="#fff" text-anchor="middle">153 篇論文</text>
+<text x="320" y="204" font-size="18" fill="#fff" text-anchor="middle">155 篇論文</text>
 <text x="320" y="352" font-size="16" fill="#444" text-anchor="middle">實線：國內　虛線：國外</text>
 </svg>
