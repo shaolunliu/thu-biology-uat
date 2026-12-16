@@ -303,12 +303,14 @@
       "ext": "32418（辦公室）、32419（實驗室）",
       "website": "https://resume.thu.edu.tw/portfolio/main/hclin/",
       "scholar": {
-        "orcid": "",
+        "orcid": "0000-0001-7932-3045",
         "openalex": [
           "A5058679821"
         ],
         "tunghai_only": true,
-        "exclude_doi": [],
+        "exclude_doi": [
+          "10.1016/j.cbpa.2020.110802"
+        ],
         "extra": []
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8dfc4534cd1bfb26c63b72ece5ce4b40.jpeg.w334_h500.jpeg",

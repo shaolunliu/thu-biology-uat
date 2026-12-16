@@ -115,11 +115,14 @@ def clean(items, sch):
         it["title"], it["journal"] = tidy(it.get("title")), tidy(it.get("journal"))
     excl = {norm_doi(d) for d in sch.get("exclude_doi", [])}
     seen, out = set(), []
-    for it in items + sch.get("extra", []):
-        key = norm_doi(it.get("doi")) or it["title"].lower()
-        if key in seen or (it.get("doi") and norm_doi(it["doi"]) in excl):
+    # 有 DOI 的先處理；沒有 DOI 的論文若與已收論文同標題（去標點、不分大小寫）就略過
+    allitems = sorted(items + sch.get("extra", []), key=lambda i: not i.get("doi"))
+    for it in allitems:
+        doi = norm_doi(it.get("doi"))
+        tkey = "t:" + "".join(ch for ch in it["title"].lower() if ch.isalnum())
+        if (doi and (doi in seen or doi in excl)) or (not doi and tkey in seen):
             continue
-        seen.add(key)
+        seen.update(k for k in (doi, tkey) if k)
         out.append(it)
     out.sort(key=lambda i: (i.get("date") or str(i.get("year") or "")), reverse=True)
     return out  # 完整清單；網站只列前 MAX_ITEMS 篇，總數另存 counts
