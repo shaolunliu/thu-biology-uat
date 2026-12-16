@@ -1,14 +1,20 @@
 # 論文更新報告 2026-12-16
 
-- **林惠真**（ORCID）2026：Coupling fine-scale molecular approaches with hydrodynamic modeling to inform conservation management of the endangered and endemic fiddler crab Xeruca formosensis — Journal of Environmental Management https://doi.org/10.1016/j.jenvman.2026.129863
-- **林惠真**（ORCID）2025：Assessment for seawall modifications to mitigate land crabs roadkills from field experiments and agent-based modeling — Journal of Environmental Management https://doi.org/10.1016/j.jenvman.2025.127162
-- **林惠真**（ORCID）2024：邁向多尺度跨域治理架構的長期社會生態研究：國際回顧與臺灣前瞻 — 臺灣土地研究 https://doi.org/10.6677/jtlr.202407_26(2).0002
-- **江智民**（ORCID）2027：Spatiotemporal dynamics of canopy litterfall and fine-root production in subtropical humid forests and challenges for remote sensing-based regional monitoring — Forest Ecology and Management https://doi.org/10.1016/j.foreco.2026.124447
-- **江智民**（ORCID）2025：Comparison of climate-phenology-hydrology associations at two long-term studied forest watersheds in subtropical mountainous Taiwan — Ecological Informatics https://doi.org/10.1016/j.ecoinf.2025.103257
-- **江智民**（ORCID）2025：Delineating Forest Canopy Phenology: Insights from Long-Term Phenocam Observations in North America — Remote Sensing https://doi.org/10.3390/rs17162893
-- **江智民**（ORCID）2024：Divergent effect of landscape patterns on stream water chemistry and seasonal variations across mountainous watersheds in a Northwest Pacific island — Ecological Indicators https://doi.org/10.1016/j.ecolind.2024.111581
-- **江智民**（ORCID）2023：Mycorrhizal feedbacks influence global forest structure and diversity — Communications Biology https://doi.org/10.1038/s42003-023-05410-z
-- **江智民**（ORCID）2022：Characterizing the climate-phenology-hydrology associations in a subtropical forested watershed, central Taiwan — Ecological Indicators https://doi.org/10.1016/j.ecolind.2022.109650
-- **江智民**（ORCID）2022：水土保持樹種碳存量估算參數之資料庫 — 中華水土保持學報 https://doi.org/10.29417/jcswc.202206_53(2).0003
+- **林惠真**（ORCID＋OpenAlex）2025：The role of wetland vegetation and water connectivity in shaping waterbird populations under human disturbance — Ecological Indicators https://doi.org/10.1016/j.ecolind.2025.114014
+- **林惠真**（ORCID＋OpenAlex）2025：Prevalence and Factors Associated With Frailty Among Middle-Aged Adults — Research in Gerontological Nursing https://doi.org/10.3928/19404921-20250219-01
+- **林惠真**（ORCID＋OpenAlex）2025：Global prevalence and risk factors of delirium among patients following acute stroke: A systematic review and meta-analysis — Journal of Stroke and Cerebrovascular Diseases https://doi.org/10.1016/j.jstrokecerebrovasdis.2024.108221
+- **林惠真**（ORCID＋OpenAlex）2024：Study on metabolic disorders in rat liver induced by different times after scalds — Biochemistry and Biophysics Reports https://doi.org/10.1016/j.bbrep.2024.101904
+- **溫國彰**（ORCID＋OpenAlex）2026：Opportunistic Feeding by Reef Fishes on Spawned Gametes During Broadcast Spawning of Tridacna squamosa and Tridacna gigas in Camiguin Island, Philippines: Reef Fish Feed on Giant Clam Gametes — Journal of Tropical Biology & Conservation (JTBC) https://doi.org/10.51200/jtbc.v23i.6832
+- **溫國彰**（ORCID＋OpenAlex）2026：Assessing How Suspended Sediment from Coastal Construction Alters Reef Fish Behaviour on the Taoyuan Algal Reef (Taiwan) — Journal of Coastal Research https://doi.org/10.2112/jcoastres-d-25-00011.1
+- **徐斌彥**（ORCID＋OpenAlex）2026：The Effects of Early-Life Ambient Temperature on the Gut Microbiome of a Wild Bird—An Experimental Approach — Ecological and Evolutionary Physiology https://doi.org/10.1086/743485
+- **徐斌彥**（ORCID＋OpenAlex）2026：Variation in maternal thyroid hormone transfer reflects local environmental conditions rather than population-level differentiation — Authorea https://doi.org/10.22541/authorea.15006698/v1
+- **徐斌彥**（ORCID＋OpenAlex）2026：Nest attendance in two Finnish waterfowl species in relation to per- and polyfluoroalkyl substances and thyroid hormones — Environmental Research https://doi.org/10.1016/j.envres.2026.124643
+- **徐斌彥**（ORCID＋OpenAlex）2026：Can increased prenatal exposure to thyroid hormones alter physiology and behaviour in the long-term? Insights from an experimental study in Japanese quails — PeerJ https://doi.org/10.7717/peerj.20664
+- **徐斌彥**（ORCID＋OpenAlex）2026：Warm and cool temperatures decrease early‐life telomere length in wild pied flycatchers — Journal of Avian Biology https://doi.org/10.1002/jav.03511
+- **徐斌彥**（ORCID＋OpenAlex）2026：Same species, different risks: predation shapes hormonal profiles in a breeding sea duck, the common eider — Conservation Physiology https://doi.org/10.1093/conphys/coag036
+- **徐斌彥**（ORCID＋OpenAlex）2025：Relative brain size explains migratory/resident tendency in birds: Partial altitudinal migration in Asian house martins — Journal of Animal Ecology https://doi.org/10.1111/1365-2656.70134
+- **徐斌彥**（ORCID＋OpenAlex）2025：Gut Microbiome Development in Rock Pigeons: Effects of Food Restriction Early in Life — Microorganisms https://doi.org/10.3390/microorganisms13061191
+- **徐斌彥**（ORCID＋OpenAlex）2025：Warm and cool temperatures decrease early-life telomere length in wild pied flycatchers — bioRxiv (Cold Spring Harbor Laboratory) https://doi.org/10.1101/2025.05.02.651824
+- **徐斌彥**（ORCID＋OpenAlex）2025：Same data, different analysts: variation in effect sizes due to analytical decisions in ecology and evolutionary biology — BMC Biology https://doi.org/10.1186/s12915-024-02101-x
 
 若有誤收的論文，請把 DOI 加到 data/people.json 該老師的 scholar.exclude_doi。

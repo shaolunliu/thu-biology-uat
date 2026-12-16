@@ -1,7 +1,7 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
   "updated": "2026-12-16",
-  "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
+  "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
   "counts": {
     "yu-chen-tsai": 6,
     "mingli-hsieh": 9,
@@ -10,15 +10,15 @@
     "wei-ting-chao": 6,
     "ren-shiang-chen": 2,
     "ya-lan-chang": 5,
-    "hui-chen-lin": 10,
+    "hui-chen-lin": 15,
     "i-min-tso": 11,
     "yi-ching-lin": 3,
     "jyh-min-chiang": 11,
     "shao-lun-liu": 22,
-    "colin-kuo-chang-wen": 16,
+    "colin-kuo-chang-wen": 18,
     "chung-te-chang": 17,
     "li-wei-wu": 10,
-    "bin-yan-hsu": 3
+    "bin-yan-hsu": 17
   },
   "by_teacher": {
     "yu-chen-tsai": [
@@ -260,6 +260,34 @@
         "doi": "10.1016/j.jenvman.2025.127162"
       },
       {
+        "year": 2025,
+        "date": "2025-08-11",
+        "title": "The role of wetland vegetation and water connectivity in shaping waterbird populations under human disturbance",
+        "journal": "Ecological Indicators",
+        "doi": "10.1016/j.ecolind.2025.114014"
+      },
+      {
+        "year": 2025,
+        "date": "2025-03-01",
+        "title": "Prevalence and Factors Associated With Frailty Among Middle-Aged Adults",
+        "journal": "Research in Gerontological Nursing",
+        "doi": "10.3928/19404921-20250219-01"
+      },
+      {
+        "year": 2025,
+        "date": "2025-01-04",
+        "title": "Global prevalence and risk factors of delirium among patients following acute stroke: A systematic review and meta-analysis",
+        "journal": "Journal of Stroke and Cerebrovascular Diseases",
+        "doi": "10.1016/j.jstrokecerebrovasdis.2024.108221"
+      },
+      {
+        "year": 2024,
+        "date": "2024-12-20",
+        "title": "Study on metabolic disorders in rat liver induced by different times after scalds",
+        "journal": "Biochemistry and Biophysics Reports",
+        "doi": "10.1016/j.bbrep.2024.101904"
+      },
+      {
         "year": 2024,
         "date": "2024-07-01",
         "title": "邁向多尺度跨域治理架構的長期社會生態研究：國際回顧與臺灣前瞻",
@@ -286,34 +314,6 @@
         "title": "Genetic Structure of the Endemic Fiddler Crab Uca (Xeruca) formosensis on the West Coast of Taiwan",
         "journal": "Zoological Studies",
         "doi": "10.6620/zs.2023.62-24"
-      },
-      {
-        "year": 2022,
-        "date": "2022-01-01",
-        "title": "A Multi-Species Comparison and Evolutionary Perspectives on Ion Regulation in the Antennal Gland of Brachyurans",
-        "journal": "Frontiers in Physiology",
-        "doi": "10.3389/fphys.2022.902937"
-      },
-      {
-        "year": 2022,
-        "date": "2022-01-01",
-        "title": "Eat Better to Look Better: The Relationship between Food Availability, UV Brightness of the Major Claw, and Mating Success of the Fiddler Crab Austruca lactea",
-        "journal": "Zoological Studies",
-        "doi": "10.6620/zs.2022.61-43"
-      },
-      {
-        "year": 2021,
-        "date": "2021-01-01",
-        "title": "Multiple Environmental Factors Increase the Niche Complexity and Species Diversity of Brachyuran Crabs in an Intertidal Algal Reef Ecosystem in Northwestern Taiwan",
-        "journal": "Zoological Studies",
-        "doi": "10.6620/zs.2021.60-73"
-      },
-      {
-        "year": 2021,
-        "date": "2021-01-01",
-        "title": "Structure-Based Functional Analysis of a Hormone Belonging to an Ecdysozoan Peptide Superfamily: Revelation of a Common Molecular Architecture and Residues Possibly for Receptor Interaction",
-        "journal": "International Journal of Molecular Sciences",
-        "doi": "10.3390/ijms222011142"
       }
     ],
     "i-min-tso": [
@@ -587,6 +587,13 @@
       },
       {
         "year": 2026,
+        "date": "2026-05-15",
+        "title": "Opportunistic Feeding by Reef Fishes on Spawned Gametes During Broadcast Spawning of Tridacna squamosa and Tridacna gigas in Camiguin Island, Philippines: Reef Fish Feed on Giant Clam Gametes",
+        "journal": "Journal of Tropical Biology & Conservation (JTBC)",
+        "doi": "10.51200/jtbc.v23i.6832"
+      },
+      {
+        "year": 2026,
         "date": "2026-02-01",
         "title": "Does fishery management for groupers (Teleostei: Epinephelidae) protect them effectively? Context from the IUCN's Red list of threatened species",
         "journal": "Ocean & Coastal Management",
@@ -594,10 +601,10 @@
       },
       {
         "year": 2026,
-        "date": "2026-01-26",
+        "date": "2026-01-20",
         "title": "Assessing How Suspended Sediment from Coastal Construction Alters Reef Fish Behaviour on the Taoyuan Algal Reef (Taiwan)",
         "journal": "Journal of Coastal Research",
-        "doi": ""
+        "doi": "10.2112/jcoastres-d-25-00011.1"
       },
       {
         "year": 2026,
@@ -619,13 +626,6 @@
         "title": "Cheilinus undulatus",
         "journal": "IUCN Red List of Threatened Species",
         "doi": "10.2305/iucn.uk.2025-2.rlts.t4592a264488576.en"
-      },
-      {
-        "year": 2024,
-        "date": "2024-05-20",
-        "title": "Directed conservation of the world’s reef sharks and rays",
-        "journal": "Nature Ecology & Evolution",
-        "doi": "10.1038/s41559-024-02386-9"
       }
     ],
     "chung-te-chang": [
@@ -774,25 +774,74 @@
     ],
     "bin-yan-hsu": [
       {
-        "year": 2022,
-        "date": "2022-11-01",
-        "title": "Altricial Bird Early-Stage Embryos Express the Molecular \"Machinery\" to Respond to and Modulate Maternal Thyroid Hormone Cues",
-        "journal": "",
-        "doi": "10.1086/721556"
+        "year": 2026,
+        "date": "2026-10-15",
+        "title": "The Effects of Early-Life Ambient Temperature on the Gut Microbiome of a Wild Bird—An Experimental Approach",
+        "journal": "Ecological and Evolutionary Physiology",
+        "doi": "10.1086/743485"
       },
       {
-        "year": 2022,
-        "date": "2022-05-07",
-        "title": "Maternally transferred thyroid hormones and life-history variation in birds",
-        "journal": "",
-        "doi": "10.1111/1365-2656.13708"
+        "year": 2026,
+        "date": "2026-07-29",
+        "title": "Variation in maternal thyroid hormone transfer reflects local environmental conditions rather than population-level differentiation",
+        "journal": "Authorea",
+        "doi": "10.22541/authorea.15006698/v1"
       },
       {
-        "year": 2021,
-        "date": "2021-10-01",
-        "title": "Is maternal thyroid hormone deposition subject to a trade-off between self and egg because of iodine? An experimental study in rock pigeon",
-        "journal": "",
-        "doi": "10.1242/jeb.242203"
+        "year": 2026,
+        "date": "2026-05-05",
+        "title": "Nest attendance in two Finnish waterfowl species in relation to per- and polyfluoroalkyl substances and thyroid hormones",
+        "journal": "Environmental Research",
+        "doi": "10.1016/j.envres.2026.124643"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01-22",
+        "title": "Can increased prenatal exposure to thyroid hormones alter physiology and behaviour in the long-term? Insights from an experimental study in Japanese quails",
+        "journal": "PeerJ",
+        "doi": "10.7717/peerj.20664"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01-01",
+        "title": "Warm and cool temperatures decrease early‐life telomere length in wild pied flycatchers",
+        "journal": "Journal of Avian Biology",
+        "doi": "10.1002/jav.03511"
+      },
+      {
+        "year": 2026,
+        "date": "2026-01-01",
+        "title": "Same species, different risks: predation shapes hormonal profiles in a breeding sea duck, the common eider",
+        "journal": "Conservation Physiology",
+        "doi": "10.1093/conphys/coag036"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09-10",
+        "title": "Relative brain size explains migratory/resident tendency in birds: Partial altitudinal migration in Asian house martins",
+        "journal": "Journal of Animal Ecology",
+        "doi": "10.1111/1365-2656.70134"
+      },
+      {
+        "year": 2025,
+        "date": "2025-05-23",
+        "title": "Gut Microbiome Development in Rock Pigeons: Effects of Food Restriction Early in Life",
+        "journal": "Microorganisms",
+        "doi": "10.3390/microorganisms13061191"
+      },
+      {
+        "year": 2025,
+        "date": "2025-05-08",
+        "title": "Warm and cool temperatures decrease early-life telomere length in wild pied flycatchers",
+        "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+        "doi": "10.1101/2025.05.02.651824"
+      },
+      {
+        "year": 2025,
+        "date": "2025-02-06",
+        "title": "Same data, different analysts: variation in effect sizes due to analytical decisions in ecology and evolutionary biology",
+        "journal": "BMC Biology",
+        "doi": "10.1186/s12915-024-02101-x"
       }
     ]
   }
