@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>東海生科招生短劇</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="東海大學生命科學系招生動畫短劇：跟著高三生小安，從志願表一路走到找到想做的研究題目。">
+<meta name="description" content="東海大學生命科學系招生動畫短劇：跟著石虎高三生小安，從志願表一路走到找到想做的研究題目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -139,8 +139,8 @@ h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmi
  <div class="box" style="justify-content:center">
   <div class="kick in" style="--d:.1s">東海大學生命科學系｜招生短劇</div>
   <h1 class="in" style="--d:.4s">高三的我，<br>卡在志願表。</h1>
-  <div class="who" data-face="think" style="--d:1.4s"><div class="bub"><b>小安・高三</b>喜歡生物……可是念生科，以後要做什麼？</div></div>
-  <div class="sm in" style="--d:2.6s">角色為虛構，內容取自東海生科系網｜背景：晨光中的路思義教堂（賴淑霞 攝）</div>
+  <div class="who" data-face="think" style="--d:1.4s"><div class="bub"><b>石虎小安・高三</b>喜歡生物……可是念生科，以後要做什麼？</div></div>
+  <div class="sm in" style="--d:2.6s">主角小安是一隻虛構的石虎，內容取自東海生科系網｜背景：晨光中的路思義教堂（賴淑霞 攝）</div>
  </div>
 </section>
 
@@ -270,7 +270,7 @@ h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmi
 <div id="cover">
  <div class="kick">東海大學生命科學系｜招生短劇</div>
  <h1>小安的一個題目</h1>
- <p>約 90 秒，有背景音樂</p>
+ <p>主角：石虎小安｜約 90 秒，有背景音樂</p>
  <button id="go"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>點一下開始（有音樂）</button>
  <button id="quiet">不要聲音，直接播放</button>
 </div>
@@ -291,12 +291,21 @@ h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmi
 <script>
 
 {
-/* ---------- 小安 ---------- */
-const eyes={think:'<circle cx="41" cy="51" r="2.3"/><circle cx="59" cy="51" r="2.3"/>',ask:'<circle cx="41" cy="50" r="2.4"/><circle cx="59" cy="50" r="2.4"/>',wow:'<circle cx="41" cy="50" r="3.3"/><circle cx="59" cy="50" r="3.3"/>',happy:'<path d="M37 51q4-4 8 0M55 51q4-4 8 0" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>'};
-const mouth={think:'<path d="M45 64q5-2 10 1" fill="none" stroke="#7a2e2e" stroke-width="2.4" stroke-linecap="round"/>',ask:'<path d="M45 63q5 3 10 0" fill="none" stroke="#7a2e2e" stroke-width="2.4" stroke-linecap="round"/>',wow:'<ellipse cx="50" cy="64" rx="4" ry="5" fill="#7a2e2e"/>',happy:'<path d="M42 61q8 10 16 0z" fill="#7a2e2e"/>'};
-const extra={think:'<text x="80" y="24" font-size="22" font-weight="700" fill="#f0c35a">?</text>',ask:'<text x="80" y="24" font-size="20" font-weight="700" fill="#f0c35a">?</text>',wow:'<text x="80" y="24" font-size="22" font-weight="700" fill="#f0c35a">!</text>',happy:'<circle cx="35" cy="59" r="4" fill="#f3a3a3" opacity=".7"/><circle cx="65" cy="59" r="4" fill="#f3a3a3" opacity=".7"/>'};
-const brows={think:'<path d="M35 41l11 2M54 41l11-3" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>',ask:'<path d="M35 40l11 1M54 41l11-1" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>',wow:'<path d="M35 38q5-3 11 0M54 38q6-3 11 0" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>',happy:'<path d="M35 41q5-2 11 0M54 41q6-2 11 0" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>'};
-const avatar=f=>`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="81" cy="52" rx="7" ry="15" fill="#1b1b1b" transform="rotate(-22 81 52)"/><path d="M16 100q2-28 34-30q32 2 34 30z" fill="#23346b"/><path d="M44 70l6 10 6-10" fill="#fff"/><path d="M26 46q-2-32 24-33q26 1 24 33l-4 6q-4-16-20-17q-16 1-20 17z" fill="#1b1b1b"/><ellipse cx="50" cy="50" rx="22" ry="24" fill="#f2cfae"/><path d="M28 44q4-20 24-19q18 1 21 17q-12-9-26-8q-10 1-19 10z" fill="#1b1b1b"/>${brows[f]}${eyes[f]}<g fill="none" stroke="#111" stroke-width="2.4"><circle cx="41" cy="51" r="8"/><circle cx="59" cy="51" r="8"/><path d="M49 51h2"/></g>${mouth[f]}${extra[f]}</svg>`;
+/* ---------- 石虎小安 ---------- */
+const eyes={think:'<circle cx="40" cy="52" r="2.6"/><circle cx="60" cy="52" r="2.6"/>',ask:'<ellipse cx="40" cy="51" rx="2.8" ry="3.6"/><ellipse cx="60" cy="51" rx="2.8" ry="3.6"/>',wow:'<circle cx="40" cy="51" r="4.4"/><circle cx="60" cy="51" r="4.4"/><circle cx="41.5" cy="49.5" r="1.3" fill="#fff"/><circle cx="61.5" cy="49.5" r="1.3" fill="#fff"/>',happy:'<path d="M35 53q5-5 10 0M55 53q5-5 10 0" fill="none" stroke="#1b1b1b" stroke-width="2.6" stroke-linecap="round"/>'};
+const mouth={think:'<path d="M45 73q5-1.5 10 1" fill="none" stroke="#5b2a1f" stroke-width="2.2" stroke-linecap="round"/>',ask:'<path d="M44 71q3 3 6 0q3 3 6 0" fill="none" stroke="#5b2a1f" stroke-width="2.2" stroke-linecap="round"/>',wow:'<ellipse cx="50" cy="74" rx="3.6" ry="4.4" fill="#7a2e2e"/>',happy:'<path d="M43 70q7 10 14 0z" fill="#7a2e2e"/>'};
+const extra={think:'<text x="82" y="22" font-size="22" font-weight="700" fill="#f0c35a">?</text>',ask:'<text x="82" y="22" font-size="20" font-weight="700" fill="#f0c35a">?</text>',wow:'<text x="82" y="22" font-size="22" font-weight="700" fill="#f0c35a">!</text>',happy:'<circle cx="31" cy="64" r="4" fill="#f3a3a3" opacity=".75"/><circle cx="69" cy="64" r="4" fill="#f3a3a3" opacity=".75"/>'};
+const brows={think:'<path d="M34 43l10 2M56 44l10-3" stroke="#3b2414" stroke-width="2.4" stroke-linecap="round"/>',ask:'',wow:'',happy:''};
+const avatar=f=>`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 100q2-24 32-26q30 2 32 26z" fill="#23346b"/><path d="M44 74l6 9 6-9" fill="#fff"/>`+
+`<path d="M21 44Q12 14 28 13Q40 15 45 30Z" fill="#3b2414"/><path d="M79 44Q88 14 72 13Q60 15 55 30Z" fill="#3b2414"/><path d="M25 37Q20 19 29 19Q37 21 40 30Z" fill="#e9b98a"/><path d="M75 37Q80 19 71 19Q63 21 60 30Z" fill="#e9b98a"/>`+
+`<ellipse cx="50" cy="56" rx="31" ry="25" fill="#d79a52"/>`+
+`<g fill="#3b2414"><path d="M43 44Q41 36 39 30Q43 31 45 36Z"/><path d="M57 44Q59 36 61 30Q57 31 55 36Z"/><path d="M48 42Q48 35 47 31L50 31Q50 36 50 42Z"/><path d="M52 42Q52 35 53 31L50 31Q50 36 50 42Z" opacity="0"/><ellipse cx="24" cy="54" rx="3" ry="2"/><ellipse cx="76" cy="54" rx="3" ry="2"/><ellipse cx="27" cy="62" rx="2.2" ry="1.6"/><ellipse cx="73" cy="62" rx="2.2" ry="1.6"/><ellipse cx="34" cy="38" rx="2" ry="1.5"/><ellipse cx="66" cy="38" rx="2" ry="1.5"/></g>`+
+`<path d="M45 44Q44 37 43 32M55 44Q56 37 57 32" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
+`<ellipse cx="40" cy="52" rx="7.5" ry="6.5" fill="#fff3dd"/><ellipse cx="60" cy="52" rx="7.5" ry="6.5" fill="#fff3dd"/>`+
+`<path d="M45.5 57Q47 60 47 62.5M54.5 57Q53 60 53 62.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>`+
+`<ellipse cx="50" cy="69" rx="13" ry="9" fill="#fff8ee"/>`+
+`<g fill="#1b1b1b">${eyes[f]}</g>${brows[f]}<path d="M46.5 63h7l-3.5 4z" fill="#c86b6b"/>${mouth[f]}`+
+`<g stroke="#5b3a22" stroke-width="1.2" stroke-linecap="round"><path d="M38 68L22 66M38 71L23 73M62 68L78 66M62 71L77 73"/></g>${extra[f]}</svg>`;
 document.querySelectorAll('.who').forEach(w=>w.insertAdjacentHTML('afterbegin',avatar(w.dataset.face)));
 
 /* ---------- 師資 ---------- */
