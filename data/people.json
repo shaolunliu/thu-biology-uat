@@ -309,7 +309,10 @@
         ],
         "tunghai_only": true,
         "exclude_doi": [
-          "10.1016/j.cbpa.2020.110802"
+          "10.1016/j.cbpa.2020.110802",
+          "10.3928/19404921-20250219-01",
+          "10.1016/j.jstrokecerebrovasdis.2024.108221",
+          "10.1016/j.bbrep.2024.101904"
         ],
         "extra": [],
         "google_scholar": "https://scholar.google.com/citations?user=4o02bfAAAAAJ&hl=zh-TW",
@@ -694,7 +697,9 @@
           "A5066691679"
         ],
         "tunghai_only": false,
-        "exclude_doi": [],
+        "exclude_doi": [
+          "10.1101/2025.05.02.651824"
+        ],
         "extra": [],
         "google_scholar": "https://scholar.google.com/citations?user=KN6yYf0AAAAJ&hl=en",
         "confirmed": "2026-12-16"
