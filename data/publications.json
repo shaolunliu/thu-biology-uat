@@ -136,7 +136,7 @@
         "year": 2023,
         "date": "2023-10-30",
         "title": "The anti-platelet drug cilostazol enhances heart rate and interrenal steroidogenesis and exerts a scant effect on innate immune responses in zebrafish",
-        "journal": "PLoS ONE",
+        "journal": "PLOS ONE",
         "doi": "10.1371/journal.pone.0292858"
       },
       {
@@ -293,6 +293,27 @@
         "title": "Genetic Structure of the Endemic Fiddler Crab Uca (Xeruca) formosensis on the West Coast of Taiwan",
         "journal": "Zoological Studies",
         "doi": "10.6620/zs.2023.62-24"
+      },
+      {
+        "year": 2022,
+        "date": "2022-01-01",
+        "title": "A Multi-Species Comparison and Evolutionary Perspectives on Ion Regulation in the Antennal Gland of Brachyurans",
+        "journal": "Frontiers in Physiology",
+        "doi": "10.3389/fphys.2022.902937"
+      },
+      {
+        "year": 2022,
+        "date": "2022-01-01",
+        "title": "Eat Better to Look Better: The Relationship between Food Availability, UV Brightness of the Major Claw, and Mating Success of the Fiddler Crab Austruca lactea",
+        "journal": "Zoological Studies",
+        "doi": "10.6620/zs.2022.61-43"
+      },
+      {
+        "year": 2021,
+        "date": "2021-01-01",
+        "title": "Multiple Environmental Factors Increase the Niche Complexity and Species Diversity of Brachyuran Crabs in an Intertidal Algal Reef Ecosystem in Northwestern Taiwan",
+        "journal": "Zoological Studies",
+        "doi": "10.6620/zs.2021.60-73"
       }
     ],
     "i-min-tso": [
@@ -814,6 +835,13 @@
         "title": "Same data, different analysts: variation in effect sizes due to analytical decisions in ecology and evolutionary biology",
         "journal": "BMC Biology",
         "doi": "10.1186/s12915-024-02101-x"
+      },
+      {
+        "year": 2023,
+        "date": "2023-10-01",
+        "title": "From maternal glucocorticoid and thyroid hormones to epigenetic regulation of offspring gene expression: An experimental study in a wild bird species",
+        "journal": "Evolutionary Applications",
+        "doi": "10.1111/eva.13598"
       }
     ]
   }
