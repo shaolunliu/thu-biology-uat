@@ -163,7 +163,7 @@
       "date": "2026-11-25",
       "source_url": "https://biology.thu.edu.tw/redirect.php?ID=news5&Sn=1917",
       "body": [
-        "115 學年度上學期專題討論（Seminar）的演講時程與海報如下，歡迎全系師生參加。"
+        "115 學年度上學期專題討論（Seminar）的時間表、專題演講講者與海報如下，歡迎全系師生參加。"
       ],
       "table": {
         "head": [
@@ -223,6 +223,12 @@
           "label": "12/23 鄭琬萱 海報",
           "file_source": "https://biology-o.thu.edu.tw/download.php?dir=news&filename=7f05f6964e00335b18a6435c595dc669.pdf",
           "ext": ".pdf"
+        }
+      ],
+      "images": [
+        {
+          "id": "seminar-1151-schedule",
+          "alt": "115 學年度上學期專題討論時間表（2026-11-25 更新）"
         }
       ]
     },
