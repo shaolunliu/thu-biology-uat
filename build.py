@@ -472,6 +472,11 @@ def page_sub(pid, a):
             vids = '<div class="video-grid">' + "".join(
                 f'<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(v["youtube"])}" title="{e(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>{e(v["title"])}</figcaption></figure>'
                 for v in b["videos"]) + "</div>"
+        emb = ""
+        if b.get("embed"):  # 站內互動頁（如招生短劇），用 iframe 嵌入並提供開新視窗連結
+            m = b["embed"]
+            emb = (f'<figure class="embed"><div class="embed-frame"><iframe src="{e(m["src"])}" title="{e(m["title"])}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
+                   f'<figcaption><a href="{e(m["src"])}" target="_blank" rel="noopener">開新視窗全螢幕觀看</a></figcaption></figure>')
         blinks = ('<ul class="block-links">' + "".join(f"<li>{ext_link(l['url'], l['label'])}</li>" for l in b["links"]) + "</ul>") if b.get("links") else ""
         bfiles = ""
         if b.get("files"):  # 區塊內附件：引用頁面 files 的 id，放在該區塊下載
@@ -480,7 +485,7 @@ def page_sub(pid, a):
         note = f'<p class="block-note">{e(b["note"])}</p>' if b.get("note") else ""
         sid = f' id="{e(b["id"])}"' if b.get("id") else ""  # 區塊錨點，供其他頁直接連到此段
         money = money_html() if b.get("builtin") == "money" else (outcomes_html() if b.get("builtin") == "outcomes" else "")
-        body += f"<section{sid}>{h}{money}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
+        body += f"<section{sid}>{h}{money}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{emb}{lst}{vids}{bfiles}{note}{blinks}</section>"
     for g in a.get("groups", []):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("children"):

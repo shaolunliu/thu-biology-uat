@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東海生科招生短劇</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="東海大學生命科學系招生動畫短劇：跟著高三生小安，從志願表一路走到找到想做的研究題目。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f2219;--ink:#f7f4ec;--mut:#d3dcd4;--acc:#f0c35a;--bio:#7cc0f2;--eco:#f0a845;--paper:#f7f4ec;--bar:68px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+#stage{position:fixed;inset:0 0 var(--bar) 0;overflow:hidden;background:var(--bg)}
+.sc{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.sc.on{opacity:1;visibility:visible}
+.bg{position:absolute;inset:-2%;background:center/cover no-repeat}
+.sc.on .bg{animation:kb var(--dur) linear both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translateX(-1%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,22,16,.62),rgba(9,22,16,.9))}
+.box{position:absolute;inset:0;display:flex;flex-direction:column;gap:clamp(8px,1.8vmin,22px);padding:clamp(14px,3.6vmin,52px) clamp(14px,5vw,80px);max-width:1500px;margin:0 auto}
+.in{opacity:0}
+.sc.on .in{animation:rise .7s cubic-bezier(.2,.8,.2,1.2) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.kick{font-size:clamp(15px,2.3vmin,24px);color:var(--acc);font-weight:700}
+h1,h2{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;line-height:1.12;margin:0}
+h1{font-size:clamp(36px,7.4vmin,92px)}
+h2{font-size:clamp(26px,5.4vmin,64px)}
+p{margin:0;font-size:clamp(18px,3vmin,34px);line-height:1.45}
+.sm{font-size:clamp(14px,2vmin,21px);color:var(--mut)}
+.grow{flex:1;min-height:0}
+.who{display:flex;align-items:flex-end;gap:clamp(6px,1.4vmin,16px);align-self:flex-start;max-width:100%}
+.who svg{width:clamp(64px,13vmin,150px);height:auto;flex:none;transform-origin:50% 100%}
+.sc.on .who svg{animation:pop .6s cubic-bezier(.2,.9,.3,1.5) var(--d,0s) both,bob 2.6s ease-in-out calc(var(--d,0s) + .6s) infinite}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4%) rotate(2deg)}}
+.bub{max-width:min(100%,900px);background:var(--paper);color:#13211a;border-radius:24px 24px 24px 6px;padding:.45em .9em .55em;font-size:clamp(20px,3.6vmin,42px);font-weight:700;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.35);transform-origin:0 100%}
+.sc.on .who .bub{animation:pop .55s cubic-bezier(.2,.9,.3,1.4) calc(var(--d,0s) + .25s) both}
+.bub b{display:block;font-size:.5em;color:#6b5414;letter-spacing:.04em}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4vmin,28px)}
+.ph{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#0a1912;min-height:clamp(90px,16vmin,200px)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.6em .8em .55em;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:clamp(14px,2.1vmin,22px);font-weight:700}
+.sc.on .pol{animation:drop .7s cubic-bezier(.2,.9,.3,1.3) var(--d) both}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(var(--r,-8deg)) scale(1.15)}to{opacity:1;transform:rotate(calc(var(--r,-8deg) / 4))}}
+.pol{border:5px solid var(--paper);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.tag{display:inline-block;padding:.12em .65em;border-radius:999px;border:3px solid currentColor;font-weight:700;font-size:clamp(16px,2.6vmin,28px);background:rgba(0,0,0,.45)}
+.bio{color:var(--bio)}.eco{color:var(--eco)}
+.path{display:flex;flex-direction:column;justify-content:flex-end;gap:.4em;padding:clamp(12px,2.4vmin,28px)}
+.path::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,0,0,.85))}
+.path>*{position:relative}
+.path p{font-weight:700;font-size:clamp(22px,4vmin,46px);line-height:1.25}
+.sc.on .slideL{animation:sl .8s cubic-bezier(.2,.8,.2,1) var(--d) both}.sc.on .slideR{animation:sr .8s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes sl{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}@keyframes sr{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+.band{border-inline-start:8px solid var(--acc);background:rgba(0,0,0,.4);padding:.5em .8em;font-size:clamp(17px,2.8vmin,32px);font-weight:700}
+.art{background:#fdfbf6;border-radius:16px;padding:clamp(6px,1.2vmin,14px);display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:clamp(140px,24vmin,320px)}
+.art img{width:100%;height:100%;max-height:100%;object-fit:contain}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.6vmin,18px)}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vmin,22px);padding:6px}
+.paper{font-size:clamp(14px,2vmin,21px);color:var(--acc);font-weight:700}
+.fac{display:flex;flex-direction:column;gap:.5em}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(52px,9vmin,108px),1fr));gap:clamp(6px,1.2vmin,14px)}
+.face{text-align:center;font-size:clamp(13px,1.9vmin,20px);font-weight:700}
+.face img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid currentColor;display:block;margin-bottom:.2em;background:#0a1912}
+.face span{color:var(--ink)}
+.sc.on .face{animation:pop .5s cubic-bezier(.2,.9,.3,1.5) var(--d) both}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vmin,16px)}
+.step{background:rgba(255,255,255,.08);border-top:6px solid var(--acc);border-radius:10px;padding:.5em .7em;font-size:clamp(15px,2.3vmin,26px);line-height:1.3}
+.step b{display:block;color:var(--acc);font-size:1.1em}
+.sc.on .step{animation:rise .6s cubic-bezier(.2,.8,.2,1.2) var(--d) both}
+.big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(52px,13vmin,170px);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.big small{font-size:.38em;margin-inline-start:.1em}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vmin,18px)}
+.card{background:var(--paper);color:#13211a;border-radius:14px;padding:.6em .75em;font-size:clamp(14px,2.1vmin,23px);line-height:1.3}
+.sc.on .card{animation:flip .6s cubic-bezier(.2,.8,.2,1.2) var(--d) both}
+@keyframes flip{from{opacity:0;transform:perspective(600px) rotateX(70deg)}to{opacity:1;transform:none}}
+.card i{font-style:normal;display:inline-block;background:#1f4d3a;color:#fff;border-radius:6px;padding:0 .45em;font-weight:700;font-size:.85em}
+.card b{display:block;font-size:1.4em;margin:.2em 0;font-family:"Noto Serif TC",serif}
+.bars{display:flex;flex-direction:column;gap:clamp(8px,1.8vmin,20px)}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr);align-items:center;gap:.6em;font-size:clamp(16px,2.6vmin,30px);font-weight:700}
+.bar div{height:clamp(30px,5.6vmin,64px);background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden}
+.bar i{font-style:normal}
+.bar span{display:flex;align-items:center;justify-content:flex-end;height:100%;width:var(--w);background:repeating-linear-gradient(45deg,var(--acc) 0 14px,#e2b44c 14px 28px);color:#13211a;padding-inline-end:.5em;border-radius:8px;transform-origin:left;white-space:nowrap}
+.sc.on .bar span{animation:fill 1.2s cubic-bezier(.2,.7,.2,1) var(--d) both}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+.end{justify-content:center}
+.cta{display:flex;flex-wrap:wrap;gap:.5em 1.4em;font-size:clamp(17px,2.8vmin,32px);font-weight:700}
+.cta a{color:var(--acc)}
+#wipe{position:fixed;inset:0 0 var(--bar) 0;z-index:3;pointer-events:none;background:var(--acc);transform:translateX(-101%)}
+#wipe.go{animation:wipe .7s cubic-bezier(.7,0,.3,1)}
+@keyframes wipe{0%{transform:translateX(-101%)}45%,55%{transform:none}100%{transform:translateX(101%)}}
+#ctl{position:fixed;left:0;right:0;bottom:0;height:var(--bar);display:flex;align-items:center;gap:4px;padding:0 clamp(6px,2vw,24px);background:#07110c;z-index:5}
+#ctl>button{width:46px;height:48px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:grid;place-items:center;flex:none}
+#ctl>button:hover{background:rgba(255,255,255,.12)}
+#ctl button:focus-visible,#go:focus-visible,#quiet:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#ctl svg{width:26px;height:26px;fill:currentColor}
+#segs{flex:1;display:flex;gap:3px;align-items:center;height:48px;overflow:hidden}
+.seg{flex:var(--f) 1 0;height:48px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center}
+.seg i{display:block;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.seg i b{display:block;height:100%;width:0;background:var(--acc)}
+#lbl{font-size:14px;color:var(--mut);white-space:nowrap;flex:none;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+#cover{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:linear-gradient(rgba(9,22,16,.7),rgba(9,22,16,.92)),url(img/church.jpg) center/cover}
+#cover h1{font-size:clamp(34px,8vmin,90px)}
+#cover p{color:var(--mut);font-size:clamp(16px,2.6vmin,26px)}
+#go{display:flex;align-items:center;gap:.5em;border:0;border-radius:999px;background:var(--acc);color:#13211a;font-weight:700;font-size:clamp(20px,3.6vmin,36px);padding:.55em 1.3em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pulse 1.8s ease-in-out infinite}
+#go svg{width:1.1em;height:1.1em;fill:currentColor}
+@keyframes pulse{50%{transform:scale(1.05)}}
+#quiet{border:2px solid var(--mut);background:transparent;border-radius:999px;padding:.5em 1.2em;font-size:17px;cursor:pointer;color:var(--ink);min-height:44px}
+#cover[hidden]{display:none}
+.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.draw{background:#fff}.ph.draw img{object-fit:contain;padding:6px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vmin,22px);padding:6px}
+h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmin,42px);line-height:1.2;margin:0}
+.res{display:flex;flex-direction:column;gap:.45em}.res .art{flex:1}
+.rec{position:absolute;top:10px;left:10px;background:#c62828;color:#fff;font-weight:700;font-size:clamp(12px,1.8vmin,18px);padding:.1em .5em;border-radius:6px}
+@media (max-aspect-ratio:4/5){
+ .cols,.duo{grid-template-columns:minmax(0,1fr)}
+ .quad,.cards,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .faces{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .hidep{display:none}
+}
+@media (max-width:560px){#lbl,#again{display:none}#ctl>button{width:42px}}
+@media (prefers-reduced-motion:reduce){
+ .sc.on .bg,.sc.on .who svg,#go{animation:none}
+ .sc.on .in,.sc.on .pol,.sc.on .face,.sc.on .card,.sc.on .step,.sc.on .slideL,.sc.on .slideR,.sc.on .who .bub{animation-name:fade}
+ #wipe{display:none}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-live="polite">
+
+<section class="sc" data-dur="7" data-name="志願表">
+ <div class="bg" style="background-image:url(img/church.jpg)"></div><div class="shade"></div>
+ <div class="box" style="justify-content:center">
+  <div class="kick in" style="--d:.1s">東海大學生命科學系｜招生短劇</div>
+  <h1 class="in" style="--d:.4s">高三的我，<br>卡在志願表。</h1>
+  <div class="who" data-face="think" style="--d:1.4s"><div class="bub"><b>小安・高三</b>喜歡生物……可是念生科，以後要做什麼？</div></div>
+  <div class="sm in" style="--d:2.6s">角色為虛構，內容取自東海生科系網｜背景：晨光中的路思義教堂（賴淑霞 攝）</div>
+ </div>
+</section>
+
+<section class="sc" data-dur="9" data-name="兩扇門">
+ <div class="box">
+  <div class="who" data-face="ask" style="--d:.1s"><div class="bub"><b>小安</b>生醫和生態，兩個都想試，可以嗎？</div></div>
+  <div class="cols grow">
+   <figure class="ph path slideL" style="--d:1s"><img src="img/biomed.jpg" alt="行為神經科學實驗室進行小鼠實驗"><span class="tag bio">生物醫學組</span><p>在實驗室裡，<br>找疾病的答案。</p></figure>
+   <figure class="ph path slideR" style="--d:1.6s"><img src="img/ecology.jpg" alt="田野技術課程在東大溪調查溪床植物"><span class="tag eco">生態暨生物多樣性組</span><p>走到野外，<br>找自然的答案。</p></figure>
+  </div>
+  <div class="band in" style="--d:3.4s">可以！115 學年度起招生分組、學籍不分組，兩組課程可以互相選修。</div>
+ </div>
+</section>
+
+<section class="sc" data-dur="8" data-name="大一">
+ <div class="box">
+  <div class="who" data-face="think" style="--d:.1s"><div class="bub"><b>小安・大一</b>原來觀察，是從一支筆開始。</div></div>
+  <h2 class="in" style="--d:.9s">普通生物學實驗，用點圖畫下昆蟲和貝類</h2>
+  <div class="tri grow">
+   <figure class="ph pol draw" style="--d:1.6s;--r:-6deg"><img src="img/beetle.jpg" alt="點圖作品：白條綠金龜"><figcaption>白條綠金龜（林庭慧 繪）</figcaption></figure>
+   <figure class="ph pol draw" style="--d:2.2s;--r:5deg"><img src="img/shell1.jpg" alt="生物繪圖：銀塔鐘螺"><figcaption>銀塔鐘螺（楊雅涵 繪）</figcaption></figure>
+   <figure class="ph pol draw" style="--d:2.8s;--r:-4deg"><img src="img/shell2.jpg" alt="生物繪圖：普通文蛤"><figcaption>普通文蛤（翁紹凱 繪）</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sc" data-dur="9" data-name="大二田野">
+ <div class="box">
+  <div class="who" data-face="wow" style="--d:.1s"><div class="bub"><b>小安・大二</b>上課……在溪裡？在樹上？</div></div>
+  <h2 class="in" style="--d:.9s">田野技術課，把溪流和森林當成實驗室</h2>
+  <div class="quad grow">
+   <figure class="ph pol" style="--d:1.5s;--r:-7deg"><img src="img/greenisland.jpg" alt="田野技術課程在綠島潮間帶調查"><figcaption>綠島潮間帶調查</figcaption></figure>
+   <figure class="ph pol" style="--d:2.1s;--r:5deg"><img src="img/fish.jpg" alt="在筏子溪學習魚類調查方法"><figcaption>筏子溪魚類調查</figcaption></figure>
+   <figure class="ph pol" style="--d:2.7s;--r:-4deg"><img src="img/climb.jpg" alt="田野技術課程的攀樹訓練"><figcaption>攀樹訓練</figcaption></figure>
+   <figure class="ph pol" style="--d:3.3s;--r:7deg"><img src="img/dive.jpg" alt="江智民老師通過水下中性浮力測驗"><figcaption>老師和學生一起考潛水證照</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sc" data-dur="8" data-name="轉折">
+ <div class="box">
+  <h2 class="in" style="--d:.1s">有一天，小安看到一個想追下去的問題</h2>
+  <div class="cols grow">
+   <figure class="ph pol" style="--d:.8s;--r:-5deg"><img src="img/flyeye.jpg" alt="果蠅複眼的顯微影像，突變後小眼排列不整齊"><figcaption>果蠅複眼：一個基因出錯，小眼就長不整齊</figcaption></figure>
+   <figure class="ph pol" style="--d:1.5s;--r:5deg"><video src="vid/hare.mp4" poster="img/hare-poster.jpg" muted playsinline loop preload="metadata" aria-label="自動相機影片：臺灣野兔從鏡頭前走過"></video><span class="rec">● 自動相機</span><figcaption>臺中都會公園的臺灣野兔（林宜靜老師實驗室）</figcaption></figure>
+  </div>
+  <div class="who" data-face="wow" style="--d:2.8s"><div class="bub"><b>小安</b>我想研究這個！</div></div>
+ </div>
+</section>
+
+<section class="sc" data-dur="9" data-name="選實驗室">
+ <div class="box">
+  <h2 class="in" style="--d:.1s">大三，從 16 位專任教師的實驗室裡選一間做專題</h2>
+   <div class="cols" id="facs"></div>
+ </div>
+</section>
+
+<section class="sc" data-dur="11" data-name="專題成果">
+ <div class="box">
+  <div class="who" data-face="wow" style="--d:.1s"><div class="bub"><b>小安・大三</b>大學生，真的能做研究？</div></div>
+  <div class="cols grow">
+   <div class="res in" style="--d:1s">
+    <div class="art"><img src="fig/hl-tsai-art.svg" alt="插畫：表現人類 Aβ42 的果蠅複眼受損，同時表現 miR-282 後損傷減輕"></div>
+    <span class="tag bio" style="align-self:flex-start">生物醫學組</span>
+    <h3>用果蠅找出對抗阿茲海默症的小分子 RNA</h3>
+    <div class="paper">蔡玉真老師實驗室｜BBRC 2024</div>
+   </div>
+   <div class="res in" style="--d:1.9s">
+    <div class="art"><img src="fig/hl-tso-art.svg" alt="插畫：蛛網上模擬螢火蟲光的 LED，吸引與被捕獲的昆蟲都比對照組多"></div>
+    <span class="tag eco" style="align-self:flex-start">生態組</span>
+    <h3>把螢火蟲當誘餌的蜘蛛</h3>
+    <div class="paper">卓逸民老師實驗室｜J Anim Ecol 2025</div>
+   </div>
+  </div>
+  <div class="band in" style="--d:3.4s">兩篇研究的第一作者，都來自本系。</div>
+ </div>
+</section>
+
+<section class="sc" data-dur="10" data-name="出國與獎學金">
+ <div class="box">
+  <div class="who" data-face="wow" style="--d:.1s"><div class="bub"><b>小安</b>還能出國上課？</div></div>
+  <div class="cols">
+   <figure class="ph pol" style="--d:.9s;--r:-4deg;min-height:clamp(140px,24vmin,300px)"><img src="img/thailand.jpg" alt="泰國國際田野課程，學習捕捉狐蝠"><figcaption>泰國十天國際田野課程</figcaption></figure>
+   <div class="in" style="--d:1.5s;align-self:center">
+    <div class="big"><span data-n="302" data-at="1.6">0</span><small>萬元</small></div>
+    <p>114 學年度系上專屬獎學金，共 <span data-n="211" data-at="2">0</span> 人次受獎</p>
+   </div>
+  </div>
+  <div class="cards">
+   <div class="card" style="--d:3.2s"><i>大三、大四</i><b>最高 18 萬元</b>海外學習獎學金</div>
+   <div class="card" style="--d:3.5s"><i>入學</i><b>學雜費全免</b>第一學年，繁星或申請入學且學測自然達頂標</div>
+   <div class="card" style="--d:3.8s"><i>大一起</i><b>每學期 1.5 萬元</b>班級第一名，免申請</div>
+   <div class="card" style="--d:4.1s"><i>大三</i><b>每人 4 萬元</b>歐保羅學業優異獎</div>
+  </div>
+  <div class="sm in" style="--d:4.6s">金額與資格以學校及系上最新辦法為準。</div>
+ </div>
+</section>
+
+<section class="sc" data-dur="9" data-name="大四">
+ <div class="box">
+  <div class="who" data-face="ask" style="--d:.1s"><div class="bub"><b>小安・大四</b>完成專題論文，然後呢？</div></div>
+  <h2 class="in" style="--d:.9s">每年約 30 位畢業生考上研究所</h2>
+  <div class="bars in" style="--d:1.4s">
+   <div class="bar">112 學年度<div><span style="--w:80%;--d:1.6s"><i data-n="32" data-at="1.6">0</i>&nbsp;人</span></div></div>
+   <div class="bar">113 學年度<div><span style="--w:72.5%;--d:1.9s"><i data-n="29" data-at="1.9">0</i>&nbsp;人</span></div></div>
+   <div class="bar">114 學年度<div><span style="--w:82.5%;--d:2.2s"><i data-n="33" data-at="2.2">0</i>&nbsp;人</span></div></div>
+  </div>
+  <p class="in" style="--d:3.2s">錄取台大、陽明交大、成大、清大、中興等國內研究所，也有人錄取倫敦大學學院、倫敦國王學院。</p>
+  <div class="sm in" style="--d:3.8s">也有人進入生技醫藥產業、保育單位與公部門。資料來源：本系系所評鑑資料。</div>
+ </div>
+</section>
+
+<section class="sc" data-dur="8" data-name="結尾">
+ <div class="bg" style="background-image:url(img/tour.jpg)"></div><div class="shade"></div>
+ <div class="box end">
+  <div class="who" data-face="happy" style="--d:.1s"><div class="bub"><b>小安</b>我找到想做的題目了！</div></div>
+  <h1 class="in" style="--d:1.2s">東海大學 生命科學系</h1>
+  <p class="in" style="--d:1.9s">從分子到生態系，探索生命的每一個尺度</p>
+  <div class="cta in" style="--d:2.6s"><a href="https://biology.thu.edu.tw/">biology.thu.edu.tw</a><span>系辦 04-2359-0121 轉 32400</span></div>
+  <div class="sm in" style="--d:3.2s">背景：生命科學系館（卓承亞 攝）｜照片與繪圖取自系網｜配樂為本頁原創</div>
+ </div>
+</section>
+
+</main>
+<div id="wipe"></div>
+
+<div id="cover">
+ <div class="kick">東海大學生命科學系｜招生短劇</div>
+ <h1>小安的一個題目</h1>
+ <p>約 90 秒，有背景音樂</p>
+ <button id="go"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>點一下開始（有音樂）</button>
+ <button id="quiet">不要聲音，直接播放</button>
+</div>
+
+<audio id="music" src="aud/music.mp3" preload="auto"></audio>
+
+<nav id="ctl" aria-label="播放控制">
+ <button id="prev" aria-label="上一場"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+ <button id="play" aria-label="暫停"><svg viewBox="0 0 24 24"><path id="pi" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+ <button id="next" aria-label="下一場"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+ <div id="segs"></div>
+ <span id="lbl"></span>
+ <button id="mute" aria-label="靜音" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="mi" d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z"/></svg></button>
+ <button id="again" aria-label="從頭重播"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+ <button id="fs" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg></button>
+</nav>
+
+<script>
+
+{
+/* ---------- 小安 ---------- */
+const eyes={think:'<circle cx="41" cy="51" r="2.3"/><circle cx="59" cy="51" r="2.3"/>',ask:'<circle cx="41" cy="50" r="2.4"/><circle cx="59" cy="50" r="2.4"/>',wow:'<circle cx="41" cy="50" r="3.3"/><circle cx="59" cy="50" r="3.3"/>',happy:'<path d="M37 51q4-4 8 0M55 51q4-4 8 0" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"/>'};
+const mouth={think:'<path d="M45 64q5-2 10 1" fill="none" stroke="#7a2e2e" stroke-width="2.4" stroke-linecap="round"/>',ask:'<path d="M45 63q5 3 10 0" fill="none" stroke="#7a2e2e" stroke-width="2.4" stroke-linecap="round"/>',wow:'<ellipse cx="50" cy="64" rx="4" ry="5" fill="#7a2e2e"/>',happy:'<path d="M42 61q8 10 16 0z" fill="#7a2e2e"/>'};
+const extra={think:'<text x="80" y="24" font-size="22" font-weight="700" fill="#f0c35a">?</text>',ask:'<text x="80" y="24" font-size="20" font-weight="700" fill="#f0c35a">?</text>',wow:'<text x="80" y="24" font-size="22" font-weight="700" fill="#f0c35a">!</text>',happy:'<circle cx="35" cy="59" r="4" fill="#f3a3a3" opacity=".7"/><circle cx="65" cy="59" r="4" fill="#f3a3a3" opacity=".7"/>'};
+const brows={think:'<path d="M35 41l11 2M54 41l11-3" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>',ask:'<path d="M35 40l11 1M54 41l11-1" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>',wow:'<path d="M35 38q5-3 11 0M54 38q6-3 11 0" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>',happy:'<path d="M35 41q5-2 11 0M54 41q6-2 11 0" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round"/>'};
+const avatar=f=>`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="81" cy="52" rx="7" ry="15" fill="#1b1b1b" transform="rotate(-22 81 52)"/><path d="M16 100q2-28 34-30q32 2 34 30z" fill="#23346b"/><path d="M44 70l6 10 6-10" fill="#fff"/><path d="M26 46q-2-32 24-33q26 1 24 33l-4 6q-4-16-20-17q-16 1-20 17z" fill="#1b1b1b"/><ellipse cx="50" cy="50" rx="22" ry="24" fill="#f2cfae"/><path d="M28 44q4-20 24-19q18 1 21 17q-12-9-26-8q-10 1-19 10z" fill="#1b1b1b"/>${brows[f]}${eyes[f]}<g fill="none" stroke="#111" stroke-width="2.4"><circle cx="41" cy="51" r="8"/><circle cx="59" cy="51" r="8"/><path d="M49 51h2"/></g>${mouth[f]}${extra[f]}</svg>`;
+document.querySelectorAll('.who').forEach(w=>w.insertAdjacentHTML('afterbegin',avatar(w.dataset.face)));
+
+/* ---------- 師資 ---------- */
+const fac=[["biomed","生物醫學組",[["yu-chen-tsai","蔡玉真"],["mingli-hsieh","謝明麗"],["seng-sheen-fan","范聖興"],["yi-wen-liu","劉薏雯"],["wei-ting-chao","趙偉廷"],["ren-shiang-chen","陳仁祥"],["ya-lan-chang","張雅嵐"]]],["ecology","生態暨生物多樣性組",[["hui-chen-lin","林惠真"],["i-min-tso","卓逸民"],["yi-ching-lin","林宜靜"],["jyh-min-chiang","江智民"],["shao-lun-liu","劉少倫"],["colin-kuo-chang-wen","溫國彰"],["chung-te-chang","張仲德"],["li-wei-wu","吳立偉"],["bin-yan-hsu","徐斌彥"]]]];
+let fd=.6;
+document.getElementById('facs').innerHTML=fac.map(([g,n,l])=>{const c=g==='biomed'?'bio':'eco';const h=`<div class="fac"><span class="tag ${c} in" style="--d:${fd}s;align-self:flex-start">${n}｜${l.length} 位</span><div class="faces">${l.map(([s,nm])=>`<div class="face ${c}" style="--d:${(fd+=.17).toFixed(2)}s"><img src="fac/${s}.jpg" alt="${nm}老師"><span>${nm}</span></div>`).join('')}</div></div>`;fd+=.2;return h}).join('');
+
+/* ---------- 版面：內容超出就整場等比縮小，避免重疊 ---------- */
+const stage=document.getElementById('stage');
+const boxes=[...document.querySelectorAll('.box')];
+boxes.forEach(b=>b.dataset.css=b.getAttribute('style')||'');
+function nat(b){let m=0;for(const c of b.children)m=Math.max(m,c.offsetTop+c.offsetHeight);return m+parseFloat(getComputedStyle(b).paddingBottom)}
+function fit(b){
+ b.setAttribute('style',b.dataset.css);
+ const W=stage.clientWidth,H=stage.clientHeight;
+ b.style.bottom='auto';
+ let n=nat(b);
+ if(n<=H){b.style.bottom='';return}
+ let s=H/n;
+ for(let k=0;k<3;k++){
+  b.style.width=W/s+'px';b.style.maxWidth=Math.max(1500,W/s)+'px';b.style.left='50%';b.style.right='auto';b.style.margin='0';
+  n=nat(b);s=Math.min(1,H/n);
+ }
+ s*=.98;
+ b.style.width=W/s+'px';b.style.height=H/s+'px';
+ b.style.transformOrigin='50% 0';b.style.transform=`translateX(-50%) scale(${s})`;
+}
+function fitAll(){boxes.forEach(fit)}
+
+
+/* ---------- 音樂：預先合成的原創音檔，用一般音訊播放（iPhone 靜音鍵開著也能出聲） ---------- */
+const au=document.getElementById('music');
+let sound=false,muted=false,lastSync=0;
+
+/* ---------- 播放 ---------- */
+const scs=[...document.querySelectorAll('.sc')];
+const durs=scs.map(s=>+s.dataset.dur*1000);
+const starts=durs.reduce((a,d)=>(a.push(a[a.length-1]+d),a),[0]);
+scs.forEach(s=>s.style.setProperty('--dur',s.dataset.dur+'s'));
+const segs=document.getElementById('segs'),lbl=document.getElementById('lbl'),wipe=document.getElementById('wipe');
+segs.innerHTML=scs.map((s,i)=>`<button class="seg" style="--f:${s.dataset.dur}" aria-label="第 ${i+1} 場：${s.dataset.name}"><i><b></b></i></button>`).join('');
+const bars=[...segs.querySelectorAll('.seg b')];
+const playBtn=document.getElementById('play'),pi=document.getElementById('pi');
+let cur=0,t=0,playing=false,last=performance.now(),done=false,started=false;
+const PAUSE='M6 5h4v14H6zM14 5h4v14h-4z',PLAY='M7 4v16l13-8z',AGAIN='M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z';
+const gtime=()=>(starts[cur]+t)/1000;
+function seekAudio(){if(!sound)return;try{au.currentTime=gtime()}catch(e){}lastSync=performance.now()}
+function audioPlay(p){
+ if(!sound)return;
+ if(p){seekAudio();try{const r=au.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+ else{try{au.pause()}catch(e){}}
+}
+function vids(p){scs.forEach((s,k)=>s.querySelectorAll('video').forEach(v=>{try{if(k===cur&&p){const r=v.play();if(r&&r.catch)r.catch(()=>{})}else v.pause()}catch(e){}}))}
+function counts(){scs[cur].querySelectorAll('[data-n]').forEach(e=>{const k=Math.max(0,Math.min(1,(t/1000-+e.dataset.at)/1.3));e.textContent=Math.round(+e.dataset.n*(1-(1-k)**3))})}
+function show(i,trans){
+ cur=Math.max(0,Math.min(scs.length-1,i));t=0;done=false;
+ scs.forEach((s,k)=>{s.classList.remove('on');s.setAttribute('aria-hidden',k===cur?'false':'true')});
+ if(trans){wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go')}
+ void stage.offsetWidth;
+ fit(scs[cur].querySelector('.box'));
+ scs[cur].classList.add('on');
+ scs[cur].querySelectorAll('video').forEach(v=>{try{v.currentTime=0}catch(e){}});
+ vids(playing);
+ lbl.textContent=`${cur+1}/${scs.length}　${scs[cur].dataset.name}`;
+ counts();paint();
+}
+function paint(){bars.forEach((b,k)=>b.style.width=k<cur?'100%':k>cur?'0%':Math.min(100,t/durs[cur]*100)+'%')}
+function setPlay(p){
+ playing=p;stage.querySelectorAll('.sc.on *').forEach(e=>e.style.animationPlayState=p?'':'paused');
+ playBtn.setAttribute('aria-label',p?'暫停':'播放');pi.setAttribute('d',p?PAUSE:PLAY);
+ audioPlay(p);vids(p);last=performance.now();
+}
+function tick(now){
+ const dt=now-last;last=now;
+ if(playing&&!done){
+  t+=dt;
+  if(t>=durs[cur]){
+   if(cur<scs.length-1)show(cur+1,true);
+   else{t=durs[cur];done=true;playing=false;vids(false);stage.querySelectorAll('.sc.on *').forEach(e=>e.style.animationPlayState='paused');pi.setAttribute('d',AGAIN);playBtn.setAttribute('aria-label','重播')}
+  }
+  /* 畫面和音樂偶爾校正一次，差太多才跳 */
+  if(sound&&playing&&!au.paused&&now-lastSync>2000){lastSync=now;if(Math.abs(au.currentTime-gtime())>.35)seekAudio()}
+  counts();paint();
+ }
+ requestAnimationFrame(tick);
+}
+const muteBtn=document.getElementById('mute'),mi=document.getElementById('mi');
+const SPK='M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7l-1.4-1.4a3 3 0 0 0 0-4.2zM18.8 5.7a9 9 0 0 1 0 12.6l-1.4-1.4a7 7 0 0 0 0-9.8z',OFF='M4 9h4l5-4v14l-5-4H4zM16 9.4l1.4-1.4 2.1 2.1 2.1-2.1 1.4 1.4-2.1 2.1 2.1 2.1-1.4 1.4-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z';
+function setMuteUI(){const off=!sound||muted;mi.setAttribute('d',off?OFF:SPK);muteBtn.setAttribute('aria-label',off?'開啟聲音':'靜音');muteBtn.setAttribute('aria-pressed',off?'true':'false')}
+function begin(withSound){
+ document.getElementById('cover').hidden=true;
+ sound=!!withSound;muted=false;au.muted=false;setMuteUI();
+ started=true;show(0);setPlay(true);
+}
+function jump(i){if(!started){begin(false)}show(i,true);setPlay(true)}
+document.getElementById('go').addEventListener('click',()=>begin(true));
+document.getElementById('quiet').addEventListener('click',()=>begin(false));
+playBtn.addEventListener('click',()=>{if(!started)return begin(false);if(done){show(0);setPlay(true)}else setPlay(!playing)});
+document.getElementById('prev').addEventListener('click',()=>jump(cur-1));
+document.getElementById('next').addEventListener('click',()=>jump(cur+1));
+document.getElementById('again').addEventListener('click',()=>jump(0));
+segs.querySelectorAll('.seg').forEach((b,i)=>b.addEventListener('click',()=>jump(i)));
+muteBtn.addEventListener('click',()=>{
+ if(!sound){sound=true;muted=false;au.muted=false;if(playing&&!done)audioPlay(true)}
+ else{muted=!muted;au.muted=muted}
+ setMuteUI();
+});
+document.getElementById('fs').addEventListener('click',()=>{
+ try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+ if(!started&&(e.key===' '||e.key==='Enter')){e.preventDefault();return begin(true)}
+ if(e.key===' '||e.key==='k'){e.preventDefault();playBtn.click()}
+ else if(e.key==='ArrowRight')jump(cur+1);
+ else if(e.key==='ArrowLeft')jump(cur-1);
+ else if(e.key==='m')muteBtn.click();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlay(false)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fit(scs[cur].querySelector('.box')));
+show(0);paint();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
