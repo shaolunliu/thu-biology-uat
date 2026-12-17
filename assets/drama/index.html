@@ -89,6 +89,16 @@ p{margin:0;font-size:clamp(18px,3vmin,34px);line-height:1.45}
 .end{justify-content:center}
 .cta{display:flex;flex-wrap:wrap;gap:.5em 1.4em;font-size:clamp(17px,2.8vmin,32px);font-weight:700}
 .cta a{color:var(--acc)}
+.who-q{align-self:flex-start;display:inline-flex;align-items:center;gap:.45em;font:inherit;font-weight:900;font-size:clamp(18px,3.2vmin,36px);color:#13211a;background:var(--acc);border:0;border-radius:999px;padding:.5em 1.1em;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.who-q svg{width:1em;height:1em;fill:currentColor}
+.sc.on .who-q{animation:rise .6s ease var(--d) both,wob 2.4s ease-in-out calc(var(--d) + .8s) infinite}
+.sc.on .who-q{animation-play-state:running!important}
+@keyframes wob{0%,70%,100%{transform:rotate(0) scale(1)}76%{transform:rotate(-4deg) scale(1.06)}84%{transform:rotate(4deg) scale(1.06)}92%{transform:rotate(-2deg) scale(1.03)}}
+#reveal{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:clamp(8px,3vmin,40px);background:rgba(5,12,9,.92)}
+#reveal[hidden]{display:none}
+.rv{position:relative;width:min(100%,calc((100vh - 2*clamp(8px,3vmin,40px)) * 16 / 9));}
+.rv video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px}
+#rvx{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:#13211a;font-size:22px;font-weight:900;cursor:pointer;z-index:1;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #wipe{position:fixed;inset:0 0 var(--bar) 0;z-index:3;pointer-events:none;background:var(--acc);transform:translateX(-101%)}
 #wipe.go{animation:wipe .7s cubic-bezier(.7,0,.3,1)}
 @keyframes wipe{0%{transform:translateX(-101%)}45%,55%{transform:none}100%{transform:translateX(101%)}}
@@ -268,6 +278,7 @@ h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmi
   <h1 class="in" style="--d:1.2s">東海大學 生命科學系</h1>
   <p class="in" style="--d:1.9s">從分子到生態系，探索生命的每一個尺度</p>
   <div class="cta in" style="--d:2.6s"><a href="https://biology.thu.edu.tw/">biology.thu.edu.tw</a><span>系辦 04-2359-0121 轉 32400</span></div>
+  <button class="who-q in" id="whoq" style="--d:3.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>想知道小安是誰嗎？</button>
  </div>
 </section>
 
@@ -281,6 +292,8 @@ h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmi
  <button id="go"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>點一下開始（有音樂）</button>
  <button id="quiet">不要聲音，直接播放</button>
 </div>
+
+<div id="reveal" hidden role="dialog" aria-label="小安真人版影片"><div class="rv"><button id="rvx" aria-label="關閉影片">✕</button><video id="rvv" src="vid/xiaoan.mp4" poster="img/xiaoan-poster.jpg" controls playsinline preload="none"></video></div></div>
 
 <audio id="music" src="aud/music.mp3" preload="auto"></audio>
 
@@ -419,7 +432,14 @@ muteBtn.addEventListener('click',()=>{
 document.getElementById('fs').addEventListener('click',()=>{
  try{if(document.fullscreenElement)document.exitFullscreen();else{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}}catch(e){}
 });
+const rv=document.getElementById('reveal'),rvv=document.getElementById('rvv');
+function openRv(){setPlay(false);audioPlay(false);rv.hidden=false;try{rvv.currentTime=0;const r=rvv.play();if(r&&r.catch)r.catch(()=>{})}catch(e){}document.getElementById('rvx').focus()}
+function closeRv(){try{rvv.pause()}catch(e){}rv.hidden=true;document.getElementById('whoq').focus()}
+document.getElementById('whoq').addEventListener('click',openRv);
+document.getElementById('rvx').addEventListener('click',closeRv);
+rv.addEventListener('click',e=>{if(e.target===rv)closeRv()});
 document.addEventListener('keydown',e=>{
+ if(!rv.hidden){if(e.key==='Escape')closeRv();return}
  if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
  if(!started&&(e.key===' '||e.key==='Enter')){e.preventDefault();return begin(true)}
  if(e.key===' '||e.key==='k'){e.preventDefault();playBtn.click()}
