@@ -132,6 +132,12 @@ NAV = [
 ]
 
 # 系徽：橘紅木棉花（外圈跟著季節主題色變化）
+def _ver(name):
+    """資源檔內容雜湊，改了樣式瀏覽器就會重新下載"""
+    import hashlib
+    return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
+
+
 LOGO = '<img class="logo" src="assets/logo.svg" alt="" width="54" height="54">'
 
 
@@ -1149,9 +1155,9 @@ def build():
     MODE["preview"] = False
     pages = all_pages()
     for pid, (title, body) in pages.items():
-        html = (head(title, '<link rel="stylesheet" href="assets/style.css">', pid)
+        html = (head(title, f'<link rel="stylesheet" href="assets/style.css?v={_ver("style.css")}">', pid)
                 + f"<body>{header(cur_of(pid))}<main id=\"main\">{body}</main>{footer()}"
-                + '<script src="assets/site.js"></script></body></html>')
+                + f'<script src="assets/site.js?v={_ver("site.js")}"></script></body></html>')
         (DIST / ("index.html" if pid == "index" else f"{pid}.html")).write_text(html, encoding="utf-8")
     write_seo_files(pages.keys())
 
