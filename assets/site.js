@@ -174,3 +174,52 @@
     route();
   }
 })();
+
+/* 站內搜尋：search.html 讀取 build 時產生的 search-index.json，在瀏覽器端比對 */
+(function () {
+  var form = document.querySelector(".site-search"); if (!form) return;
+  var input = form.querySelector("input"), list = document.querySelector(".search-results"),
+      count = document.querySelector(".search-count"), data = null;
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function terms(q) { return q.toLowerCase().split(/\s+/).filter(Boolean); }
+  function snippet(x, ts) {
+    var lx = x.toLowerCase(), i = lx.indexOf(ts[0]); if (i < 0) i = 0;
+    var a = Math.max(0, i - 40), s = (a ? "…" : "") + x.slice(a, i + 80) + (i + 80 < x.length ? "…" : "");
+    var h = esc(s);
+    ts.forEach(function (t) {
+      var re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/&/g, "&amp;").replace(/</g, "&lt;"), "gi");
+      h = h.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
+    });
+    return h;
+  }
+  function run(q) {
+    var ts = terms(q); list.innerHTML = "";
+    if (!ts.length) { count.textContent = ""; return; }
+    var hits = [];
+    data.forEach(function (d) {
+      var lt = d.t.toLowerCase(), lx = d.x.toLowerCase(), score = 0;
+      for (var i = 0; i < ts.length; i++) {
+        var inT = lt.indexOf(ts[i]) >= 0, inX = lx.indexOf(ts[i]) >= 0;
+        if (!inT && !inX) return;
+        score += (inT ? 10 : 0) + (inX ? 1 : 0) + Math.min(lx.split(ts[i]).length - 1, 5) * 0.2;
+      }
+      if (d.k === "師資") score += 0.5;
+      hits.push([score, d]);
+    });
+    hits.sort(function (a, b) { return b[0] - a[0]; });
+    count.textContent = hits.length ? "找到 " + hits.length + " 筆結果" : "找不到符合「" + q + "」的內容，試試其他關鍵字。";
+    list.innerHTML = hits.slice(0, 60).map(function (h) {
+      var d = h[1];
+      return '<li><span class="sr-kind">' + esc(d.k) + '</span><a href="' + esc(d.u) + '">' + esc(d.t) + "</a><p>" + snippet(d.x, ts) + "</p></li>";
+    }).join("");
+  }
+  var q = new URLSearchParams(location.search).get("q") || "";
+  input.value = q;
+  fetch("search-index.json").then(function (r) { return r.json(); }).then(function (j) { data = j; run(input.value); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault(); if (!data) return;
+    history.replaceState(null, "", "?q=" + encodeURIComponent(input.value)); run(input.value);
+  });
+  var t; input.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { if (data) run(input.value); }, 200); });
+  if (!q) input.focus();
+})();

@@ -516,3 +516,18 @@ body:has(.xmas-music){padding-bottom:64px}
 .chair-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none}
 #chair::after{content:"";display:block;clear:both}
 @media (max-width:640px){.chair-photo{float:none;display:block;width:180px;height:180px;margin:0 0 14px}}
+
+/* 站內搜尋 */
+.search-btn{display:flex;align-items:center;gap:4px;color:var(--green);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;font-size:.95rem}
+.search-btn:hover,.search-btn:focus-visible{background:var(--tint)}
+.site-search{display:flex;gap:8px;margin:8px 0 6px}
+.site-search input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.site-search input:focus{outline:3px solid var(--ochre);outline-offset:1px}
+.site-search button{font:inherit;background:var(--green);color:#fff;border:0;border-radius:10px;padding:10px 18px}
+.search-results{list-style:none;padding:0;margin:10px 0 0}
+.search-results li{padding:14px 0;border-bottom:1px solid var(--line)}
+.search-results a{font-weight:600;font-size:1.08rem}
+.search-results .sr-kind{display:inline-block;font-size:.8rem;color:var(--green);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:2px}
+.search-results p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
+.search-results mark{background:#ffe08a;color:inherit;padding:0 1px}
+@media (max-width:1080px){.search-btn{order:-1;margin-left:auto}.brand{margin-right:0}.search-lbl{display:none}}

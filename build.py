@@ -142,6 +142,9 @@ def _ver(name):
     return hashlib.md5((ROOT / "assets" / name).read_bytes()).hexdigest()[:8]
 
 
+SEARCH_BTN = ('<a class="search-btn" href="search.html" aria-label="站內搜尋" title="站內搜尋">'
+              '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+              '<path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="search-lbl">搜尋</span></a>')
 LOGO = '<img class="logo" src="assets/logo.svg" alt="" width="54" height="54">'
 
 
@@ -171,6 +174,7 @@ def header(current):
     <span><strong>{e(SITE['name'])}</strong><small>{e(SITE['name_en'])}</small></span></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="nav-{current}">選單</button>
   <nav id="nav-{current}" class="main-nav" aria-label="主選單"><ul>{nav_html(current)}</ul></nav>
+  {"" if MODE["preview"] else SEARCH_BTN}
 </div></header>"""
 
 
@@ -927,6 +931,35 @@ def page_faculty_detail(p):
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
 
 
+def page_search():
+    return page_head("站內搜尋", "搜尋老師、消息、論文與各頁內容") + """<div class="wrap content narrow">
+<form class="site-search" action="search.html" method="get" role="search">
+<label class="sr" for="sq">搜尋關鍵字</label>
+<input id="sq" name="q" type="search" placeholder="例如：寬尾鳳蝶、獎學金、劉少倫" autocomplete="off">
+<button type="submit">搜尋</button></form>
+<p class="note search-count" aria-live="polite"></p><ol class="search-results"></ol>
+<noscript><p class="note">站內搜尋需要開啟 JavaScript。</p></noscript></div>"""
+
+
+def search_index(pages):
+    """站內搜尋索引：每頁的標題、類別與純文字（build 時產生，瀏覽器端比對）"""
+    import html as _h
+    out = []
+    for pid, (title, body) in pages.items():
+        if pid in ("index", "search"):
+            continue
+        txt = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", body, flags=re.S)
+        txt = re.sub(r"<[^>]+>", " ", txt)
+        txt = re.sub(r"\s+", " ", _h.unescape(txt)).strip()
+        kind = ("師資" if pid.startswith("faculty-") else "消息" if pid.startswith("news-") else "頁面")
+        if pid.startswith("news-"):
+            it = next((x for x in NEWS["items"] if "news-" + x["id"] == pid), None)
+            if it:
+                kind = CATS[it["category"]]["name"]
+        out.append({"t": title, "u": f"{pid}.html", "k": kind, "x": txt})
+    return out
+
+
 def research_by_faculty():
     rows = ""
     for g in PEOPLE["groups"]:
@@ -964,6 +997,8 @@ def all_pages():
     for it in NEWS["items"]:
         if it.get("body"):
             pages["news-" + it["id"]] = (it["title"], page_news_detail(it))
+    if not MODE["preview"]:
+        pages["search"] = ("站內搜尋", page_search())
     return pages
 
 
@@ -1174,7 +1209,8 @@ def build():
                 + f"<body>{header(cur_of(pid))}<main id=\"main\">{body}</main>{footer()}"
                 + f'<script src="assets/site.js?v={_ver("site.js")}"></script></body></html>')
         (DIST / ("index.html" if pid == "index" else f"{pid}.html")).write_text(html, encoding="utf-8")
-    write_seo_files(pages.keys())
+    (DIST / "search-index.json").write_text(json.dumps(search_index(pages), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_seo_files([p for p in pages.keys() if p != "search"])
 
     # 預覽版：單一檔案
     MODE["preview"] = True
