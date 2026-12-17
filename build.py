@@ -35,6 +35,7 @@ PEOPLE = load("people")
 NEWS = load("news")
 PAGES = load("pages")
 PUBS = load("publications")["by_teacher"]
+PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
 
 
@@ -920,6 +921,19 @@ def page_faculty_detail(p):
         key=lambda it: it.get("date", ""), reverse=True)
     news_sec = (f'<section id="news"><h2>相關消息</h2><ul class="news-list">{"".join(news_row(it, True) for it in rel)}</ul></section>'
                 if rel else "")
+    # 研究計畫：只有老師在東海教師歷程系統公開的才顯示（update_projects.py 產生 data/projects.json）
+    pj = PROJECTS.get("faculty", {}).get(p["slug"])
+    proj_sec = ""
+    if pj:
+        blocks = ""
+        for sec in pj["sections"]:
+            lis = "".join(
+                f'<li><strong>{e(it["name"])}</strong>{("，" + e(it["rest"])) if it["rest"] else ""}'
+                f'{("（" + e(it["who"]) + "）") if it["who"] and it["who"] != p["name"] else ""}</li>'
+                for it in sec["items"])
+            blocks += f'<h3>{e(sec["title"])}</h3><ul class="proj-list">{lis}</ul>'
+        proj_sec = (f'<section id="projects"><h2>研究計畫</h2>{blocks}'
+                    f'<p class="note">資料來源：<a href="{e(pj["url"])}">東海大學教師歷程系統</a>（最近更新 {e(PROJECTS.get("updated", ""))}）。</p></section>')
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
 <h1>{e(p['name'])} <span class="h1-en" lang="en">{e(p['name_en'])}</span></h1><p class="lead">{e(p['title'])}｜東海大學生命科學系 {e(g['name'])}</p></div></div>
 <div class="wrap content narrow">
@@ -927,7 +941,7 @@ def page_faculty_detail(p):
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
 {lab}{news_sec}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
 <p class="note">{src_note}</p></section>
-<section><h2>相關連結</h2>{link_list(links)}</section>
+{proj_sec}<section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
 
 

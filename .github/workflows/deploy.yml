@@ -41,19 +41,19 @@ jobs:
             git push origin main
           fi
 
-      - name: Probe resume.thu.edu.tw (temporary)
+      - name: Update research projects from resume.thu.edu.tw
         continue-on-error: true
+        timeout-minutes: 5
         run: |
-          curl -sS --max-time 40 -A "Mozilla/5.0" https://resume.thu.edu.tw/portfolio/main/liweiwu/A00 -o /tmp/a.html -w "HTTP %{http_code}\n" || true
-          wc -c /tmp/a.html || true
-          python3 - <<'PY'
-          import re
-          s=open('/tmp/a.html',encoding='utf-8',errors='replace').read()
-          i=s.find('寬尾')
-          print(s[max(0,i-6000):i+1500])
-          print('=====LINKS')
-          print(sorted(set(re.findall(r'href="([^"]*A0\d[^"]*)"',s)))[:30])
-          PY
+          # 只收老師在教師歷程系統公開的研究計畫；連不上時保留上次資料
+          python3 -u update_projects.py
+          git config user.name "thu-biology-bot"
+          git config user.email "biology@thu.edu.tw"
+          git add data/projects.json
+          if ! git diff --cached --quiet; then
+            git commit -m "更新研究計畫資料 [skip ci]"
+            git push origin HEAD:main || echo "::warning::研究計畫資料推送失敗，下次建置會再試"
+          fi
 
       - name: Install pdftoppm
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils

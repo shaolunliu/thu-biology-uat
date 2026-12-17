@@ -518,7 +518,7 @@ body:has(.xmas-music){padding-bottom:64px}
 @media (max-width:640px){.chair-photo{float:none;display:block;width:180px;height:180px;margin:0 0 14px}}
 
 /* 站內搜尋 */
-.search-btn{display:flex;align-items:center;gap:4px;color:var(--green);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:500;font-size:.95rem}
+.search-btn{display:flex;flex:none;align-items:center;gap:4px;color:var(--green);text-decoration:none;padding:8px;border-radius:8px;font-weight:500;font-size:.95rem}
 .search-btn:hover,.search-btn:focus-visible{background:var(--tint)}
 .site-search{display:flex;gap:8px;margin:8px 0 6px}
 .site-search input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
@@ -530,4 +530,12 @@ body:has(.xmas-music){padding-bottom:64px}
 .search-results .sr-kind{display:inline-block;font-size:.8rem;color:var(--green);background:var(--tint);border-radius:999px;padding:1px 10px;margin-right:8px;vertical-align:2px}
 .search-results p{margin:6px 0 0;color:var(--muted);font-size:.95rem}
 .search-results mark{background:#ffe08a;color:inherit;padding:0 1px}
-@media (max-width:1080px){.search-btn{order:-1;margin-left:auto}.brand{margin-right:0}.search-lbl{display:none}}
+.search-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.main-nav>ul>li>a,.brand strong{white-space:nowrap}
+.brand{min-width:0}
+@media (min-width:1081px){.main-nav>ul>li>a{padding:10px 8px}.header-row{gap:12px}}
+@media (min-width:1081px){.main-nav{flex:none}}
+@media (min-width:1081px) and (max-width:1300px){.brand small{display:none}}
+@media (min-width:1081px) and (max-width:1200px){.main-nav>ul>li>a{padding:10px 5px;font-size:.9rem}}
+@media (max-width:1080px){.search-btn{order:-1;margin-left:auto}.brand{margin-right:0}}
+.proj-list{padding-left:1.2em}.proj-list li{margin:.35em 0;line-height:1.6}.proj-list strong{font-weight:600}
