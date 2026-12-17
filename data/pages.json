@@ -2031,6 +2031,62 @@
         "alt": "插畫。東方毛腳燕冬天留在高山的個體腦較大、喙較小；遷往低海拔的個體腦較小。",
         "_待確認": "請老師確認內容與插圖。",
         "figure": "assets/figures/hl-hsu-3-art.svg"
+      },
+      {
+        "id": "hl-fan-1",
+        "group": "biomed",
+        "teacher": "seng-sheen-fan",
+        "topic": "視覺與感光細胞",
+        "headline": "照光後視紫質要被吞進細胞，靠的是 king tubby 基因",
+        "summary": [
+          "tubby 家族基因在哺乳動物和肥胖、神經發育與視網膜退化有關。研究團隊在果蠅感光細胞中發現，Ktub 蛋白平常位在感光膜，照光後會移到細胞質與細胞核。",
+          "正常果蠅照光後，視紫質（Rh1）會被吞入細胞、形成大囊泡；<i>ktub</i> 突變果蠅的視紫質則大多留在感光膜上。<i>norpA</i> 突變果蠅照光會造成視網膜退化，同時帶有 <i>ktub</i> 突變則可挽救。這項研究在東海完成，范聖興老師為通訊作者。"
+        ],
+        "skills": [
+          "果蠅遺傳學",
+          "免疫螢光染色",
+          "共軛焦顯微鏡",
+          "穿透式電子顯微鏡"
+        ],
+        "paper": {
+          "title": "<i>Drosophila king tubby</i> (<i>ktub</i>) mediates light-induced rhodopsin endocytosis and retinal degeneration",
+          "journal": "Journal of Biomedical Science",
+          "year": 2012,
+          "doi": "10.1186/1423-0127-19-101"
+        },
+        "role": "本系主導",
+        "alt": "插畫。照光後，正常果蠅感光細胞的視紫質被吞入細胞形成大囊泡；ktub 突變果蠅的視紫質大多留在感光膜上。",
+        "_核對": "2026-12-17 依 PubMed 摘要撰寫；OpenAlex 顯示作者皆為東海、范老師為通訊作者。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-fan-1-art.svg"
+      },
+      {
+        "id": "hl-fan-2",
+        "group": "biomed",
+        "teacher": "seng-sheen-fan",
+        "topic": "細胞分裂",
+        "headline": "和肝癌有關的蛋白，在果蠅身上扮演什麼角色？",
+        "summary": [
+          "HURP 蛋白參與調控細胞週期，在人類肝癌中常過量表現。研究團隊從資料庫找到果蠅的 <i>mars</i> 基因，它有一段和 HURP 相似。",
+          "在果蠅複眼發育中的細胞讓 <i>mars</i> 過量表現後，正在分裂的細胞變多，常見染色體排列不齊、中心體位置錯誤，細胞週期受阻並造成細胞死亡。這是本系與陽明大學的合作研究，范聖興老師為通訊作者。"
+        ],
+        "skills": [
+          "果蠅遺傳學",
+          "細胞週期分析",
+          "免疫細胞化學",
+          "生物資料庫探勘"
+        ],
+        "paper": {
+          "title": "Using <i>Drosophila</i> eye as a model system to characterize the function of <i>mars</i> gene in cell-cycle regulation",
+          "journal": "Experimental Cell Research",
+          "year": 2005,
+          "doi": "10.1016/j.yexcr.2005.03.004"
+        },
+        "role": "跨院校合作",
+        "alt": "插畫。正常分裂時染色體在細胞中央排成一列；Mars 蛋白過量時染色體排列不齊、中心體錯位。",
+        "_核對": "2026-12-17 依 PubMed 摘要撰寫；OpenAlex 顯示范老師為通訊作者，合作者為陽明大學。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-fan-2-art.svg"
       }
     ]
   },
