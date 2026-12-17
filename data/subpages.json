@@ -277,18 +277,13 @@
           "ext": ".pdf"
         },
         {
-          "id": "sch-paul-info",
-          "label": "歐保羅教授獎學金說明",
-          "file_source": "https://biology-o.thu.edu.tw/files/archive/1507_0f3a9798.pdf",
-          "ext": ".pdf"
-        },
-        {
           "id": "sch-form-overseas-ug",
           "label": "大學部海外學習獎學金申請表（歐保羅教授獎學金）",
           "file_source": "https://biology-o.thu.edu.tw/files/users/2954/%E6%AD%90%E4%BF%9D%E7%BE%85%E6%B5%B7%E5%A4%96%E7%8D%8E%E5%AD%B8%E9%87%91-%E5%A4%A7%E5%AD%B8%E9%83%A8%E7%94%B3%E8%AB%8B%E8%A1%A820230328(1).doc",
           "ext": ".doc"
         }
-      ]
+      ],
+      "_核對": "2026-12-17 舊站「歐保羅教授獎學金說明」PDF 已失效，系辦找不到原檔，先移除連結。系辦另寄來歷史系《口述歷史製作》2013 冬季號的歐保羅老師專題（陳炳煌、陳錦生老師與曹克昌醫師口述）與老照片，是否放上系網由劉老師決定。"
     },
     {
       "id": "sch-innovation",
