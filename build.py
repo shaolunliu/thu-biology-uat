@@ -927,11 +927,13 @@ def page_faculty_detail(p):
     if pj:
         blocks = ""
         for sec in pj["sections"]:
-            lis = "".join(
-                f'<li><strong>{e(it["name"])}</strong>{("，" + e(it["rest"])) if it["rest"] else ""}'
-                f'{("（" + e(it["who"]) + "）") if it["who"] and it["who"] != p["name"] else ""}</li>'
-                for it in sec["items"])
-            blocks += f'<h3>{e(sec["title"])}</h3><ul class="proj-list">{lis}</ul>'
+            li = [f'<li><strong>{e(it["name"])}</strong>{("，" + e(it["rest"])) if it["rest"] else ""}'
+                  f'{("（" + e(it["who"]) + "）") if it["who"] and it["who"] != p["name"] else ""}</li>'
+                  for it in sec["items"]]
+            more = (f'<details class="proj-more"><summary>顯示其餘 {len(li) - 10} 筆</summary><ul class="proj-list">{"".join(li[10:])}</ul></details>'
+                    if len(li) > 12 else "")
+            shown = li if len(li) <= 12 else li[:10]
+            blocks += f'<h3>{e(sec["title"])}（{len(li)} 筆）</h3><ul class="proj-list">{"".join(shown)}</ul>{more}'
         proj_sec = (f'<section id="projects"><h2>研究計畫</h2>{blocks}'
                     f'<p class="note">資料來源：<a href="{e(pj["url"])}">東海大學教師歷程系統</a>（最近更新 {e(PROJECTS.get("updated", ""))}）。</p></section>')
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
