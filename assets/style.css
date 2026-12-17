@@ -45,7 +45,7 @@ ul.plain{list-style:none;padding:0;margin:0}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto}
 .brand strong{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--green);line-height:1.2}
 .brand small{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
-.logo{width:46px;height:46px;flex:none}
+.logo{width:54px;height:54px;flex:none}
 .main-nav>ul{list-style:none;display:flex;gap:2px;margin:0;padding:0}
 .main-nav li{position:relative}
 .main-nav>ul>li>a{display:block;padding:10px 11px;text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem;border-radius:8px}
