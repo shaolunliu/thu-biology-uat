@@ -910,12 +910,18 @@ def page_faculty_detail(p):
             f'<figcaption>{e(x["caption"])}<span class="g-credit">{e(x["credit"])}{("｜" + e(x["year"]) + " 系曆") if x.get("year") else ""}</span></figcaption></figure>'
             for x in p["lab_photos"])
         lab = f'<section id="lab-photos"><h2>實驗室剪影</h2><div class="lab-photos">{figs}</div></section>'
+    # 相關消息：消息的 links 指向這位老師個人頁者，自動列在這裡（由新到舊）
+    rel = sorted((it for it in NEWS["items"] if it.get("body") and any(
+        (l.get("url") if isinstance(l, dict) else "") == f"faculty-{p['slug']}.html" for l in it.get("links", []))),
+        key=lambda it: it.get("date", ""), reverse=True)
+    news_sec = (f'<section id="news"><h2>相關消息</h2><ul class="news-list">{"".join(news_row(it, True) for it in rel)}</ul></section>'
+                if rel else "")
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
 <h1>{e(p['name'])} <span class="h1-en" lang="en">{e(p['name_en'])}</span></h1><p class="lead">{e(p['title'])}｜東海大學生命科學系 {e(g['name'])}</p></div></div>
 <div class="wrap content narrow">
 <section class="prof">{photo}<div><h2>研究專長</h2><ul class="tags">{tags}</ul>
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
-{lab}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
+{lab}{news_sec}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
 <p class="note">{src_note}</p></section>
 <section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
