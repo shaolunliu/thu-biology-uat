@@ -131,6 +131,17 @@
     "lead": "歡迎對生命科學有熱情的你加入東海生科。",
     "sections": [
       {
+        "id": "highschool",
+        "title": "高中生專區",
+        "paragraphs": [
+          "系上為高中生提供認識生命科學的活動資訊與線上導覽影片，歡迎提前了解東海生科的學習樣貌。"
+        ],
+        "pages": [
+          "admissions-highschool",
+          "admissions-student-association"
+        ]
+      },
+      {
         "id": "undergrad",
         "title": "大學部",
         "paragraphs": [
@@ -207,17 +218,6 @@
         "pages": [
           "admissions-prospective",
           "academics-dual-degree"
-        ]
-      },
-      {
-        "id": "highschool",
-        "title": "高中生專區",
-        "paragraphs": [
-          "系上為高中生提供認識生命科學的活動資訊與線上導覽影片，歡迎提前了解東海生科的學習樣貌。"
-        ],
-        "pages": [
-          "admissions-highschool",
-          "admissions-student-association"
         ]
       }
     ],
