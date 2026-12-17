@@ -114,7 +114,88 @@
         ],
         "tunghai_only": true,
         "exclude_doi": [],
-        "extra": []
+        "extra": [
+          {
+            "year": 2012,
+            "date": "2012-12-10",
+            "title": "Drosophila king tubby (ktub) mediates light-induced rhodopsin endocytosis and retinal degeneration",
+            "journal": "Journal of Biomedical Science",
+            "doi": "10.1186/1423-0127-19-101"
+          },
+          {
+            "year": 2012,
+            "date": "2012-09",
+            "title": "Mps one binder 2 gene upregulation in the stellation of astrocytes induced by cAMP-dependent pathway",
+            "journal": "Journal of Cellular Biochemistry",
+            "doi": "10.1002/jcb.24180"
+          },
+          {
+            "year": 2011,
+            "date": "2011-02-04",
+            "title": "The promotion of neurite formation in Neuro2A cells by mouse Mob2 protein",
+            "journal": "FEBS Letters",
+            "doi": "10.1016/j.febslet.2011.01.003"
+          },
+          {
+            "year": 2009,
+            "date": "2009-12",
+            "title": "Function of Drosophila mob2 in photoreceptor morphogenesis",
+            "journal": "Cell and Tissue Research",
+            "doi": "10.1007/s00441-009-0878-7"
+          },
+          {
+            "year": 2008,
+            "date": "2008-10-15",
+            "title": "Drosophila mars is required for organizing kinetochore microtubules during mitosis",
+            "journal": "Experimental Cell Research",
+            "doi": "10.1016/j.yexcr.2008.08.004"
+          },
+          {
+            "year": 2007,
+            "date": "2007-05-14",
+            "title": "Investigation of the association between interleukin-1β polymorphism and normal tension glaucoma",
+            "journal": "Molecular Vision",
+            "doi": "",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17563722/"
+          },
+          {
+            "year": 2007,
+            "date": "2007-04",
+            "title": "Aloe-emodin metabolites protected N-methyl-D-aspartate-treated retinal ganglion cells by Cu-Zn superoxide dismutase",
+            "journal": "Journal of Ocular Pharmacology and Therapeutics",
+            "doi": "10.1089/jop.2006.0118"
+          },
+          {
+            "year": 2007,
+            "date": "2007-03",
+            "title": "Normal tension glaucoma is not associated with the interleukin-1α (-889) genetic polymorphism",
+            "journal": "Journal of Glaucoma",
+            "doi": "10.1097/IJG.0b013e3180300818"
+          },
+          {
+            "year": 2006,
+            "date": "2006-06-21",
+            "title": "The TGFβ1 gene codon 10 polymorphism contributes to the genetic predisposition to high myopia",
+            "journal": "Molecular Vision",
+            "doi": "",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16807529/"
+          },
+          {
+            "year": 2004,
+            "date": "2004-05",
+            "title": "Dynactin affects extension and assembly of adherens junctions in Drosophila photoreceptor development",
+            "journal": "Journal of Biomedical Science",
+            "doi": "10.1007/BF02254441"
+          },
+          {
+            "year": 2003,
+            "date": "2003-11",
+            "title": "Use of gain-of-function study to delineate the roles of crumbs in Drosophila eye development",
+            "journal": "Journal of Biomedical Science",
+            "doi": "10.1159/000073964"
+          }
+        ],
+        "_核對": "2026-12-17 依 Google Scholar 截圖逐篇以 PubMed／OpenAlex 核對作者與東海單位；Tmie (Histochem Cell Biol 2008)、IOVS 2003 兔角膜緣、Dev Dyn 2010 斑馬魚三篇范老師僅在致謝，未列入"
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.028d23e8c030b1a60f26e238de47f948.png.w401_h500.png"
     },

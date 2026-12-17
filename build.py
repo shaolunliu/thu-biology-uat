@@ -40,7 +40,11 @@ PUB_N = load("publications").get("counts", {})
 
 def npubs(slug):
     """近五年論文總數（清單只列最近 10 篇）"""
-    return max(PUB_N.get(slug, 0), len(PUBS.get(slug, [])))
+    return PUB_N[slug] if slug in PUB_N else len(PUBS.get(slug, []))
+
+
+def is_recent(i, years=5):
+    return int(i.get("year") or 0) >= date.today().year - years
 COURSES = load("courses") if (DATA / "courses.json").exists() else None
 ACAD = {x["id"]: x for x in load("academic_pages")["pages"]} if (DATA / "academic_pages.json").exists() else {}
 SUB = {f'{x["parent"]}-{x["id"]}': x for x in load("subpages")["pages"]} if (DATA / "subpages.json").exists() else {}
@@ -452,6 +456,8 @@ def all_pubs_html():
     rows = []
     for f in PEOPLE["faculty"]:
         for i in PUBS.get(f["slug"], []):
+            if not is_recent(i):
+                continue
             rows.append((i.get("date") or str(i.get("year")), i, f))
     rows.sort(key=lambda x: x[0], reverse=True)
     out, year = "", None
@@ -852,7 +858,7 @@ def latest_pubs_html(n=6, recent_years=3):
     pool, first = [], []
     for f in PEOPLE["faculty"]:
         items = PUBS.get(f["slug"], [])
-        recent = [i for i in items if (i.get("year") or 0) >= cutoff] or items[:1]
+        recent = [i for i in items if (i.get("year") or 0) >= cutoff] or [i for i in items[:1] if is_recent(i)]
         for k, i in enumerate(recent[:5]):
             rec = {"t": i["title"], "j": i.get("journal", ""), "y": i.get("year", ""), "d": i.get("doi", ""),
                    "n": f["name"], "g": GROUPS[f["group"]]["name"], "u": href("faculty-" + f["slug"])}
@@ -881,6 +887,9 @@ def page_faculty_detail(p):
     g = GROUPS[p["group"]]
     sch = p.get("scholar", {})
     pubs = PUBS.get(p["slug"], [])
+    old_only = bool(pubs) and not any(is_recent(i) for i in pubs)  # 只有較早的手動補充論文
+    src_note = ("資料來源：經 PubMed 核對整理。" if old_only
+                else f"資料來源：ORCID／OpenAlex，每週自動更新（最近更新 {e(load('publications').get('updated', ''))}）。")
     plist = (f'<ul class="pub-list">{"".join(pub_li(i) for i in pubs)}</ul>' if pubs
              else '<p class="note">論文清單將於下次自動更新後顯示。</p>')
     links = []
@@ -906,8 +915,8 @@ def page_faculty_detail(p):
 <div class="wrap content narrow">
 <section class="prof">{photo}<div><h2>研究專長</h2><ul class="tags">{tags}</ul>
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
-{lab}<section id="publications"><h2>近期論文</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
-<p class="note">資料來源：ORCID／OpenAlex，每週自動更新（最近更新 {e(load('publications').get('updated', ''))}）。</p></section>
+{lab}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
+<p class="note">{src_note}</p></section>
 <section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
 

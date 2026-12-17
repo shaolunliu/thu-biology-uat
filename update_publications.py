@@ -163,8 +163,10 @@ def main():
                 counts[slug] = old["counts"][slug]
             continue
         full = clean(items, sch)
-        items = full[:MAX_ITEMS]
-        counts[slug] = len(full)
+        recent = [i for i in full if int(i.get("year") or 0) >= since]
+        # 近五年沒有論文、只有手動補充的較早論文時，全部列出（網頁標題改為「發表論文」）
+        items = recent[:MAX_ITEMS] if recent else full
+        counts[slug] = len(recent)
         if not items and old["by_teacher"].get(slug):
             items = old["by_teacher"][slug]  # 新來源查無資料時不清空
             counts[slug] = old.get("counts", {}).get(slug, len(items))
