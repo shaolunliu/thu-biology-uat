@@ -316,17 +316,15 @@
         {
           "h": "查詢步驟",
           "list": [
-            "進入東海大學師生資訊系統，點選「其他資訊」中的開課明細查詢，或直接開啟「開課明細及授課大綱」頁面。",
-            "選擇學年度與學期，再選擇學系。請選「生命科學系」本身，不要選生醫組或生態組。",
-            "選擇大學部或研究所後送出查詢。",
-            "點選課程名稱，就能看到該門課的授課大綱。"
+            "開啟下方的「開課明細查詢」頁面。",
+            "選擇學年度與學期，學系請選「生命科學系」本身，不要選生醫組或生態組。"
           ]
         }
       ],
       "links": [
         {
-          "label": "開課明細及授課大綱（師生資訊系統）",
-          "url": "http://fsis.thu.edu.tw/wwwteac/teacpub/05_deptop_TFM.php"
+          "label": "開課明細查詢",
+          "url": "https://fsis.thu.edu.tw/wwwstud/frontend/CourseList.php"
         },
         {
           "label": "東海大學師生資訊系統",
@@ -347,14 +345,7 @@
           "ext": ".pdf"
         }
       ],
-      "images": [
-        {
-          "id": "acad-courselist-1",
-          "image_source": "https://biology-o.thu.edu.tw/img.php?img=1293_ae5e8374.jpg&dir=archive",
-          "alt": "師生資訊系統開課明細查詢畫面"
-        }
-      ],
-      "_核對": "舊站只放到 112 學年度的開課明細表，建議補上最新學期或只保留查詢步驟。"
+      "_核對": "2026-12-17 依系辦清單改用新版開課明細查詢網址，舊系統畫面截圖已移除。查詢步驟是依舊站說明改寫，新版查詢頁的選項名稱與如何查看授課大綱【待確認】。舊站只放到 112 學年度的開課明細表，建議補上最新學期或只保留查詢步驟。"
     },
     {
       "id": "dual-degree",
@@ -766,7 +757,7 @@
       ],
       "links": [
         {
-          "label": "學校課程查詢系統",
+          "label": "開課明細查詢",
           "url": "https://fsis.thu.edu.tw/wwwstud/frontend/CourseList.php"
         }
       ],
@@ -1097,8 +1088,8 @@
           "h": "課務與校園自然",
           "items": [
             [
-              "師生資訊系統（開課明細查詢）",
-              "http://fsis.thu.edu.tw/wwwteac/ccsd3/ccsd3_sso.php?job=other&loginn=N"
+              "開課明細查詢",
+              "https://fsis.thu.edu.tw/wwwstud/frontend/CourseList.php"
             ],
             [
               "東海校園的動物與植物",
