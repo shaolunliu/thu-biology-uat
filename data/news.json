@@ -540,11 +540,13 @@
           "figs": [
             {
               "src": "assets/img/story/maraho-adult.jpg",
-              "caption": "臺灣寬尾鳳蝶成蝶，後翅有紅色斑紋和寬大的尾突"
+              "caption": "臺灣寬尾鳳蝶成蝶，後翅有紅色斑紋和寬大的尾突",
+              "credit": "照片提供：呂晟智老師"
             },
             {
               "src": "assets/img/story/maraho-adult-flower.jpg",
-              "caption": "在杜鵑花上訪花的臺灣寬尾鳳蝶"
+              "caption": "在杜鵑花上訪花的臺灣寬尾鳳蝶",
+              "credit": "照片提供：呂晟智老師"
             }
           ]
         },
@@ -556,19 +558,23 @@
           "figs": [
             {
               "src": "assets/img/story/maraho-egg.jpg",
-              "caption": "產在臺灣檫樹葉上的卵"
+              "caption": "產在臺灣檫樹葉上的卵",
+              "credit": "照片提供：呂晟智老師"
             },
             {
               "src": "assets/img/story/maraho-young-larva.jpg",
-              "caption": "年幼的幼蟲"
+              "caption": "年幼的幼蟲",
+              "credit": "照片提供：呂晟智老師"
             },
             {
               "src": "assets/img/story/maraho-larva.jpg",
-              "caption": "終齡幼蟲"
+              "caption": "終齡幼蟲",
+              "credit": "照片提供：呂晟智老師"
             },
             {
               "src": "assets/img/story/maraho-pupa.jpg",
-              "caption": "附著在樹幹上的蛹"
+              "caption": "附著在樹幹上的蛹",
+              "credit": "照片提供：呂晟智老師"
             }
           ]
         },
@@ -594,11 +600,13 @@
           "figs": [
             {
               "src": "assets/img/news-20261217-1-speaker.jpg",
-              "caption": "吳立偉老師在影片發布會分享"
+              "caption": "吳立偉老師在影片發布會分享",
+              "credit": "照片提供：吳立偉老師"
             },
             {
               "src": "assets/img/news-20261217-1-board.jpg",
-              "caption": "「臺灣寬尾鳳蝶結蛹羽化全記錄」影片發布會"
+              "caption": "「臺灣寬尾鳳蝶結蛹羽化全記錄」影片發布會",
+              "credit": "照片提供：吳立偉老師"
             }
           ]
         },
@@ -611,7 +619,8 @@
           "figs": [
             {
               "src": "assets/img/story/maraho-zs2025.jpg",
-              "caption": "研究比對的標本產地與後翅，右下綠框是臺灣的寬尾鳳蝶，其餘是中國大陸各地的中華寬尾鳳蝶"
+              "caption": "研究比對的標本產地與後翅，右下綠框是臺灣的寬尾鳳蝶，其餘是中國大陸各地的中華寬尾鳳蝶",
+              "credit": "圖片來源：Yeh et al. (2025) Zoological Studies"
             }
           ]
         },
