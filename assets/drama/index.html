@@ -116,6 +116,13 @@ p{margin:0;font-size:clamp(18px,3vmin,34px);line-height:1.45}
 h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmin,42px);line-height:1.2;margin:0}
 .res{display:flex;flex-direction:column;gap:.45em}.res .art{flex:1}
 .rec{position:absolute;top:10px;left:10px;background:#c62828;color:#fff;font-weight:700;font-size:clamp(12px,1.8vmin,18px);padding:.1em .5em;border-radius:6px}
+@media (min-aspect-ratio:4/5){
+ .labs{justify-content:center;gap:clamp(12px,3vmin,40px)}
+ .labs .faces{grid-template-columns:repeat(auto-fill,minmax(clamp(52px,15vmin,170px),1fr));gap:clamp(8px,1.8vmin,22px)}
+ .labs .face{font-size:clamp(13px,2.6vmin,28px)}
+ .labs .tag{font-size:clamp(16px,3vmin,32px)}
+ .labs .cols{gap:clamp(16px,4vmin,56px)}
+}
 @media (max-aspect-ratio:4/5){
  .cols,.duo{grid-template-columns:minmax(0,1fr)}
  .quad,.cards,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -191,7 +198,7 @@ h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,3.6vmi
 </section>
 
 <section class="sc" data-dur="9" data-name="選實驗室">
- <div class="box">
+ <div class="box labs">
   <h2 class="in" style="--d:.1s">大三，從 16 位專任教師的實驗室裡選一間做專題</h2>
    <div class="cols" id="facs"></div>
  </div>
