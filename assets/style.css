@@ -510,3 +510,9 @@ body:has(.xmas-music){padding-bottom:64px}
 .collab-case h3{margin:0 0 .4rem;font-size:1.1rem}
 .collab-case p{margin:0}
 @media (max-width:640px){.collab-cases{grid-template-columns:1fr}}
+/* 系主任照片 */
+.chair-photo{float:right;width:220px;height:220px;object-fit:cover;object-position:50% 15%;border-radius:12px;margin:0 0 16px 24px}
+.chair-name{display:flex;align-items:center;gap:14px}
+.chair-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 15%;flex:none}
+#chair::after{content:"";display:block;clear:both}
+@media (max-width:640px){.chair-photo{float:none;display:block;width:180px;height:180px;margin:0 0 14px}}

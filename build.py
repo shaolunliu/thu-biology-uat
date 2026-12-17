@@ -548,6 +548,8 @@ def page_index():
                 f'<div class="hs-grid">{cells}</div><p class="hs-note">{e(st["note"])}</p></div></section>')
 
     chair = PAGES["about"]["chair"]
+    _cs = img_src(chair["photo"]) if chair.get("photo") else ""
+    chair_avatar = (f'<img class="chair-avatar" src="{e(_cs)}" alt="" width="64" height="64">' if _cs else "")
     divs = "".join(
         f'<article class="div-card div-{d["group"]}">'
         + (f'<img class="div-photo" src="{e(img_src("div-" + d["group"]))}" alt="{e(d.get("photo_alt", ""))}" loading="lazy">' if img_src("div-" + d["group"]) else "")
@@ -580,7 +582,7 @@ def page_index():
 <div class="news-cards">{news_card('announce')}{news_card('course')}{news_card('seminar')}{news_card('feature', 1)}</div></section>
 {gallery_html()}
 <section class="wrap chair-teaser">
-  <div><p class="eyebrow">系主任的話</p><h2>{e(chair['name'])} {e(chair['title'])}</h2>
+  <div><p class="eyebrow">系主任的話</p><h2 class="chair-name">{chair_avatar}{e(chair['name'])} {e(chair['title'])}</h2>
   <p>{e(chair['paragraphs'][0])}</p><a href="{href('about', 'chair')}">閱讀全文</a></div>
   <div class="hl-grid">{hl}</div>
 </section>"""
@@ -590,12 +592,14 @@ def page_about():
     a = PAGES["about"]
     c = a["chair"]
     paras = "".join(f"<p>{e(p)}</p>" for p in c["paragraphs"])
+    src = img_src(c["photo"]) if c.get("photo") else ""
+    chair_photo = (f'<img class="chair-photo" src="{e(src)}" alt="{e(c["name"])}主任" width="220" height="220">' if src else "")
     divs = "".join(
         f'<article class="div-card div-{d["group"]}"><h3>{e(d["name"])}</h3><p>{e(d["text"])}</p></article>'
         for d in a["divisions"])
     return page_head(a["title"], a["lead"]) + f"""
 <div class="wrap content">
-<section id="chair"><h2>系主任的話</h2><p class="byline">{e(c['name'])}｜{e(c['title'])}</p>{paras}</section>
+<section id="chair"><h2>系主任的話</h2>{chair_photo}<p class="byline">{e(c['name'])}｜{e(c['title'])}</p>{paras}</section>
 <section id="divisions"><h2>兩組特色</h2><div class="div-grid">{divs}</div></section>
 <section id="giving"><h2>基金捐款</h2><p>{e(a['giving']['text'])}</p>{page_cards(a['giving'].get('pages', []))}</section>
 </div>"""
