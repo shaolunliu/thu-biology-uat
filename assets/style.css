@@ -544,3 +544,15 @@ body:has(.xmas-music){padding-bottom:64px}
 @media (max-width:480px){.brand strong{white-space:normal;font-size:1.05rem;line-height:1.25}}
 @media (max-width:760px){.search-btn{margin-left:0}.brand{margin-right:auto}.menu-btn{flex:none}}
 @media (max-width:480px){.brand strong{word-break:keep-all;max-width:5.6em}}
+.menu-btn{align-items:center;gap:6px}.menu-btn svg{flex:none}
+@media (max-width:1080px){.menu-btn{display:flex}}
+@media (max-width:480px){
+  .site-header .wrap{padding:0 12px}
+  .header-row{gap:8px}
+  .search-btn{padding:4px}
+  .logo{width:36px;height:36px}
+  .brand{gap:6px}
+  .brand strong{white-space:nowrap;word-break:normal;max-width:none;font-size:clamp(.95rem,4.8vw,1.15rem);line-height:1.2}
+  .menu-btn{width:42px;height:42px;padding:0;justify-content:center}
+  .menu-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}

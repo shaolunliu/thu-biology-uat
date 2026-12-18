@@ -173,7 +173,7 @@ def header(current):
 <header class="site-header"><div class="wrap header-row">
   <a class="brand" href="{href('index')}">{LOGO}
     <span><strong>{e(SITE['name'])}</strong><small>{e(SITE['name_en'])}</small></span></a>
-  <button class="menu-btn" aria-expanded="false" aria-controls="nav-{current}">選單</button>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav-{current}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="menu-lbl">選單</span></button>
   <nav id="nav-{current}" class="main-nav" aria-label="主選單"><ul>{nav_html(current)}</ul></nav>
   {"" if MODE["preview"] else SEARCH_BTN}
 </div></header>"""
