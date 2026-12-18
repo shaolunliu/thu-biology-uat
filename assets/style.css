@@ -473,6 +473,8 @@ ul.plain{list-style:none;padding:0;margin:0}
 .story-sec{margin-top:2.2em}
 .story-sec h2{font-size:1.45rem}
 .story-figs{margin-top:14px}
+.story-video{margin:1.4em 0}
+.story-video .video figcaption{font-size:1rem}
 /* 四年獎學金地圖：年級標籤＋編號，不只靠顏色 */
 .money-steps{grid-template-columns:repeat(4,1fr);counter-reset:none;position:relative}
 .money-steps .money-card a{padding-top:18px}

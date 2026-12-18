@@ -486,9 +486,7 @@ def page_sub(pid, a):
         lst = ('<ul class="rule-list">' + "".join(f"<li>{rich(x)}</li>" for x in b["list"]) + "</ul>") if b.get("list") else ""
         vids = ""
         if b.get("videos"):  # YouTube 影片：使用 youtube-nocookie，延遲載入
-            vids = '<div class="video-grid">' + "".join(
-                f'<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(v["youtube"])}" title="{e(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>{e(v["title"])}</figcaption></figure>'
-                for v in b["videos"]) + "</div>"
+            vids = '<div class="video-grid">' + "".join(yt_fig(v) for v in b["videos"]) + "</div>"
         emb = ""
         if b.get("embed"):  # 站內互動頁（如招生短劇），用 iframe 嵌入並提供開新視窗連結
             m = b["embed"]
@@ -829,11 +827,20 @@ def doc_extras(a):
     return out
 
 
+def yt_fig(v):
+    """YouTube 影片：使用 youtube-nocookie，延遲載入，16:9 隨寬度縮放。"""
+    return (f'<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(v["youtube"])}" title="{e(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
+            f'<figcaption>{e(v["title"])}</figcaption></figure>')
+
+
 def page_news_detail(item):
     paras = ""
-    for x in item["body"]:  # 字串為段落；dict 為專題小節（h 標題、p 段落、figs 照片）
+    for x in item["body"]:  # 字串為段落；dict 為專題小節（h 標題、p 段落、figs 照片）或 YouTube 影片（youtube、title）
         if isinstance(x, str):
             paras += f"<p>{e(x)}</p>"
+            continue
+        if x.get("youtube"):
+            paras += f'<div class="story-video">{yt_fig(x)}</div>'
             continue
         figs = "".join(
             (f'<figure><video src="{e(f["video"])}" poster="{e(f["src"])}" controls muted playsinline preload="none" aria-label="{e(f["caption"])}"></video>'
@@ -919,8 +926,17 @@ def page_faculty_detail(p):
     rel = sorted((it for it in NEWS["items"] if it.get("body") and any(
         (l.get("url") if isinstance(l, dict) else "") == f"faculty-{p['slug']}.html" for l in it.get("links", []))),
         key=lambda it: it.get("date", ""), reverse=True)
-    news_sec = (f'<section id="news"><h2>相關消息</h2><ul class="news-list">{"".join(news_row(it, True) for it in rel)}</ul></section>'
-                if rel else "")
+    # 專題報導（feature）另成一區，並帶出專題內的 YouTube 影片；其餘列在相關消息
+    feats = [it for it in rel if it["category"] == "feature"]
+    others = [it for it in rel if it["category"] != "feature"]
+    news_sec = ""
+    if feats:
+        news_sec += '<section id="features"><h2>專題報導</h2>' + "".join(
+            f'<ul class="news-list">{news_row(it)}</ul>'
+            + "".join(f'<div class="story-video">{yt_fig(x)}</div>' for x in it["body"] if isinstance(x, dict) and x.get("youtube"))
+            for it in feats) + "</section>"
+    if others:
+        news_sec += f'<section id="news"><h2>相關消息</h2><ul class="news-list">{"".join(news_row(it, True) for it in others)}</ul></section>'
     # 研究計畫：只有老師在東海教師歷程系統公開的才顯示（update_projects.py 產生 data/projects.json）
     pj = PROJECTS.get("faculty", {}).get(p["slug"])
     proj_sec = ""
