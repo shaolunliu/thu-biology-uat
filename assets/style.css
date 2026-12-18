@@ -540,3 +540,5 @@ body:has(.xmas-music){padding-bottom:64px}
 @media (max-width:1080px){.search-btn{order:-1;margin-left:auto}.brand{margin-right:0}}
 .proj-list{padding-left:1.2em}.proj-list li{margin:.35em 0;line-height:1.6}.proj-list strong{font-weight:600}
 .proj-more summary{cursor:pointer;color:var(--green);font-weight:500;margin:.3em 0}
+@media (max-width:760px){.header-row{gap:8px;min-height:64px}.logo{width:42px;height:42px}.brand{gap:8px}.search-btn{padding:6px}.menu-btn{padding:7px 12px}}
+@media (max-width:480px){.brand strong{white-space:normal;font-size:1.05rem;line-height:1.25}}
