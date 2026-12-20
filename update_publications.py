@@ -6,13 +6,12 @@
   2. OpenAlex 作者編號（可限定作者單位為東海大學）
   3. OpenAlex 姓名＋東海大學單位搜尋（沒有任何編號時的備案）
 
-每位老師保留近 YEARS 年內最新 MAX_ITEMS 篇；排除 people.json 中 scholar.exclude_doi 的 DOI，
+每位老師保留近 YEARS 年內的全部論文；排除 people.json 中 scholar.exclude_doi 的 DOI，
 並合併 scholar.extra 手動補充的論文。抓取失敗時保留舊資料，不會把清單清空。
 同時輸出 publications_report.md，列出本次新增的論文供系辦檢查。
 
 用法：python3 update_publications.py   （只用標準函式庫）
 """
-import difflib
 import html
 import json
 import time
@@ -28,7 +27,6 @@ REPORT = ROOT / "publications_report.md"
 
 TUNGHAI = "I169090423"          # OpenAlex 東海大學機構編號
 YEARS = 5
-MAX_ITEMS = 10
 MAILTO = "biology@thu.edu.tw"   # OpenAlex 禮貌池
 SKIP_TYPES = {"editorial", "erratum", "paratext", "dataset", "letter", "peer-review",
               "conference-abstract", "retraction", "other", "supplementary-materials"}
@@ -136,93 +134,17 @@ def clean(items, sch):
         seen.update(k for k in (doi, tkey) if k)
         out.append(it)
     out.sort(key=lambda i: (i.get("date") or str(i.get("year") or "")), reverse=True)
-    return out  # 完整清單；網站只列前 MAX_ITEMS 篇，總數另存 counts
-
-
-# ---------------------------------------------------------------- 全部著作（確認過 ORCID 的老師）
-PREPRINT_PREFIX = ("10.1101/", "10.21203/", "10.22541/", "10.48550/", "10.2139/", "10.20944/")
-
-
-def tkey(t):
-    return "".join(ch for ch in (t or "").lower() if ch.isalnum())
-
-
-def similar(a, b):
-    a, b = tkey(a)[:120], tkey(b)[:120]
-    return bool(a) and bool(b) and difflib.SequenceMatcher(None, a, b).ratio() >= 0.93
-
-
-def fill_from_openalex(items):
-    """ORCID 缺年份或期刊時，依 DOI 向 OpenAlex 補（只補欄位，不新增論文）"""
-    need = [i for i in items if i.get("doi") and (not i.get("year") or not i.get("journal"))]
-    for k in range(0, len(need), 40):
-        chunk = need[k:k + 40]
-        q = urllib.parse.urlencode({"filter": "doi:" + "|".join("https://doi.org/" + i["doi"] for i in chunk),
-                                    "per_page": 50, "select": "doi,publication_year,publication_date,primary_location",
-                                    "mailto": MAILTO})
-        res = None
-        for n in range(5):
-            try:
-                res = get_json("https://api.openalex.org/works?" + q)
-                break
-            except Exception:
-                time.sleep(5 * (n + 1))
-        found = {norm_doi(w.get("doi")): w for w in (res or {}).get("results", [])}
-        for i in chunk:
-            w = found.get(i["doi"])
-            if not w:
-                continue
-            if not i.get("year") and w.get("publication_year"):
-                i["year"], i["date"] = w["publication_year"], w.get("publication_date") or str(w["publication_year"])
-            if not i.get("journal"):
-                i["journal"] = ((w.get("primary_location") or {}).get("source") or {}).get("display_name", "") or ""
-
-
-def full_list(sch):
-    """老師 ORCID 上的全部著作：排除 exclude_doi、更正啟事、已正式刊出的預印本與重複條目"""
-    items = from_orcid(sch["orcid"], 0, with_type=True)
-    for it in items:
-        it["title"], it["journal"] = tidy(it.get("title")), tidy(it.get("journal"))
-    excl = {norm_doi(d) for d in sch.get("exclude_doi", [])}
-    items = [i for i in items + [dict(x) for x in sch.get("extra", [])]
-             if norm_doi(i.get("doi")) not in excl
-             and not tkey(i["title"]).startswith(("authorcorrection", "correction", "erratum", "corrigendum"))]
-    is_pre = lambda i: i.get("_type") == "preprint" or norm_doi(i.get("doi")).startswith(PREPRINT_PREFIX)
-    pubd = [i for i in items if not is_pre(i)]
-    items = [i for i in items if not (is_pre(i) and any(similar(i["title"], j["title"]) for j in pubd))]
-    out, seen = [], set()
-    for it in sorted(items, key=lambda i: not i.get("doi")):  # 有 DOI 的優先保留
-        doi = norm_doi(it.get("doi"))
-        if (doi and doi in seen) or (not doi and any(similar(it["title"], o["title"]) for o in out)):
-            continue
-        seen.add(doi)
-        it.pop("_type", None)
-        out.append(it)
-    try:
-        fill_from_openalex(out)
-    except Exception as ex:
-        print(f"! OpenAlex 補年份失敗：{ex}")
-    out.sort(key=lambda i: (int(i.get("year") or 0), i.get("date") or ""), reverse=True)
-    return out
+    return out  # 完整清單；網站列近 YEARS 年全部，總數另存 counts
 
 
 def main():
     people = json.loads(PEOPLE.read_text(encoding="utf-8"))
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"by_teacher": {}}
     since = date.today().year - YEARS
-    result, counts, report, allpubs = {}, {}, [], {}
+    result, counts, report = {}, {}, []
     for f in people["faculty"]:
         sch = f.get("scholar", {})
         slug, items, src = f["slug"], [], ""
-        if sch.get("confirmed") and sch.get("orcid"):
-            try:
-                allpubs[slug] = full_list(sch)
-                print(f"✓ {f['name']}: 全部著作 {len(allpubs[slug])} 篇")
-            except Exception as ex:
-                print(f"! {f['name']}: 全部著作抓取失敗（{ex}），沿用舊資料")
-                prev = old.get("all_by_teacher")
-                if isinstance(prev, dict) and slug in prev:
-                    allpubs[slug] = prev[slug]
         try:
             if sch.get("orcid"):
                 items, src = from_orcid(sch["orcid"], since), "ORCID"
@@ -245,7 +167,7 @@ def main():
         full = clean(items, sch)
         recent = [i for i in full if int(i.get("year") or 0) >= since]
         # 近五年沒有論文、只有手動補充的較早論文時，全部列出（網頁標題改為「發表論文」）
-        items = recent[:MAX_ITEMS] if recent else full
+        items = recent if recent else full
         counts[slug] = len(recent)
         if not items and old["by_teacher"].get(slug):
             items = old["by_teacher"][slug]  # 新來源查無資料時不清空
@@ -262,8 +184,7 @@ def main():
         "updated": date.today().isoformat(),
         "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
         "counts": counts,
-        "by_teacher": result,
-        "all_by_teacher": allpubs}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "by_teacher": result}, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(f"# 論文更新報告 {date.today().isoformat()}\n\n"
                       + ("\n".join(report) if report else "本次沒有新增論文。")
                       + "\n\n若有誤收的論文，請把 DOI 加到 data/people.json 該老師的 scholar.exclude_doi。\n",

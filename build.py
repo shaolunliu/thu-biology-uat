@@ -37,12 +37,10 @@ PAGES = load("pages")
 PUBS = load("publications")["by_teacher"]
 PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
-PUBS_ALL = load("publications").get("all_by_teacher") or {}
-PUBS_ALL = PUBS_ALL if isinstance(PUBS_ALL, dict) else {}  # 確認過 ORCID 的老師：ORCID 上的全部著作
 
 
 def npubs(slug):
-    """近五年論文總數（清單只列最近 10 篇）"""
+    """近五年論文總數"""
     return PUB_N[slug] if slug in PUB_N else len(PUBS.get(slug, []))
 
 
@@ -462,7 +460,7 @@ def page_academic(a):
 def all_pubs_html():
     rows = []
     for f in PEOPLE["faculty"]:
-        for i in PUBS.get(f["slug"], []):
+        for i in PUBS.get(f["slug"], [])[:10]:  # 研究成果頁維持每位老師最多 10 篇
             if not is_recent(i):
                 continue
             rows.append((i.get("date") or str(i.get("year")), i, f))
@@ -958,14 +956,6 @@ def page_faculty_detail(p):
     sel = [x for x in sch.get("selected", []) if x.get("title")]
     sel_sec = (f'<section id="selected-publications"><h2>代表著作</h2><ul class="pub-list">{"".join(pub_li(x) for x in sel)}</ul></section>'
                if sel else "")
-    # 全部著作：只給確認過 ORCID 的老師，列在近期論文之後，預設收合
-    allp = PUBS_ALL.get(p["slug"], []) if sch.get("confirmed") else []
-    all_sec = ""
-    if allp:
-        all_sec = (f'<section id="all-publications"><h2>全部著作</h2>'
-                   f'<details class="proj-more"><summary>展開全部 {len(allp)} 篇</summary>'
-                   f'<ul class="pub-list">{"".join(pub_li({**i, "year": i.get("year") or ""}) for i in allp)}</ul></details>'
-                   f'<p class="note">依老師的 <a href="https://orcid.org/{e(sch["orcid"])}" target="_blank" rel="noopener">ORCID</a> 整理，每週自動更新。</p></section>')
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
 <h1>{e(p['name'])} <span class="h1-en" lang="en">{e(p['name_en'])}</span></h1><p class="lead">{e(p['title'])}｜東海大學生命科學系 {e(g['name'])}</p></div></div>
 <div class="wrap content narrow">
@@ -973,7 +963,7 @@ def page_faculty_detail(p):
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
 {lab}{news_sec}{sel_sec}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
 <p class="note">{src_note}</p></section>
-{all_sec}{proj_sec}<section><h2>相關連結</h2>{link_list(links)}</section>
+{proj_sec}<section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
 
 
