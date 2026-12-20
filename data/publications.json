@@ -6,7 +6,7 @@
     "yu-chen-tsai": 6,
     "mingli-hsieh": 9,
     "seng-sheen-fan": 0,
-    "yi-wen-liu": 46,
+    "yi-wen-liu": 2,
     "wei-ting-chao": 6,
     "ren-shiang-chen": 2,
     "ya-lan-chang": 3,
@@ -277,74 +277,18 @@
     ],
     "yi-wen-liu": [
       {
-        "year": 2026,
-        "date": "2026-10-07",
-        "title": "Ultrasound-Guided IUD Placement During Family Medicine Residency Training",
-        "journal": "Family Medicine",
-        "doi": "10.22454/fammed.2026.669937"
+        "year": 2023,
+        "date": "2023-10-30",
+        "title": "The anti-platelet drug cilostazol enhances heart rate and interrenal steroidogenesis and exerts a scant effect on innate immune responses in zebrafish",
+        "journal": "PLOS ONE",
+        "doi": "10.1371/journal.pone.0292858"
       },
       {
-        "year": 2026,
-        "date": "2026-09-17",
-        "title": "Association between lactate-to-albumin ratio and in-hospital mortality in ICU patients with acute ischemic stroke: a retrospective cohort study",
-        "journal": "Frontiers in Neurology",
-        "doi": "10.3389/fneur.2026.1908031"
-      },
-      {
-        "year": 2026,
-        "date": "2026-07-29",
-        "title": "Alogliptin Enhances Implant Osseointegration in Diabetes Through an Osteogenic–Angiogenic Immunomodulatory Procedure",
-        "journal": "International Journal of Molecular Sciences",
-        "doi": "10.3390/ijms27156800"
-      },
-      {
-        "year": 2026,
-        "date": "2026-07-22",
-        "title": "Reshaping immune cell distribution with mRNA noncationic lipid nanoparticles for overcoming neoadjuvant chemo-immunotherapy resistance",
+        "year": 2021,
+        "date": "2021-01-01",
+        "title": "Lipin 1 deficiency causes adult-onset myasthenia with motor neuron dysfunction in humans and neuromuscular junction defects in zebrafish",
         "journal": "Theranostics",
-        "doi": "10.7150/thno.136879"
-      },
-      {
-        "year": 2026,
-        "date": "2026-06-03",
-        "title": "An interpretable and trustworthy AI framework for large-scale longitudinal structure-pain association studies using data from the Osteoarthritis Initiative (OAI)",
-        "journal": "arXiv",
-        "doi": "10.48550/arxiv.2606.05357"
-      },
-      {
-        "year": 2026,
-        "date": "2026-06-01",
-        "title": "The outcome of digital technology in microvascular free flap reconstruction for ORNJ: a retrospective study",
-        "journal": "Frontiers in Bioengineering and Biotechnology",
-        "doi": "10.3389/fbioe.2026.1842912"
-      },
-      {
-        "year": 2026,
-        "date": "2026-04-09",
-        "title": "Bio-inspired Multi-layer structure artificial joint for In vivo wear resistant",
-        "journal": "Advanced Composites and Hybrid Materials",
-        "doi": "10.1007/s42114-026-01763-1"
-      },
-      {
-        "year": 2025,
-        "date": "2025-10-27",
-        "title": "Extracellular matrix stiffness regulates the proliferation and migration capacities of lymphatic endothelial cells via FAT1",
-        "journal": "Frontiers in Cell and Developmental Biology",
-        "doi": "10.3389/fcell.2025.1667154"
-      },
-      {
-        "year": 2025,
-        "date": "2025-09-23",
-        "title": "Genome-resolved metagenomics reveals microbiome diversity across 48 tick species",
-        "journal": "Nature Microbiology",
-        "doi": "10.1038/s41564-025-02119-z"
-      },
-      {
-        "year": 2025,
-        "date": "2025-09-01",
-        "title": "Exosome-like nanovesicles from Dunaliella salina efficient sequential Co-delivery of anti-PDL1 and miR-375 for enhancing gene/immune therapy",
-        "journal": "Non-coding RNA Research",
-        "doi": "10.1016/j.ncrna.2025.08.007"
+        "doi": "10.7150/thno.53330"
       }
     ],
     "wei-ting-chao": [
@@ -1030,5 +974,119 @@
         "doi": "10.1111/eva.13598"
       }
     ]
-  }
+  },
+  "all_by_teacher": [
+    {
+      "year": 2026,
+      "date": "2026-08-12",
+      "title": "The Effects of Early-Life Ambient Temperature on the Gut Microbiome of a Wild Bird—An Experimental Approach",
+      "journal": "Ecological and Evolutionary Physiology",
+      "doi": "10.1086/743485"
+    },
+    {
+      "year": 2026,
+      "date": "2026-07-29",
+      "title": "Variation in maternal thyroid hormone transfer reflects local environmental conditions rather than population-level differentiation",
+      "journal": "Authorea",
+      "doi": "10.22541/authorea.15006698/v1"
+    },
+    {
+      "year": 2026,
+      "date": "2026-05-05",
+      "title": "Nest attendance in two Finnish waterfowl species in relation to per- and polyfluoroalkyl substances and thyroid hormones",
+      "journal": "Environmental Research",
+      "doi": "10.1016/j.envres.2026.124643"
+    },
+    {
+      "year": 2026,
+      "date": "2026-01-22",
+      "title": "Can increased prenatal exposure to thyroid hormones alter physiology and behaviour in the long-term? Insights from an experimental study in Japanese quails",
+      "journal": "PeerJ",
+      "doi": "10.7717/peerj.20664"
+    },
+    {
+      "year": 2026,
+      "date": "2026-01-01",
+      "title": "Warm and cool temperatures decrease early‐life telomere length in wild pied flycatchers",
+      "journal": "Journal of Avian Biology",
+      "doi": "10.1002/jav.03511"
+    },
+    {
+      "year": 2026,
+      "date": "2026-01-01",
+      "title": "Same species, different risks: predation shapes hormonal profiles in a breeding sea duck, the common eider",
+      "journal": "Conservation Physiology",
+      "doi": "10.1093/conphys/coag036"
+    },
+    {
+      "year": 2025,
+      "date": "2025-09-10",
+      "title": "Relative brain size explains migratory/resident tendency in birds: Partial altitudinal migration in Asian house martins",
+      "journal": "Journal of Animal Ecology",
+      "doi": "10.1111/1365-2656.70134"
+    },
+    {
+      "year": 2025,
+      "date": "2025-05-23",
+      "title": "Gut Microbiome Development in Rock Pigeons: Effects of Food Restriction Early in Life",
+      "journal": "Microorganisms",
+      "doi": "10.3390/microorganisms13061191"
+    },
+    {
+      "year": 2025,
+      "date": "2025-02-06",
+      "title": "Same data, different analysts: variation in effect sizes due to analytical decisions in ecology and evolutionary biology",
+      "journal": "BMC Biology",
+      "doi": "10.1186/s12915-024-02101-x"
+    },
+    {
+      "year": 2023,
+      "date": "2023-10-01",
+      "title": "From maternal glucocorticoid and thyroid hormones to epigenetic regulation of offspring gene expression: An experimental study in a wild bird species",
+      "journal": "Evolutionary Applications",
+      "doi": "10.1111/eva.13598"
+    },
+    {
+      "year": 2023,
+      "date": "2023-03-15",
+      "title": "Prenatal thyroid hormones accelerate postnatal growth and telomere shortening in wild great tits",
+      "journal": "Journal of Experimental Biology",
+      "doi": "10.1242/jeb.243875"
+    },
+    {
+      "year": 2022,
+      "date": "2022-11-01",
+      "title": "Altricial Bird Early-Stage Embryos Express the Molecular \"Machinery\" to Respond to and Modulate Maternal Thyroid Hormone Cues",
+      "journal": "",
+      "doi": "10.1086/721556"
+    },
+    {
+      "year": 2022,
+      "date": "2022-05-07",
+      "title": "Maternally transferred thyroid hormones and life-history variation in birds",
+      "journal": "",
+      "doi": "10.1111/1365-2656.13708"
+    },
+    {
+      "year": 2022,
+      "date": "2022-05-01",
+      "title": "Effect of prenatal glucocorticoids and thyroid hormones on developmental plasticity of mitochondrial aerobic metabolism, growth and survival: an experimental test in wild great tits",
+      "journal": "Journal of Experimental Biology",
+      "doi": "10.1242/jeb.243414"
+    },
+    {
+      "year": 2021,
+      "date": "2021-12-22",
+      "title": "From climate warming to accelerated cellular ageing: an experimental heating study in a wild passerine bird",
+      "journal": "bioRxiv (Cold Spring Harbor Laboratory)",
+      "doi": "10.1101/2021.12.21.473625"
+    },
+    {
+      "year": 2021,
+      "date": "2021-10-01",
+      "title": "Is maternal thyroid hormone deposition subject to a trade-off between self and egg because of iodine? An experimental study in rock pigeon",
+      "journal": "",
+      "doi": "10.1242/jeb.242203"
+    }
+  ]
 }
