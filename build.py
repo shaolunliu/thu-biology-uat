@@ -954,6 +954,10 @@ def page_faculty_detail(p):
             blocks += f'<h3>{e(sec["title"])}（{len(li)} 筆）</h3><ul class="proj-list">{"".join(shown)}</ul>{more}'
         proj_sec = (f'<section id="projects"><h2>研究計畫</h2>{blocks}'
                     f'<p class="note">資料來源：<a href="{e(pj["url"])}">東海大學教師歷程系統</a>（最近更新 {e(PROJECTS.get("updated", ""))}）。</p></section>')
+    # 代表著作：老師指定的 DOI（people.json scholar.selected），列在近期論文之前
+    sel = [x for x in sch.get("selected", []) if x.get("title")]
+    sel_sec = (f'<section id="selected-publications"><h2>代表著作</h2><ul class="pub-list">{"".join(pub_li(x) for x in sel)}</ul></section>'
+               if sel else "")
     # 全部著作：只給確認過 ORCID 的老師，列在近期論文之後，預設收合
     allp = PUBS_ALL.get(p["slug"], []) if sch.get("confirmed") else []
     all_sec = ""
@@ -967,7 +971,7 @@ def page_faculty_detail(p):
 <div class="wrap content narrow">
 <section class="prof">{photo}<div><h2>研究專長</h2><ul class="tags">{tags}</ul>
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
-{lab}{news_sec}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
+{lab}{news_sec}{sel_sec}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
 <p class="note">{src_note}</p></section>
 {all_sec}{proj_sec}<section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
