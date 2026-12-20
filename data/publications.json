@@ -1,15 +1,15 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
-  "updated": "2026-12-16",
+  "updated": "2026-12-20",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
   "counts": {
     "yu-chen-tsai": 6,
     "mingli-hsieh": 9,
     "seng-sheen-fan": 0,
-    "yi-wen-liu": 2,
+    "yi-wen-liu": 46,
     "wei-ting-chao": 6,
     "ren-shiang-chen": 2,
-    "ya-lan-chang": 5,
+    "ya-lan-chang": 3,
     "hui-chen-lin": 12,
     "i-min-tso": 11,
     "yi-ching-lin": 3,
@@ -277,18 +277,74 @@
     ],
     "yi-wen-liu": [
       {
-        "year": 2023,
-        "date": "2023-10-30",
-        "title": "The anti-platelet drug cilostazol enhances heart rate and interrenal steroidogenesis and exerts a scant effect on innate immune responses in zebrafish",
-        "journal": "PLOS ONE",
-        "doi": "10.1371/journal.pone.0292858"
+        "year": 2026,
+        "date": "2026-10-07",
+        "title": "Ultrasound-Guided IUD Placement During Family Medicine Residency Training",
+        "journal": "Family Medicine",
+        "doi": "10.22454/fammed.2026.669937"
       },
       {
-        "year": 2021,
-        "date": "2021-01-01",
-        "title": "Lipin 1 deficiency causes adult-onset myasthenia with motor neuron dysfunction in humans and neuromuscular junction defects in zebrafish",
+        "year": 2026,
+        "date": "2026-09-17",
+        "title": "Association between lactate-to-albumin ratio and in-hospital mortality in ICU patients with acute ischemic stroke: a retrospective cohort study",
+        "journal": "Frontiers in Neurology",
+        "doi": "10.3389/fneur.2026.1908031"
+      },
+      {
+        "year": 2026,
+        "date": "2026-07-29",
+        "title": "Alogliptin Enhances Implant Osseointegration in Diabetes Through an Osteogenic–Angiogenic Immunomodulatory Procedure",
+        "journal": "International Journal of Molecular Sciences",
+        "doi": "10.3390/ijms27156800"
+      },
+      {
+        "year": 2026,
+        "date": "2026-07-22",
+        "title": "Reshaping immune cell distribution with mRNA noncationic lipid nanoparticles for overcoming neoadjuvant chemo-immunotherapy resistance",
         "journal": "Theranostics",
-        "doi": "10.7150/thno.53330"
+        "doi": "10.7150/thno.136879"
+      },
+      {
+        "year": 2026,
+        "date": "2026-06-03",
+        "title": "An interpretable and trustworthy AI framework for large-scale longitudinal structure-pain association studies using data from the Osteoarthritis Initiative (OAI)",
+        "journal": "arXiv",
+        "doi": "10.48550/arxiv.2606.05357"
+      },
+      {
+        "year": 2026,
+        "date": "2026-06-01",
+        "title": "The outcome of digital technology in microvascular free flap reconstruction for ORNJ: a retrospective study",
+        "journal": "Frontiers in Bioengineering and Biotechnology",
+        "doi": "10.3389/fbioe.2026.1842912"
+      },
+      {
+        "year": 2026,
+        "date": "2026-04-09",
+        "title": "Bio-inspired Multi-layer structure artificial joint for In vivo wear resistant",
+        "journal": "Advanced Composites and Hybrid Materials",
+        "doi": "10.1007/s42114-026-01763-1"
+      },
+      {
+        "year": 2025,
+        "date": "2025-10-27",
+        "title": "Extracellular matrix stiffness regulates the proliferation and migration capacities of lymphatic endothelial cells via FAT1",
+        "journal": "Frontiers in Cell and Developmental Biology",
+        "doi": "10.3389/fcell.2025.1667154"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09-23",
+        "title": "Genome-resolved metagenomics reveals microbiome diversity across 48 tick species",
+        "journal": "Nature Microbiology",
+        "doi": "10.1038/s41564-025-02119-z"
+      },
+      {
+        "year": 2025,
+        "date": "2025-09-01",
+        "title": "Exosome-like nanovesicles from Dunaliella salina efficient sequential Co-delivery of anti-PDL1 and miR-375 for enhancing gene/immune therapy",
+        "journal": "Non-coding RNA Research",
+        "doi": "10.1016/j.ncrna.2025.08.007"
       }
     ],
     "wei-ting-chao": [
@@ -372,20 +428,6 @@
         "title": "The HSP40 family chaperone isoform DNAJB6b prevents neuronal cells from tau aggregation",
         "journal": "BMC Biology",
         "doi": "10.1186/s12915-023-01798-6"
-      },
-      {
-        "year": 2017,
-        "date": "2017-07-04",
-        "title": "Yeast Cip1 is activated by environmental stress to inhibit Cdk1–G1 cyclins via Mcm1 and Msn2/4",
-        "journal": "Nature Communications",
-        "doi": "10.1038/s41467-017-00080-y"
-      },
-      {
-        "year": 2015,
-        "date": "2015-03-01",
-        "title": "Instability of succinate dehydrogenase in SDHD polymorphism connects reactive oxygen species production to nuclear and mitochondrial genomic mutations in yeast",
-        "journal": "Antioxidants & Redox Signaling",
-        "doi": "10.1089/ars.2014.5966"
       }
     ],
     "hui-chen-lin": [
@@ -919,7 +961,7 @@
     "bin-yan-hsu": [
       {
         "year": 2026,
-        "date": "2026-10-15",
+        "date": "2026-08-12",
         "title": "The Effects of Early-Life Ambient Temperature on the Gut Microbiome of a Wild Bird—An Experimental Approach",
         "journal": "Ecological and Evolutionary Physiology",
         "doi": "10.1086/743485"
