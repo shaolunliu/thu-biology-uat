@@ -210,18 +210,19 @@ def main():
     people = json.loads(PEOPLE.read_text(encoding="utf-8"))
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"by_teacher": {}}
     since = date.today().year - YEARS
-    result, counts, report, full = {}, {}, [], {}
+    result, counts, report, allpubs = {}, {}, [], {}
     for f in people["faculty"]:
         sch = f.get("scholar", {})
         slug, items, src = f["slug"], [], ""
         if sch.get("confirmed") and sch.get("orcid"):
             try:
-                full[slug] = full_list(sch)
-                print(f"✓ {f['name']}: 全部著作 {len(full[slug])} 篇")
+                allpubs[slug] = full_list(sch)
+                print(f"✓ {f['name']}: 全部著作 {len(allpubs[slug])} 篇")
             except Exception as ex:
                 print(f"! {f['name']}: 全部著作抓取失敗（{ex}），沿用舊資料")
-                if slug in old.get("all_by_teacher", {}):
-                    full[slug] = old["all_by_teacher"][slug]
+                prev = old.get("all_by_teacher")
+                if isinstance(prev, dict) and slug in prev:
+                    allpubs[slug] = prev[slug]
         try:
             if sch.get("orcid"):
                 items, src = from_orcid(sch["orcid"], since), "ORCID"
@@ -262,7 +263,7 @@ def main():
         "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
         "counts": counts,
         "by_teacher": result,
-        "all_by_teacher": full}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "all_by_teacher": allpubs}, ensure_ascii=False, indent=2), encoding="utf-8")
     REPORT.write_text(f"# 論文更新報告 {date.today().isoformat()}\n\n"
                       + ("\n".join(report) if report else "本次沒有新增論文。")
                       + "\n\n若有誤收的論文，請把 DOI 加到 data/people.json 該老師的 scholar.exclude_doi。\n",

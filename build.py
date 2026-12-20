@@ -37,7 +37,8 @@ PAGES = load("pages")
 PUBS = load("publications")["by_teacher"]
 PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
-PUBS_ALL = load("publications").get("all_by_teacher", {})  # 確認過 ORCID 的老師：ORCID 上的全部著作
+PUBS_ALL = load("publications").get("all_by_teacher") or {}
+PUBS_ALL = PUBS_ALL if isinstance(PUBS_ALL, dict) else {}  # 確認過 ORCID 的老師：ORCID 上的全部著作
 
 
 def npubs(slug):
