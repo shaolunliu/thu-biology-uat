@@ -37,6 +37,7 @@ PAGES = load("pages")
 PUBS = load("publications")["by_teacher"]
 PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
+PUBS_ALL = load("publications").get("all_by_teacher", {})  # 確認過 ORCID 的老師：ORCID 上的全部著作
 
 
 def npubs(slug):
@@ -952,6 +953,14 @@ def page_faculty_detail(p):
             blocks += f'<h3>{e(sec["title"])}（{len(li)} 筆）</h3><ul class="proj-list">{"".join(shown)}</ul>{more}'
         proj_sec = (f'<section id="projects"><h2>研究計畫</h2>{blocks}'
                     f'<p class="note">資料來源：<a href="{e(pj["url"])}">東海大學教師歷程系統</a>（最近更新 {e(PROJECTS.get("updated", ""))}）。</p></section>')
+    # 全部著作：只給確認過 ORCID 的老師，列在近期論文之後，預設收合
+    allp = PUBS_ALL.get(p["slug"], []) if sch.get("confirmed") else []
+    all_sec = ""
+    if allp:
+        all_sec = (f'<section id="all-publications"><h2>全部著作</h2>'
+                   f'<details class="proj-more"><summary>展開全部 {len(allp)} 篇</summary>'
+                   f'<ul class="pub-list">{"".join(pub_li({**i, "year": i.get("year") or ""}) for i in allp)}</ul></details>'
+                   f'<p class="note">依老師的 <a href="https://orcid.org/{e(sch["orcid"])}" target="_blank" rel="noopener">ORCID</a> 整理，每週自動更新。</p></section>')
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
 <h1>{e(p['name'])} <span class="h1-en" lang="en">{e(p['name_en'])}</span></h1><p class="lead">{e(p['title'])}｜東海大學生命科學系 {e(g['name'])}</p></div></div>
 <div class="wrap content narrow">
@@ -959,7 +968,7 @@ def page_faculty_detail(p):
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
 {lab}{news_sec}<section id="publications"><h2>{"發表論文" if old_only else "近期論文"}</h2>{f'<p class="note">近五年共 {npubs(p["slug"])} 篇，以下列出最近 {len(PUBS.get(p["slug"], []))} 篇。</p>' if npubs(p["slug"]) > len(PUBS.get(p["slug"], [])) else ""}{plist}
 <p class="note">{src_note}</p></section>
-{proj_sec}<section><h2>相關連結</h2>{link_list(links)}</section>
+{all_sec}{proj_sec}<section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
 
 

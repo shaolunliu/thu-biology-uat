@@ -289,7 +289,8 @@
         ],
         "extra": [],
         "google_scholar": "https://scholar.google.com/citations?user=z7sgGKYAAAAJ&hl=en",
-        "confirmed": "2026-12-20"
+        "confirmed": "2026-12-20",
+        "orcid_only": true
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.0ecf9e0ea990fbee6abe9657daddc691.jpg.w303_h500.jpg"
     },
@@ -887,7 +888,7 @@
     }
   ],
   "other_lists": [],
-  "_說明": "scholar 欄位供論文自動更新使用：orcid 優先；沒有 ORCID 時用 openalex 作者編號；tunghai_only=true 時只收作者單位含東海大學的論文；exclude_doi 填誤收論文的 DOI；extra 可手動補論文。 photo_source 為照片原始網址，fetch_photos.py 會下載到 assets/img/<slug>.jpg；若要換照片，直接把新照片存成 assets/img/<slug>.jpg（覆蓋即可）。 memorial 為懷念師長：years 可填生卒年（如 1930–2020），tribute 可填一段紀念文字。",
+  "_說明": "scholar 欄位供論文自動更新使用：orcid 優先；沒有 ORCID 時用 openalex 作者編號；tunghai_only=true 時只收作者單位含東海大學的論文；exclude_doi 填誤收論文的 DOI；confirmed 為老師確認 ORCID 的日期（會再以 OpenAlex 依同一 ORCID 補齊近期論文，並在個人頁增列「全部著作」）；orcid_only=true 時不用 OpenAlex 補齊（OpenAlex 把同名作者併入該 ORCID 時使用）；extra 可手動補論文。 photo_source 為照片原始網址，fetch_photos.py 會下載到 assets/img/<slug>.jpg；若要換照片，直接把新照片存成 assets/img/<slug>.jpg（覆蓋即可）。 memorial 為懷念師長：years 可填生卒年（如 1930–2020），tribute 可填一段紀念文字。",
   "adjunct": [
     {
       "id": "adjunct-01",
