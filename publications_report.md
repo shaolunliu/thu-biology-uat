@@ -1,41 +1,5 @@
 # 論文更新報告 2026-12-20
 
-- **林惠真**（ORCID＋OpenAlex）2021：Structure-Based Functional Analysis of a Hormone Belonging to an Ecdysozoan Peptide Superfamily: Revelation of a Common Molecular Architecture and Residues Possibly for Receptor Interaction — International Journal of Molecular Sciences https://doi.org/10.3390/ijms222011142
-- **林惠真**（ORCID＋OpenAlex）2021：Review of The Preparedness for Establishing And Maintaining Core Capacities at Port of Kaohsiung by IHR External Experts, 2018 — Epidemiology bulletin https://doi.org/10.6525/teb.202101_37(1).0001
-- **卓逸民**（OpenAlex）2021：Size-related increase in inducible mechanical variability of major ampullate silk in a huntsman spider (Araneae: Sparassidae) — Die Naturwissenschaften https://doi.org/10.1007/s00114-021-01724-2
-- **江智民**（ORCID）2021：Influence of landscape mosaic structure on nitrate and phosphate discharges: An island-wide assessment in subtropical mountainous Taiwan — Landscape and Urban Planning https://doi.org/10.1016/j.landurbplan.2020.104017
-- **劉少倫**（ORCID）2024：Water depth outweighs reef condition in shaping non-geniculate coralline algae-associated microbial communities in coral reefs: A case study from Thailand — Heliyon https://doi.org/10.1016/j.heliyon.2024.e25486
-- **劉少倫**（ORCID）2024：Temporal dynamics in a red alga dominated geothermal feature in Yellowstone National Park — ISME Communications https://doi.org/10.1093/ismeco/ycae151
-- **劉少倫**（ORCID）2023：Revised classification of the Cyanidiophyceae based on plastid genome data with descriptions of the Cavernulicolales ord. nov. and Galdieriales ord. nov. (Rhodophyta) — Journal of Phycology https://doi.org/10.1111/jpy.13322
-- **劉少倫**（ORCID）2023：Species diversity and distribution of the calcareous green macroalgae Halimeda in Taiwan, Spratly Island, and Dongsha Atoll, with the proposal of Halimeda taiwanensis sp. nov. — Phycological Research https://doi.org/10.1111/pre.12516
-- **劉少倫**（ORCID）2023：Dances with wolves: The demographic consequence of asymmetric competition and intraguild predation in a native-invasive skink system — Functional Ecology https://doi.org/10.1111/1365-2435.14276
-- **劉少倫**（ORCID）2023：Removal and concurrent reduction of Cr(VI) by thermoacidophilic Cyanidiales: a novel extreme biomaterial enlightened for acidic and neutral conditions — Journal of Hazardous Materials https://doi.org/10.1016/j.jhazmat.2022.130334
-- **劉少倫**（ORCID）2022：Novel field observations of coral reef fishes feeding on epiphytic and epizoic organisms associated with the allelopathic seaweed Galaxaura divaricata — Ecology and Evolution https://doi.org/10.1002/ece3.9529
-- **劉少倫**（ORCID）2022：Species diversity of the freshwater red algal genus Kumanoa in Taiwan with the description of two new species: Kumanoa taiwanensis sp. nov . and Kumanoa yuanyangensis sp. nov. — Phycologia https://doi.org/10.1080/00318884.2022.2073092
-- **劉少倫**（ORCID）2022：DNA-assisted inventory and community structure of benthic marine algae in Taiping Island (or Itu Aba Island), South China Sea — Regional Studies in Marine Science https://doi.org/10.1016/j.rsma.2022.102496
-- **劉少倫**（ORCID）2022：Geographic distance, sedimentation, and substrate shape cryptic crustose coralline algal assemblages in the world’s largest subtropical intertidal algal reef — Molecular Ecology https://doi.org/10.1111/mec.16455
-- **劉少倫**（ORCID）2022：A multifaceted ecological assessment reveals the invasion of the freshwater red macroalga Montagnia macrospora (Batrachospermales, Rhodophyta) in Taiwan — Ecology and Evolution https://doi.org/10.1002/ece3.8906
-- **劉少倫**（ORCID）2021：Hidden introductions of freshwater red algae via the aquarium trade exposed by DNA barcodes — Environmental DNA https://doi.org/10.1002/edn3.139
-- **溫國彰**（ORCID＋OpenAlex）2024：Directed conservation of the world’s reef sharks and rays — Nature Ecology & Evolution https://doi.org/10.1038/s41559-024-02386-9
-- **溫國彰**（ORCID＋OpenAlex）2023：Acute noise is harmful on the anti-predator behaviour of commercially important juvenile coral reef fishes — Behavioural Processes https://doi.org/10.1016/j.beproc.2023.104908
-- **溫國彰**（ORCID＋OpenAlex）2023：Widespread diversity deficits of coral reef sharks and rays — Science https://doi.org/10.1126/science.ade4884
-- **溫國彰**（ORCID＋OpenAlex）2022：Fewer obligate coral-dependent fishes associated with corals covered by coral-killing sponge Terpios hoshinota — Marine Biology https://doi.org/10.1007/s00227-022-04104-0
-- **溫國彰**（ORCID＋OpenAlex）2021：Scraping and grazing herbivorous/detritivorous fish display opposite feeding behaviours under different protection regulations — Marine Biology Research https://doi.org/10.1080/17451000.2022.2037002
-- **溫國彰**（ORCID＋OpenAlex）2021：Coastal development threatens Datan area supporting greatest fish diversity at Taoyuan Algal Reef, northwestern Taiwan — Aquatic Conservation: Marine and Freshwater Ecosystems https://doi.org/10.1002/aqc.3477
-- **溫國彰**（ORCID＋OpenAlex）2021：Scraping and grazing herbivorous/detritivorous fish display opposite feeding behaviours under different protection regulations —  https://doi.org/10.21203/rs.3.rs-230129/v1
-- **溫國彰**（ORCID＋OpenAlex）2021：Quantifying Coral Reef Resilience to Climate Change and Human Development: An Evaluation of Multiple Empirical Frameworks — Frontiers in Marine Science https://doi.org/10.3389/fmars.2020.610306
-- **張仲德**（ORCID）2022：Pattern of Adaptive Divergence in <i>Zingiber kawagoii</i> Hayata (Zingiberaceae) along a Narrow Latitudinal Range — Plants https://doi.org/10.3390/plants11192490
-- **張仲德**（ORCID）2022：Adaptive Divergence without Distinct Species Relationships Indicate Early Stage Ecological Speciation in Species of the <i>Rhododendron</i> <i>pseudochrysanthum</i> Complex Endemic to Taiwan — Plants https://doi.org/10.3390/plants11091226
-- **張仲德**（ORCID）2022：Changes of precipitation acidity related to sulfur and nitrogen deposition in forests across three continents in north hemisphere over last two decades — Science of The Total Environment https://doi.org/10.1016/j.scitotenv.2021.150552
-- **張仲德**（ORCID）2022：Air pollutant removal by four sidewalk tree species in the largest city in Taiwan — Journal of Environmental Quality https://doi.org/10.1002/jeq2.20395
-- **張仲德**（ORCID）2022：Characterizing the climate-phenology-hydrology associations in a subtropical forested watershed, central Taiwan — Ecological Indicators https://doi.org/10.1016/j.ecolind.2022.109650
-- **張仲德**（ORCID）2021：Influence of landscape mosaic structure on nitrate and phosphate discharges: An island-wide assessment in subtropical mountainous Taiwan — Landscape and Urban Planning https://doi.org/10.1016/j.landurbplan.2020.104017
-- **張仲德**（ORCID）2021：The Dynamic of Vegetation Growth with Regular Climate and Climatic Fluctuations in a Subtropical Mountainous Island, Taiwan — Remote Sensing https://doi.org/10.3390/rs13163298
-- **徐斌彥**（ORCID＋OpenAlex）2023：Prenatal thyroid hormones accelerate postnatal growth and telomere shortening in wild great tits — Journal of Experimental Biology https://doi.org/10.1242/jeb.243875
-- **徐斌彥**（ORCID＋OpenAlex）2022：Altricial Bird Early-Stage Embryos Express the Molecular "Machinery" to Respond to and Modulate Maternal Thyroid Hormone Cues —  https://doi.org/10.1086/721556
-- **徐斌彥**（ORCID＋OpenAlex）2022：Maternally transferred thyroid hormones and life-history variation in birds —  https://doi.org/10.1111/1365-2656.13708
-- **徐斌彥**（ORCID＋OpenAlex）2022：Effect of prenatal glucocorticoids and thyroid hormones on developmental plasticity of mitochondrial aerobic metabolism, growth and survival: an experimental test in wild great tits — Journal of Experimental Biology https://doi.org/10.1242/jeb.243414
-- **徐斌彥**（ORCID＋OpenAlex）2021：From climate warming to accelerated cellular ageing: an experimental heating study in a wild passerine bird — bioRxiv (Cold Spring Harbor Laboratory) https://doi.org/10.1101/2021.12.21.473625
-- **徐斌彥**（ORCID＋OpenAlex）2021：Is maternal thyroid hormone deposition subject to a trade-off between self and egg because of iodine? An experimental study in rock pigeon —  https://doi.org/10.1242/jeb.242203
+本次沒有新增論文。
 
 若有誤收的論文，請把 DOI 加到 data/people.json 該老師的 scholar.exclude_doi。
