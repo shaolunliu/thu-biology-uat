@@ -28,8 +28,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      # 正式 repo 才更新資料並推回 main；fork（UAT 測試站）只建置、不推送，避免兩邊打架
       - name: Update publications (weekly run only)
-        if: github.event_name != 'push'
+        if: github.repository == 'thu-biology/thu-biology-site' && github.event_name != 'push'
         run: |
           python3 update_publications.py
           git config user.name "thu-biology-bot"
@@ -42,6 +43,7 @@ jobs:
           fi
 
       - name: Update research projects from resume.thu.edu.tw
+        if: github.repository == 'thu-biology/thu-biology-site'
         continue-on-error: true
         timeout-minutes: 5
         run: |
@@ -68,6 +70,7 @@ jobs:
         continue-on-error: true
 
       - name: Keep files moved from the old site in the repo
+        if: github.repository == 'thu-biology/thu-biology-site'
         run: |
           # 從舊站 biology-o.thu.edu.tw 下載到的附件與照片提交進 repo，新站之後不再依賴舊站
           git config user.name "thu-biology-bot"
@@ -80,8 +83,9 @@ jobs:
 
       - name: Build site
         env:
-          SITE_STAGING: ${{ vars.SITE_STAGING || '0' }}
-          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
+          # fork（UAT 測試站）自動用測試設定：全站 noindex、網址在 /<repo 名稱>/ 底下
+          SITE_STAGING: ${{ github.repository != 'thu-biology/thu-biology-site' && '1' || vars.SITE_STAGING || '0' }}
+          BASE_PATH: ${{ github.repository != 'thu-biology/thu-biology-site' && format('/{0}/', github.event.repository.name) || vars.BASE_PATH || '/' }}
         run: python3 build.py
 
       - uses: actions/configure-pages@v6
