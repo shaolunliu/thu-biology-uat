@@ -14,7 +14,9 @@
 """
 import html
 import json
+import re
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -79,38 +81,108 @@ def from_orcid(orcid, since, with_type=False):
 
 
 # ---------------------------------------------------------------- OpenAlex
-def oa_query(filters):
+DROPPED = []  # OpenAlex 回傳但作者名字對不上、被濾掉的論文（寫進報告供人工檢查）
+
+
+def _tokens(name):
+    """名字拆成小寫字母片段：去重音，連字號、句點、逗號、空白都當分隔"""
+    name = unicodedata.normalize("NFKD", str(name or ""))
+    name = "".join(ch for ch in name if not unicodedata.combining(ch)).lower()
+    return [t for t in re.split(r"[^a-z]+", name) if t]
+
+
+def name_matches(raw, name_en, name_zh=""):
+    """raw（論文上的作者寫法）是否就是這位老師：姓要對，名字的每個字都要對上。
+    接受 Hui-Chen / Huichen / Hui Chen / H.-C. / H. C. / HC 等寫法，姓在前或在後都可以；
+    英文名加中文名（Colin Kuo-Chang Wen）時，只寫其中一段也接受。"""
+    raw = str(raw or "")
+    if name_zh and name_zh in raw.replace(" ", ""):
+        return True
+    words = str(name_en or "").split()
+    if len(words) < 2:
+        return False
+    surname = _tokens(words[-1])
+    rt = _tokens(raw)
+    if not surname or not rt:
+        return False
+    # 拿掉姓（不論在前或在後）
+    s = surname[-1]
+    if s not in rt:
+        return False
+    idx = len(rt) - 1 - rt[::-1].index(s) if rt[-1] == s else rt.index(s)
+    given = rt[:idx] + rt[idx + 1:]
+    if not given:
+        return False
+    gwords = words[:-1]
+    variants = [gwords] + ([[w] for w in gwords] if len(gwords) > 1 else [])
+    for v in variants:
+        syl = [t for w in v for t in _tokens(w)]  # Hui-Chen → hui, chen
+        if "".join(given) == "".join(syl):                       # huichen / hui chen
+            return True
+        if (len(syl) > 1 or v is gwords) and len(given) == len(syl) and all(g == y or g == y[0] for g, y in zip(given, syl)):
+            return True                                          # h c / hui c
+        if len(given) == 1 and given[0] == "".join(y[0] for y in syl) and len(syl) > 1:
+            return True                                          # hc
+    return False
+
+
+def oa_query(filters, keep=None, who=""):
+    """keep(authorships) 回傳 (是否保留, 作者寫法)；None 表示不檢查作者名字"""
     q = urllib.parse.urlencode({
         "filter": ",".join(filters), "sort": "publication_date:desc", "per_page": 50,
-        "select": "title,publication_date,publication_year,doi,primary_location,type", "mailto": MAILTO})
+        "select": "title,publication_date,publication_year,doi,primary_location,type,authorships", "mailto": MAILTO})
     res = get_json("https://api.openalex.org/works?" + q)
     out = []
     for w in res.get("results", []):
         if w.get("type") in SKIP_TYPES or not w.get("title"):
             continue
         src = ((w.get("primary_location") or {}).get("source") or {}).get("display_name", "")
-        out.append({"year": w.get("publication_year"), "date": w.get("publication_date", ""),
-                    "title": w["title"].strip(), "journal": src, "doi": norm_doi(w.get("doi"))})
+        item = {"year": w.get("publication_year"), "date": w.get("publication_date", ""),
+                "title": w["title"].strip(), "journal": src, "doi": norm_doi(w.get("doi"))}
+        if keep:
+            ok, raw = keep(w.get("authorships") or [])
+            if not ok:
+                DROPPED.append(dict(item, who=who, raw=raw))
+                continue
+        out.append(item)
     return out
 
 
-def from_openalex(sch, name_en, since):
+def _keep_by(pick, name_en, name_zh):
+    """pick(authorship) 選出代表這位老師的作者；他的寫法要對得上老師的名字"""
+    def keep(auths):
+        mine = [a for a in auths if pick(a)]
+        if not mine:
+            # 大型合作論文的作者名單 OpenAlex 只回前 100 位，找不到老師時無法比對，照收
+            return len(auths) >= 100, "（作者名單中找不到）"
+        raws = [a.get("raw_author_name") or (a.get("author") or {}).get("display_name", "") for a in mine]
+        return any(name_matches(r, name_en, name_zh) for r in raws), " / ".join(raws)
+    return keep
+
+
+def from_openalex(sch, name_en, since, name_zh="", who=""):
     today = date.today().isoformat()
     base = [f"from_publication_date:{since}-01-01", f"to_publication_date:{today}"]
     if sch.get("openalex"):
         f = base + ["author.id:" + "|".join(sch["openalex"])]
+        ids = {"https://openalex.org/" + i for i in sch["openalex"]}
+        keep = _keep_by(lambda a: (a.get("author") or {}).get("id") in ids, name_en, name_zh)
     else:
         f = base + [f"raw_author_name.search:{name_en}"]
+        keep = _keep_by(lambda a: name_matches(a.get("raw_author_name"), name_en, name_zh), name_en, name_zh)
     if sch.get("tunghai_only", True) or not sch.get("openalex"):
         f.append(f"authorships.institutions.lineage:{TUNGHAI}")
-    return oa_query(f)
+    return oa_query(f, keep, who)
 
 
-def from_openalex_orcid(orcid, since):
-    """用 ORCID 編號查 OpenAlex（作者本人確認過 ORCID 時使用，不限東海單位）"""
+def from_openalex_orcid(orcid, since, name_en="", name_zh="", who=""):
+    """用 ORCID 編號查 OpenAlex（作者本人確認過 ORCID 時使用，不限東海單位）。
+    OpenAlex 偶爾把同名作者的論文掛到同一個 ORCID，所以掛這個 ORCID 的作者寫法也要對得上老師名字。"""
     today = date.today().isoformat()
+    oid = f"https://orcid.org/{orcid}"
+    keep = _keep_by(lambda a: (a.get("author") or {}).get("orcid") == oid, name_en, name_zh) if name_en else None
     return oa_query([f"from_publication_date:{since}-01-01", f"to_publication_date:{today}",
-                     f"author.orcid:https://orcid.org/{orcid}"])
+                     f"author.orcid:{oid}"], keep, who)
 
 
 # ---------------------------------------------------------------- main
@@ -151,13 +223,13 @@ def main():
                 if sch.get("confirmed") and not sch.get("orcid_only"):
                     # 老師本人確認過 ORCID：ORCID 清單不完整時，用 OpenAlex 依同一 ORCID 補齊
                     try:
-                        more = from_openalex_orcid(sch["orcid"], since)
+                        more = from_openalex_orcid(sch["orcid"], since, f["name_en"], f["name"], f["name"])
                         if more:
                             items, src = items + more, "ORCID＋OpenAlex"
                     except Exception as ex:
                         print(f"! {f['name']}: OpenAlex 補充失敗（{ex}），只用 ORCID")
             if not items:
-                items, src = from_openalex(sch, f["name_en"], since), "OpenAlex"
+                items, src = from_openalex(sch, f["name_en"], since, f["name"], f["name"]), "OpenAlex"
         except Exception as ex:  # 網路錯誤：沿用舊資料
             print(f"! {f['name']}: {ex}；沿用舊資料")
             result[slug] = old["by_teacher"].get(slug, [])
@@ -185,8 +257,13 @@ def main():
         "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
         "counts": counts,
         "by_teacher": result}, ensure_ascii=False, indent=2), encoding="utf-8")
+    excl = {f["name"]: {norm_doi(d) for d in f.get("scholar", {}).get("exclude_doi", [])} for f in people["faculty"]}
+    shown = [d for d in DROPPED if norm_doi(d.get("doi")) not in excl.get(d["who"], set())]
     REPORT.write_text(f"# 論文更新報告 {date.today().isoformat()}\n\n"
                       + ("\n".join(report) if report else "本次沒有新增論文。")
+                      + ("\n\n## 作者名字對不上、未收錄（OpenAlex）\n\n" + "\n".join(
+                          f"- **{d['who']}**：論文上寫「{d['raw']}」｜{d.get('year')}：{d['title']} — {d.get('journal','')} "
+                          + (f"https://doi.org/{d['doi']}" if d.get('doi') else "") for d in shown) if shown else "")
                       + "\n\n若有誤收的論文，請把 DOI 加到 data/people.json 該老師的 scholar.exclude_doi。\n",
                       encoding="utf-8")
 
