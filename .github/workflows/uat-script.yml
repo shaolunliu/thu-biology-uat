@@ -1,0 +1,34 @@
+name: UAT one-off script
+# 一次性腳本（例如重算合作網絡、比對論文）放在 uat 分支的 scripts/，用這個 workflow 手動觸發：
+#   gh workflow run uat-script.yml -R thu-biology/thu-biology-site --ref uat -f script=scripts/xxx.py
+# 只讀不寫：不提交、不部署；結果請用 print("JSONOUT", json.dumps(...)) 印在 log。
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "scripts/ 底下的 Python 腳本路徑"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    if: github.ref == 'refs/heads/uat'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run script
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          case "$SCRIPT" in
+            scripts/*.py) ;;
+            *) echo "::error::只能執行 scripts/ 底下的 .py"; exit 1 ;;
+          esac
+          case "$SCRIPT" in *..*) echo "::error::路徑不可含 .."; exit 1 ;; esac
+          python3 -u "$SCRIPT"
