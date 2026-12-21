@@ -134,6 +134,7 @@ NAV = [
     ("admissions", "招生資訊", [(s["id"], s["title"]) for s in PAGES["admissions"]["sections"]]),
     ("careers", "實習與就業", []),
     ("contact", "聯絡我們", []),
+    ("admissions-prospective", "Prospective Students", []),
 ]
 
 # 系徽：橘紅木棉花（外圈跟著季節主題色變化）
@@ -499,6 +500,10 @@ def page_sub(pid, a):
             bfiles = doc_extras({"files": [fmap[i] for i in b["files"] if i in fmap]})
         note = f'<p class="block-note">{e(b["note"])}</p>' if b.get("note") else ""
         sid = f' id="{e(b["id"])}"' if b.get("id") else ""  # 區塊錨點，供其他頁直接連到此段
+        if b.get("toc"):  # 本頁目錄：格狀連結到各區塊錨點（高中生專區 13 項對照圖資處記錄表）
+            cells = "".join(f'<li><a href="#{e(x[1])}">{e(x[0])}</a></li>' for x in b["toc"])
+            body += f'<nav class="toc-grid" aria-label="本頁目錄">{h}<ol>{cells}</ol></nav>'
+            continue
         money = money_html() if b.get("builtin") == "money" else (outcomes_html() if b.get("builtin") == "outcomes" else "")
         body += f"<section{sid}>{h}{money}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{emb}{lst}{vids}{bfiles}{note}{blinks}</section>"
     for g in a.get("groups", []):
@@ -583,6 +588,7 @@ def page_index():
   <h1>{e(SITE['hero_title'])}<span class="h1-sub">{e(SITE['tagline'])}</span></h1><p class="hero-text">{e(SITE['hero_intro'])}</p>
   <p class="hero-cta"><a class="btn" href="{href('admissions')}">招生資訊</a>
   <a class="btn btn-ghost" href="{href('admissions-highschool')}">高中生專區</a>
+  <a class="btn btn-ghost" href="{href('admissions-prospective')}" lang="en">Prospective Students</a>
   <a class="btn btn-ghost" href="{e(SITE['quick_links'][1]['url'])}" target="_blank" rel="noopener">線上參觀系館</a></p></div>
 </div></section>
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>

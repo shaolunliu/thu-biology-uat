@@ -968,6 +968,63 @@
       "lead": "想念生命科學？這裡整理了認識東海生科的影片、各種入學管道、新生獎學金，以及畢業後的出路。",
       "blocks": [
         {
+          "h": "高中生專區目錄",
+          "toc": [
+            [
+              "系所特色亮點／為何選讀東海",
+              "why-thu"
+            ],
+            [
+              "教學與研究發展重點",
+              "teaching-research"
+            ],
+            [
+              "師資介紹",
+              "faculty"
+            ],
+            [
+              "課程資訊",
+              "curriculum"
+            ],
+            [
+              "畢業條件",
+              "graduation"
+            ],
+            [
+              "師生學術研究成果",
+              "research-outputs"
+            ],
+            [
+              "榮譽榜",
+              "honors"
+            ],
+            [
+              "傑出系友",
+              "alumni"
+            ],
+            [
+              "國際交流",
+              "international"
+            ],
+            [
+              "入學管道及招生公告",
+              "admission"
+            ],
+            [
+              "獎助學金",
+              "scholarships"
+            ],
+            [
+              "未來出路／就業／實習／證照",
+              "careers"
+            ],
+            [
+              "未來升學",
+              "further-study"
+            ]
+          ]
+        },
+        {
           "id": "drama",
           "h": "小安的一個題目",
           "paragraphs": [
@@ -977,6 +1034,24 @@
             "src": "assets/drama/index.html",
             "title": "招生短劇：小安的一個題目"
           }
+        },
+        {
+          "id": "why-thu",
+          "h": "系所特色亮點／為何選讀東海",
+          "paragraphs": [
+            "東海生科陪伴學生從實驗室走到野外，在細胞、個體到生態系的不同尺度上認識生命。招生分為生物醫學組與生態暨生物多樣性組，115 學年度起招生分組、學籍不分組，兩組課程可以互相選修，入學後還能依興趣調整方向。",
+            "大學部就能進實驗室做專題，生態組另有田野技術、國際田野生態與珊瑚礁水下調查等野外課程。系上老師至今已發表超過 30 個新物種，每年約 30 位畢業生考取研究所。"
+          ],
+          "links": [
+            {
+              "label": "兩組特色",
+              "url": "about.html#divisions"
+            },
+            {
+              "label": "AI 時代的生科訓練",
+              "url": "admissions.html#ai-era"
+            }
+          ]
         },
         {
           "h": "認識東海生科",
@@ -1013,7 +1088,129 @@
           ]
         },
         {
-          "h": "入學管道",
+          "id": "teaching-research",
+          "h": "教學與研究發展重點",
+          "paragraphs": [
+            "生物醫學組提供完整的細胞與分子生物學訓練，以斑馬魚、果蠅、酵母菌等模式生物研究神經退化疾病、發育與再生、癌症轉移與電生理。",
+            "生態暨生物多樣性組的研究範圍從珊瑚礁、濕地、森林到分子演化與基因體，老師們的長期研究樣點也是野外課程的教室。"
+          ],
+          "links": [
+            {
+              "label": "研究亮點",
+              "url": "research.html#highlights"
+            }
+          ]
+        },
+        {
+          "id": "faculty",
+          "h": "師資介紹",
+          "paragraphs": [
+            "系上有 16 位專任教師，生物醫學組 7 位、生態暨生物多樣性組 9 位，每位老師的研究專長與近期論文都整理在師資頁。"
+          ],
+          "links": [
+            {
+              "label": "師資陣容",
+              "url": "faculty.html"
+            }
+          ]
+        },
+        {
+          "id": "curriculum",
+          "h": "課程資訊",
+          "paragraphs": [
+            "兩組共同修習普通生物學、遺傳學、生態學、分子生物學、演化學等核心課程，再依組別修習進階課程。課程地圖依學期列出兩組建議修習的課程。"
+          ],
+          "links": [
+            {
+              "label": "課程地圖",
+              "url": "academics.html#map"
+            }
+          ]
+        },
+        {
+          "id": "graduation",
+          "h": "畢業條件",
+          "paragraphs": [
+            "大學部須修滿 128 學分，包括校共同必修、通識、基礎科學、核心課程與進階課程，兩組的必修科目略有不同，詳見學生手冊與必修科目表。"
+          ],
+          "links": [
+            {
+              "label": "必修科目表（生醫組）",
+              "url": "academics-required-biomed.html"
+            },
+            {
+              "label": "必修科目表（生態組）",
+              "url": "academics-required-ecology.html"
+            },
+            {
+              "label": "學生手冊",
+              "url": "academics-handbook.html"
+            }
+          ]
+        },
+        {
+          "id": "research-outputs",
+          "h": "師生學術研究成果",
+          "paragraphs": [
+            "本系 2021 到 2026 年共發表 142 篇論文，合作單位遍及 79 個國家／地區。各實驗室的論文清單由 ORCID 與 OpenAlex 每週自動更新。"
+          ],
+          "links": [
+            {
+              "label": "研究成果",
+              "url": "research.html"
+            },
+            {
+              "label": "期刊論文",
+              "url": "research-publications.html"
+            }
+          ]
+        },
+        {
+          "id": "honors",
+          "h": "榮譽榜",
+          "paragraphs": [
+            "老師與同學獲得的研究與教學獎項，整理在榮譽獎項頁。"
+          ],
+          "links": [
+            {
+              "label": "榮譽獎項",
+              "url": "research-honors.html"
+            }
+          ]
+        },
+        {
+          "id": "alumni",
+          "h": "傑出系友",
+          "paragraphs": [
+            "東海生科創系於 1955 年，歷屆系友的故事整理在傑出系友頁。"
+          ],
+          "links": [
+            {
+              "label": "傑出系友",
+              "url": "news-1604.html"
+            }
+          ]
+        },
+        {
+          "id": "international",
+          "h": "國際交流",
+          "paragraphs": [
+            "同學可以申請東海與海外夥伴學校的雙聯學位，包括美國天普大學、美國北園大學（限生命科學系）、法國雷恩商學院與澳洲新南威爾斯大學。系上也開設國際田野生態課程。",
+            "出國交換可申請歐保羅獎學金，長期交換補助 5 萬至 18 萬元；劉鴻文暨賈咏南基金另補助國際研習與會議來回機票。"
+          ],
+          "links": [
+            {
+              "label": "海外雙聯學位",
+              "url": "academics-dual-degree.html"
+            },
+            {
+              "label": "國際學生",
+              "url": "admissions.html#international"
+            }
+          ]
+        },
+        {
+          "h": "入學管道及招生公告",
           "paragraphs": [
             "大學部招生管道包括繁星推薦、特殊選才、個人申請入學與分發入學，招生時分為生物醫學組與生態暨生物多樣性組，入學後學籍不分組。各管道的名額、檢定標準與篩選倍率，以大學甄選入學委員會與本校招生簡章為準。"
           ],
@@ -1024,6 +1221,10 @@
             "分發入學：依大考中心與聯合分發委員會的時程辦理。"
           ],
           "links": [
+            {
+              "label": "招生公告（最新消息）",
+              "url": "news.html#announce"
+            },
             {
               "label": "116 學年度特殊選才面試注意事項",
               "url": "news-2094.html"
@@ -1040,7 +1241,8 @@
               "label": "東海大學招生報名系統",
               "url": "https://exam.thu.edu.tw:8443/EXAM/indextt.jsp"
             }
-          ]
+          ],
+          "id": "admission"
         },
         {
           "id": "admission-criteria",
@@ -1089,7 +1291,7 @@
               ]
             ]
           },
-          "note": "整理自系上招生資訊圖（生態組為 113 學年度版本）。比序的生物、化學、英語文、數學，指該科學業成績總平均的全校排名百分比。實際標準以甄選委員會與本校招生簡章為準。"
+          "note": "整理自系上招生資訊圖。第一階段的檢定與篩選科目已對照 116 學年度資料【待確認】，第二階段比例與書審項目的生態組資料為 113 學年度版本【待確認】。比序的生物、化學、英語文、數學，指該科學業成績總平均的全校排名百分比。實際標準以甄選委員會與本校招生簡章為準。"
         },
         {
           "h": "個人申請：書審與面試準備重點",
@@ -1175,7 +1377,7 @@
           ]
         },
         {
-          "h": "新生入學獎學金",
+          "h": "獎助學金",
           "links": [
             {
               "label": "優秀新生獎學金",
@@ -1198,12 +1400,15 @@
               "url": "http://ic.thu.edu.tw/web/abroad/page.php?scid=24&sid=35"
             }
           ],
-          "builtin": "money"
+          "builtin": "money",
+          "id": "scholarships"
         },
         {
-          "h": "實習與畢業出路",
+          "id": "careers",
+          "h": "未來出路／就業／實習／證照",
           "paragraphs": [
-            "系上鼓勵學生到研究機構、醫院、生技公司與保育單位實習，畢業生可升學，也可投入生醫、生技、環境與保育等領域。"
+            "系上鼓勵學生到研究機構、醫院、生技公司與保育單位實習。畢業生可投入生技產業、環境影響評估與生態顧問公司、衛生福利部與林業單位等公部門，以及中學教職、專利法務、生物資訊程式設計等跨領域工作。",
+            "相關證照資訊【待確認】。"
           ],
           "links": [
             {
@@ -1222,31 +1427,23 @@
               "label": "生態暨生物多樣性組生涯進路（ColleGo!）",
               "url": "https://collego.edu.tw/Highschool/DepartmentIntro?dept_id=009014"
             }
-          ],
-          "builtin": "outcomes"
+          ]
         },
         {
-          "h": "更多認識東海生科",
+          "id": "further-study",
+          "h": "未來升學",
+          "paragraphs": [
+            "本系也設有碩士班與博士班，可以繼續在東海攻讀研究所。"
+          ],
+          "builtin": "outcomes",
           "links": [
             {
-              "label": "師資陣容",
-              "url": "faculty.html"
+              "label": "碩士班必修科目表",
+              "url": "academics-master-required.html"
             },
             {
-              "label": "課程與畢業條件",
-              "url": "academics.html"
-            },
-            {
-              "label": "研究亮點",
-              "url": "research.html#highlights"
-            },
-            {
-              "label": "榮譽獎項",
-              "url": "research-honors.html"
-            },
-            {
-              "label": "傑出系友",
-              "url": "news-1604.html"
+              "label": "博士班必修科目表",
+              "url": "academics-phd-required.html"
             }
           ]
         },
@@ -1288,7 +1485,7 @@
           "url": "https://www.youtube.com/watch?v=Bw2QEaj1qu4"
         }
       ],
-      "_核對": "【待補】生態組申請入學表格：舊站 115 學年生態組指引提到系上表格，但舊站與歷年公告都沒有附檔，請提供 Word 檔後放進 files 並加到「生態暨生物多樣性組：申請入學資料下載」區塊。書審面試準備重點整理自 115 學年度兩組指引，116 學年度公告後請更新日期。「各管道採計方式」表格依舊站兩張招生圖片重製（生態組圖片檔名為 113 學年度，生醫組未標年度），請確認是否為最新標準；冬令營海報已移除，改以文字說明。免停車費申請、冬令營、田野課程請提供最新梯次日期。",
+      "_核對": "【待補】生態組申請入學表格：舊站 115 學年生態組指引提到系上表格，但舊站與歷年公告都沒有附檔，請提供 Word 檔後放進 files 並加到「生態暨生物多樣性組：申請入學資料下載」區塊。書審面試準備重點整理自 115 學年度兩組指引，116 學年度公告後請更新日期。「各管道採計方式」表格依舊站兩張招生圖片重製（生態組圖片檔名為 113 學年度，生醫組未標年度），請確認是否為最新標準；冬令營海報已移除，改以文字說明。免停車費申請、冬令營、田野課程請提供最新梯次日期。 12/21 依淑文盤點清單整合 13 項並加目錄；證照資訊、生態組二階最新標準、書審時程（116 學年度）待補；文宏 12/17 分享的 3D 招生動畫檔案尚未取得。",
       "files": [
         {
           "id": "apply-biomed-form1",
@@ -1390,19 +1587,325 @@
       "lead": "Department of Life Science, Tunghai University, Taichung, Taiwan.",
       "blocks": [
         {
+          "h": "Contents",
+          "toc": [
+            [
+              "Introduction",
+              "introduction"
+            ],
+            [
+              "Teaching and Research Development Priorities",
+              "priorities"
+            ],
+            [
+              "Faculty",
+              "faculty"
+            ],
+            [
+              "Curriculum",
+              "curriculum"
+            ],
+            [
+              "University Experiences",
+              "experiences"
+            ],
+            [
+              "Prospects after Graduation",
+              "prospects"
+            ],
+            [
+              "Admission",
+              "admission"
+            ],
+            [
+              "Department Contact Information",
+              "contact"
+            ]
+          ]
+        },
+        {
+          "id": "introduction",
+          "h": "Introduction",
           "paragraphs": [
             "Founded in 1955 as one of Tunghai University's original departments, the Department of Life Science offers bachelor's, master's and doctoral programs in two divisions: Biomedical Science, and Ecology & Biodiversity.",
             "Students train in molecular biology, genetics, physiology, ecology and evolution, with access to electron and confocal microscopes and animal facilities. Graduates go on to medical schools, research institutes, government agencies and biotechnology companies."
           ]
         },
         {
-          "h": "Admission for international students",
+          "id": "priorities",
+          "h": "Teaching and Research Development Priorities",
           "paragraphs": [
-            "Applications from overseas Chinese, international and mainland Chinese students are handled by the university's Office of International Education Cooperation. Please see the links below, and feel free to contact the department office."
+            "Biomedical Science: complete training in cell and molecular biology, using model organisms such as zebrafish, fruit flies and yeast to study neurodegenerative diseases, development and regeneration, cancer metastasis and electrophysiology.",
+            "Ecology & Biodiversity: hands-on fieldwork in forests, wetlands and coral reefs, with field courses in field techniques, international field ecology and coral reef underwater surveys. Research ranges from coral reefs, wetlands and forests to molecular evolution and genomics.",
+            "Since academic year 2026, undergraduates are admitted to one of the two divisions but belong to a single department, so they can take courses in both divisions and adjust their direction after enrollment."
           ]
         },
         {
-          "h": "Contact",
+          "id": "faculty",
+          "h": "Faculty",
+          "paragraphs": [
+            "The department has 16 full-time faculty members: 7 in Biomedical Science and 9 in Ecology & Biodiversity."
+          ],
+          "table": {
+            "head": [
+              "Name",
+              "Title",
+              "Division",
+              "Research areas"
+            ],
+            "rows": [
+              [
+                "Yu-Chen Tsai",
+                "Professor and Chair",
+                "Biomedical Science",
+                "Developmental biology; genetics"
+              ],
+              [
+                "Mingli Hsieh",
+                "Distinguished Professor",
+                "Biomedical Science",
+                "Neurodegenerative diseases; molecular medicine; transcriptional regulation"
+              ],
+              [
+                "Seng-Sheen Fan",
+                "Professor",
+                "Biomedical Science",
+                "Molecular mechanisms of morphogenesis; neuronal morphogenesis"
+              ],
+              [
+                "Yi-Wen Liu",
+                "Professor",
+                "Biomedical Science",
+                "Zebrafish models; kidney development and regenerative medicine; molecular endocrinology and neurodevelopment; mechanisms of rare human diseases"
+              ],
+              [
+                "Wei-Ting Chao",
+                "Associate Professor",
+                "Biomedical Science",
+                "Metastasis of colorectal and breast cancer; vesicle trafficking and drug resistance; tumor drug matching and AI"
+              ],
+              [
+                "Ren-Shiang Chen",
+                "Assistant Professor",
+                "Biomedical Science",
+                "Electrophysiology of neurons and cardiac cells; ion channel biophysics; single-channel recording"
+              ],
+              [
+                "Ya-Lan Chang",
+                "Assistant Professor",
+                "Biomedical Science",
+                "Biology of aging; protein quality control; neurodegenerative diseases; cellular stress responses; yeast models"
+              ],
+              [
+                "Hui-Chen Lin",
+                "Distinguished Professor",
+                "Ecology & Biodiversity",
+                "Physiological ecology; evolutionary physiology; aquatic biology; wetland ecology"
+              ],
+              [
+                "I-Min Tso",
+                "Distinguished Professor",
+                "Ecology & Biodiversity",
+                "Behavioral ecology; spider silk biomimetics; biodiversity"
+              ],
+              [
+                "Yi-Ching Lin",
+                "Professor",
+                "Ecology & Biodiversity",
+                "Plant ecology; forest dynamics; community assembly; quantitative ecology"
+              ],
+              [
+                "Jyh-Min Chiang",
+                "Professor",
+                "Ecology & Biodiversity",
+                "Ecosystem ecology; plant physiological ecology; plant community ecology"
+              ],
+              [
+                "Shao-Lun Liu",
+                "Professor",
+                "Ecology & Biodiversity",
+                "Molecular and genome evolution; molecular systematics; molecular ecology"
+              ],
+              [
+                "Colin Kuo-Chang Wen",
+                "Professor",
+                "Ecology & Biodiversity",
+                "Coral reef fish ecology; marine protected areas; marine conservation"
+              ],
+              [
+                "Chung-Te Chang",
+                "Professor",
+                "Ecology & Biodiversity",
+                "Geographic information science; spatial analysis; long-term ecological research; landscape ecology"
+              ],
+              [
+                "Li-Wei Wu",
+                "Associate Professor",
+                "Ecology & Biodiversity",
+                "Insect systematics; butterfly conservation genetics; historical biogeography"
+              ],
+              [
+                "Bin-Yan Hsu",
+                "Assistant Professor",
+                "Ecology & Biodiversity",
+                "Ornithology; evolutionary physiology; behavioral ecology"
+              ]
+            ]
+          },
+          "links": [
+            {
+              "label": "Faculty profiles and recent publications (in Chinese)",
+              "url": "faculty.html"
+            }
+          ]
+        },
+        {
+          "id": "curriculum",
+          "h": "Curriculum",
+          "paragraphs": [
+            "Degree Granted: the department offers bachelor's, master's and doctoral programs. The official English degree titles are to be confirmed 【待確認】."
+          ]
+        },
+        {
+          "h": "Curriculum Mapping",
+          "paragraphs": [
+            "All undergraduates take core courses including General Biology, Genetics, Ecology, Molecular Biology and Evolution, then advanced courses in their division. The curriculum map lists the recommended courses for each semester."
+          ],
+          "links": [
+            {
+              "label": "Curriculum map (in Chinese)",
+              "url": "academics.html#map"
+            }
+          ]
+        },
+        {
+          "h": "Required Courses Guideline: Bachelor's Program",
+          "paragraphs": [
+            "Undergraduates must complete at least 128 credits."
+          ],
+          "table": {
+            "head": [
+              "Category",
+              "Biomedical Science",
+              "Ecology & Biodiversity"
+            ],
+            "rows": [
+              [
+                "University required courses (Chinese, English)",
+                "14",
+                "14"
+              ],
+              [
+                "General education",
+                "14",
+                "14"
+              ],
+              [
+                "Basic sciences (calculus, physics, chemistry, organic chemistry)",
+                "14",
+                "14"
+              ],
+              [
+                "Core courses",
+                "32",
+                "34"
+              ],
+              [
+                "Advanced courses within the division",
+                "10",
+                "10"
+              ],
+              [
+                "Other electives",
+                "44",
+                "42"
+              ],
+              [
+                "Total",
+                "128",
+                "128"
+              ]
+            ]
+          }
+        },
+        {
+          "h": "Required Courses Guideline: Master's Program",
+          "paragraphs": [
+            "Master's students must complete 30 credits: 16 required and 14 elective. Required credits include the master's thesis (6), Seminar I and II (4), and division core courses such as Molecular Cell Biology (Biomedical Science) or Advanced Ecology and Evolution (Ecology & Biodiversity)."
+          ],
+          "links": [
+            {
+              "label": "Master's required courses (in Chinese)",
+              "url": "academics-master-required.html"
+            }
+          ]
+        },
+        {
+          "h": "Required Courses Guideline: Doctoral Program",
+          "paragraphs": [
+            "Doctoral students must complete 32 credits: 22 required and 10 elective. Required credits include Seminar I to IV (4), the doctoral dissertation (12) and 6 credits of division core courses."
+          ],
+          "links": [
+            {
+              "label": "Doctoral required courses (in Chinese)",
+              "url": "academics-phd-required.html"
+            }
+          ]
+        },
+        {
+          "id": "experiences",
+          "h": "University Experiences",
+          "list": [
+            "Undergraduates can join a research lab and carry out an independent project.",
+            "Field courses take students to forests, wetlands and coral reefs, including an international field ecology course.",
+            "Tunghai offers dual-degree programs with partner universities, including Temple University (USA), North Park University (USA, Life Science only), ESC Rennes (France) and UNSW (Australia).",
+            "Department scholarships support long-term exchange students with NT$50,000 to NT$180,000.",
+            "The department student association organizes activities throughout the year."
+          ],
+          "paragraphs": [
+            "Campus life, housing and support for international students: to be added 【待確認】."
+          ],
+          "links": [
+            {
+              "label": "Dual-degree programs (in Chinese)",
+              "url": "academics-dual-degree.html"
+            }
+          ]
+        },
+        {
+          "id": "prospects",
+          "h": "Prospects after Graduation",
+          "paragraphs": [
+            "About 30 graduates each year go on to graduate schools in Taiwan and abroad, in science, medicine or agriculture.",
+            "Graduates also work in the biotechnology industry, environmental impact assessment and ecological consulting, government agencies for health and forestry, secondary school teaching, and cross-disciplinary fields such as patent law, project management and bioinformatics programming."
+          ]
+        },
+        {
+          "id": "admission",
+          "h": "Admission",
+          "paragraphs": [
+            "Applications from overseas Chinese, international and mainland Chinese students are handled by the university's Office of International Education Cooperation. Please see the links below, and feel free to contact the department office.",
+            "Admission requirements for each program (bachelor's, master's and doctoral), based on the 2027 international student admission guidelines: to be added 【待確認】.",
+            "Language of instruction: Biomedical Science courses are taught mainly in Mandarin Chinese; Ecology & Biodiversity offers courses taught in English 【待確認】."
+          ],
+          "links": [
+            {
+              "label": "Foreign students (Office of International Education Cooperation)",
+              "url": "http://oiep.thu.edu.tw/INTL/main.php"
+            },
+            {
+              "label": "Overseas Chinese students",
+              "url": "http://oiep.thu.edu.tw/OCS/main.php"
+            },
+            {
+              "label": "Mainland Chinese students",
+              "url": "http://oiep.thu.edu.tw/page3/super_pages.php?ID=page301"
+            }
+          ]
+        },
+        {
+          "id": "contact",
+          "h": "Department Contact Information",
           "list": [
             "No. 1727, Sec. 4, Taiwan Blvd., Xitun District, Taichung 407224, Taiwan",
             "Phone +886-4-23590121 ext. 32400",
@@ -1410,20 +1913,7 @@
           ]
         }
       ],
-      "links": [
-        {
-          "label": "Foreign students (Office of International Education Cooperation)",
-          "url": "http://oiep.thu.edu.tw/INTL/main.php"
-        },
-        {
-          "label": "Overseas Chinese students",
-          "url": "http://oiep.thu.edu.tw/OCS/main.php"
-        },
-        {
-          "label": "Mainland Chinese students",
-          "url": "http://oiep.thu.edu.tw/page3/super_pages.php?ID=page301"
-        }
-      ]
+      "_核對": "12/21 依圖資處境外生專區盤點清單補齊：Faculty、University Experiences、Curriculum、Admission。待補：學位英文名稱、各學制入學條件（依 116 學年度外國學生簡章）、授課語言、校園生活與住宿。教師職稱只譯職級，未譯行政職。"
     },
     {
       "id": "publications",
