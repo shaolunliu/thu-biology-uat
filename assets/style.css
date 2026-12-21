@@ -558,3 +558,4 @@ body:has(.xmas-music){padding-bottom:64px}
   .menu-btn{width:42px;height:42px;padding:0;justify-content:center}
   .menu-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 }
+#admission-criteria th:first-child,#admission-criteria td:first-child{white-space:nowrap;font-weight:700}
