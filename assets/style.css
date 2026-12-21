@@ -560,3 +560,5 @@ body:has(.xmas-music){padding-bottom:64px}
 }
 #admission-criteria th:first-child,#admission-criteria td:first-child{white-space:nowrap;font-weight:700}
 .toc-grid{margin:24px 0}.toc-grid ol{list-style:none;counter-reset:t;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:0;margin:0}.toc-grid li{counter-increment:t}.toc-grid a{display:flex;gap:8px;align-items:center;height:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;text-decoration:none;font-size:1.05rem}.toc-grid a::before{content:counter(t);font-weight:700;min-width:1.6em}
+@media (min-width:1081px){.main-nav>ul>li>a[href$="admissions-prospective.html"]{white-space:normal;font-size:.8rem;line-height:1.15;max-width:6.2em;padding-top:4px;padding-bottom:4px;text-align:center}.main-nav>ul{align-items:center}}
+@media (min-width:1081px) and (max-width:1440px){.brand small{display:none}.main-nav>ul>li>a{padding-left:6px;padding-right:6px}}
