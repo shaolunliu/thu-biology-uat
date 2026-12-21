@@ -6,10 +6,8 @@ on:
     - cron: "17 18 * * 0"   # 每週一 02:17（台灣時間）自動更新論文
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# 預設不給任何權限，各工作只拿需要的
+permissions: {}
 
 concurrency:
   group: pages
@@ -18,13 +16,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # 推回每週論文、研究計畫與舊站檔案
+      pages: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: main
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -88,18 +89,21 @@ jobs:
           BASE_PATH: ${{ github.repository != 'thu-biology/thu-biology-site' && format('/{0}/', github.event.repository.name) || vars.BASE_PATH || '/' }}
         run: python3 build.py
 
-      - uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

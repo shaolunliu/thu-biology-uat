@@ -1131,6 +1131,24 @@ def analytics_script(preview=False):
             f"gtag('js',new Date());gtag('config','{gid}');</script>")
 
 
+# 內容安全政策：只允許本站、Google 字型、YouTube 影片與 Google Analytics。
+# GitHub Pages 不能設 HTTP 標頭，所以用 meta；網頁仍有內嵌程式，script 需保留 'unsafe-inline'。
+CSP = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https:",
+    "media-src 'self'",
+    "frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com",
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "upgrade-insecure-requests",
+])
+
+
 def head(title, css, pid="index", preview=False):
     t = SITE["seo"]["home_title"] if pid == "index" else f"{title}｜{SITE['name']}"
     desc = description_for(pid)
@@ -1144,6 +1162,7 @@ def head(title, css, pid="index", preview=False):
 {jsonld_for(pid, title)}"""
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
+{'' if preview else f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex, nofollow">' if STAGING else ''}{seo}
