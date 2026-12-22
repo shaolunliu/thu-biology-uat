@@ -971,7 +971,11 @@
           "h": "高中生專區目錄",
           "toc": [
             [
-              "系所特色亮點／為何選讀東海",
+              "入學管道及招生公告",
+              "admission"
+            ],
+            [
+              "系所特色亮點、為何選讀東海",
               "why-thu"
             ],
             [
@@ -995,32 +999,28 @@
               "research-outputs"
             ],
             [
-              "榮譽榜",
-              "honors"
+              "未來出路、就業、實習、證照",
+              "careers"
             ],
             [
-              "傑出系友",
-              "alumni"
+              "未來升學",
+              "further-study"
             ],
             [
               "國際交流",
               "international"
             ],
             [
-              "入學管道及招生公告",
-              "admission"
-            ],
-            [
               "獎助學金",
               "scholarships"
             ],
             [
-              "未來出路／就業／實習／證照",
-              "careers"
+              "榮譽榜",
+              "honors"
             ],
             [
-              "未來升學",
-              "further-study"
+              "傑出系友",
+              "alumni"
             ]
           ]
         },
@@ -1037,7 +1037,7 @@
         },
         {
           "id": "why-thu",
-          "h": "系所特色亮點／為何選讀東海",
+          "h": "系所特色亮點、為何選讀東海",
           "paragraphs": [
             "東海生科陪伴學生從實驗室走到野外，在細胞、個體到生態系的不同尺度上認識生命。招生分為生物醫學組與生態暨生物多樣性組，115 學年度起招生分組、學籍不分組，兩組課程可以互相選修，入學後還能依興趣調整方向。",
             "大學部就能進實驗室做專題，生態組另有田野技術、國際田野生態與珊瑚礁水下調查等野外課程。系上老師至今已發表超過 30 個新物種，每年約 30 位畢業生考取研究所。"
@@ -1277,7 +1277,7 @@
               [
                 "申請二階",
                 "學測英文、自然 40%；書面審查 40%；面試 20%",
-                "學測國文、英文、自然 20%；書面審查 40%；面試 40%"
+                "學測國文×1.00、英文×1.25、自然×1.50 共 20%；審查資料 40%；面試 40%"
               ],
               [
                 "申請書審",
@@ -1291,12 +1291,12 @@
               ]
             ]
           },
-          "note": "整理自系上招生資訊圖。第一階段的檢定與篩選科目已對照 116 學年度資料【待確認】，第二階段比例與書審項目的生態組資料為 113 學年度版本【待確認】。比序的生物、化學、英語文、數學，指該科學業成績總平均的全校排名百分比。實際標準以甄選委員會與本校招生簡章為準。"
+          "note": "生態組依甄選委員會 116 學年度校系分則：名額 28 名、預計甄試 84 人。生醫組整理自系上招生資訊圖，116 學年度標準【待確認】。比序的生物、化學、英語文、數學，指該科學業成績總平均的全校排名百分比。實際標準以甄選委員會與本校招生簡章為準。"
         },
         {
           "h": "個人申請：書審與面試準備重點",
           "paragraphs": [
-            "以下整理自 115 學年度兩組的準備指引，116 學年度的日期請以新公告為準。"
+            "以下準備重點整理自 115 學年度兩組指引，116 學年度的書審準備指引 1 月 25 日起公告在招生資訊網。"
           ],
           "table": {
             "head": [
@@ -1334,7 +1334,7 @@
           },
           "list": [
             "兩組都不需要背標準答案，重點是說清楚自己的想法，並避免重複書審內容。",
-            "115 學年度時程供參考：面試預約 5 月 5 日中午截止，書審上傳 5 月 6 日晚上 9 點截止，5 月 12 日公告應試時間。"
+            "116 學年度生態組時程：3 月 31 日公告甄試通知，5 月 5 日繳交資料截止，5 月 15 日至 16 日甄試，5 月 27 日榜示，5 月 28 日複查截止。生醫組時程以校系分則為準。"
           ]
         },
         {
@@ -1405,7 +1405,7 @@
         },
         {
           "id": "careers",
-          "h": "未來出路／就業／實習／證照",
+          "h": "未來出路、就業、實習、證照",
           "paragraphs": [
             "系上鼓勵學生到研究機構、醫院、生技公司與保育單位實習。畢業生可投入生技產業、環境影響評估與生態顧問公司、衛生福利部與林業單位等公部門，以及中學教職、專利法務、生物資訊程式設計等跨領域工作。",
             "相關證照資訊【待確認】。"
@@ -1485,7 +1485,7 @@
           "url": "https://www.youtube.com/watch?v=Bw2QEaj1qu4"
         }
       ],
-      "_核對": "【待補】生態組申請入學表格：舊站 115 學年生態組指引提到系上表格，但舊站與歷年公告都沒有附檔，請提供 Word 檔後放進 files 並加到「生態暨生物多樣性組：申請入學資料下載」區塊。書審面試準備重點整理自 115 學年度兩組指引，116 學年度公告後請更新日期。「各管道採計方式」表格依舊站兩張招生圖片重製（生態組圖片檔名為 113 學年度，生醫組未標年度），請確認是否為最新標準；冬令營海報已移除，改以文字說明。免停車費申請、冬令營、田野課程請提供最新梯次日期。 12/21 依淑文盤點清單整合 13 項並加目錄；證照資訊、生態組二階最新標準、書審時程（116 學年度）待補；文宏 12/17 分享的 3D 招生動畫檔案尚未取得。",
+      "_核對": "【待補】生態組申請入學表格：舊站 115 學年生態組指引提到系上表格，但舊站與歷年公告都沒有附檔，請提供 Word 檔後放進 files 並加到「生態暨生物多樣性組：申請入學資料下載」區塊。書審面試準備重點整理自 115 學年度兩組指引，116 學年度公告後請更新日期。「各管道採計方式」表格依舊站兩張招生圖片重製（生態組圖片檔名為 113 學年度，生醫組未標年度），請確認是否為最新標準；冬令營海報已移除，改以文字說明。免停車費申請、冬令營、田野課程請提供最新梯次日期。 12/21 依淑文盤點清單整合 13 項並加目錄；證照資訊、生態組二階最新標準、書審時程（116 學年度）待補；文宏 12/17 分享的 3D 招生動畫檔案尚未取得。 12/22 依淑文回信更新生態組 116 學年度二階比例與時程；目錄名稱改成與圖資處記錄表一致。",
       "files": [
         {
           "id": "apply-biomed-form1",
@@ -1590,12 +1590,20 @@
           "h": "Contents",
           "toc": [
             [
-              "Introduction",
+              "About: Introduction",
               "introduction"
             ],
             [
-              "Teaching and Research Development Priorities",
+              "About: Teaching and Research Development Priorities",
               "priorities"
+            ],
+            [
+              "About: Prospects after Graduation",
+              "prospects"
+            ],
+            [
+              "About: Department Contact Information",
+              "contact"
             ],
             [
               "Faculty",
@@ -1606,26 +1614,18 @@
               "curriculum"
             ],
             [
-              "University Experiences",
-              "experiences"
-            ],
-            [
-              "Prospects after Graduation",
-              "prospects"
-            ],
-            [
               "Admission",
               "admission"
             ],
             [
-              "Department Contact Information",
-              "contact"
+              "University Experiences",
+              "experiences"
             ]
           ]
         },
         {
           "id": "introduction",
-          "h": "Introduction",
+          "h": "About: Introduction",
           "paragraphs": [
             "Founded in 1955 as one of Tunghai University's original departments, the Department of Life Science offers bachelor's, master's and doctoral programs in two divisions: Biomedical Science, and Ecology & Biodiversity.",
             "Students train in molecular biology, genetics, physiology, ecology and evolution, with access to electron and confocal microscopes and animal facilities. Graduates go on to medical schools, research institutes, government agencies and biotechnology companies."
@@ -1633,11 +1633,28 @@
         },
         {
           "id": "priorities",
-          "h": "Teaching and Research Development Priorities",
+          "h": "About: Teaching and Research Development Priorities",
           "paragraphs": [
             "Biomedical Science: complete training in cell and molecular biology, using model organisms such as zebrafish, fruit flies and yeast to study neurodegenerative diseases, development and regeneration, cancer metastasis and electrophysiology.",
             "Ecology & Biodiversity: hands-on fieldwork in forests, wetlands and coral reefs, with field courses in field techniques, international field ecology and coral reef underwater surveys. Research ranges from coral reefs, wetlands and forests to molecular evolution and genomics.",
             "Since academic year 2026, undergraduates are admitted to one of the two divisions but belong to a single department, so they can take courses in both divisions and adjust their direction after enrollment."
+          ]
+        },
+        {
+          "id": "prospects",
+          "h": "About: Prospects after Graduation",
+          "paragraphs": [
+            "About 30 graduates each year go on to graduate schools in Taiwan and abroad, in science, medicine or agriculture.",
+            "Graduates also work in the biotechnology industry, environmental impact assessment and ecological consulting, government agencies for health and forestry, secondary school teaching, and cross-disciplinary fields such as patent law, project management and bioinformatics programming."
+          ]
+        },
+        {
+          "id": "contact",
+          "h": "About: Department Contact Information",
+          "list": [
+            "No. 1727, Sec. 4, Taiwan Blvd., Xitun District, Taichung 407224, Taiwan",
+            "Phone +886-4-23590121 ext. 32400",
+            "Email biology@thu.edu.tw"
           ]
         },
         {
@@ -1761,13 +1778,33 @@
         },
         {
           "id": "curriculum",
-          "h": "Curriculum",
+          "h": "Curriculum: Degree Granted",
           "paragraphs": [
-            "Degree Granted: the department offers bachelor's, master's and doctoral programs. The official English degree titles are to be confirmed 【待確認】."
-          ]
+            "Degree names follow the list published by Tunghai University's Office of Academic Affairs (academic year 2024–25)."
+          ],
+          "table": {
+            "head": [
+              "Program",
+              "Degree"
+            ],
+            "rows": [
+              [
+                "Bachelor's program (Biomedical Science; Ecology and Biodiversity)",
+                "Bachelor of Science (B.S.)"
+              ],
+              [
+                "Master's program (Biomedical Science; Ecology and Biodiversity)",
+                "Master of Science (M.S.)"
+              ],
+              [
+                "Doctoral program",
+                "Doctor of Philosophy (Ph.D.)"
+              ]
+            ]
+          }
         },
         {
-          "h": "Curriculum Mapping",
+          "h": "Curriculum: Curriculum Mapping",
           "paragraphs": [
             "All undergraduates take core courses including General Biology, Genetics, Ecology, Molecular Biology and Evolution, then advanced courses in their division. The curriculum map lists the recommended courses for each semester."
           ],
@@ -1779,7 +1816,7 @@
           ]
         },
         {
-          "h": "Required Courses Guideline: Bachelor's Program",
+          "h": "Curriculum: Required Courses Guideline: Bachelor's Program",
           "paragraphs": [
             "Undergraduates must complete at least 128 credits."
           ],
@@ -1829,7 +1866,7 @@
           }
         },
         {
-          "h": "Required Courses Guideline: Master's Program",
+          "h": "Curriculum: Required Courses Guideline: Master's Program",
           "paragraphs": [
             "Master's students must complete 30 credits: 16 required and 14 elective. Required credits include the master's thesis (6), Seminar I and II (4), and division core courses such as Molecular Cell Biology (Biomedical Science) or Advanced Ecology and Evolution (Ecology & Biodiversity)."
           ],
@@ -1841,7 +1878,7 @@
           ]
         },
         {
-          "h": "Required Courses Guideline: Doctoral Program",
+          "h": "Curriculum: Required Courses Guideline: Doctoral Program",
           "paragraphs": [
             "Doctoral students must complete 32 credits: 22 required and 10 elective. Required credits include Seminar I to IV (4), the doctoral dissertation (12) and 6 credits of division core courses."
           ],
@@ -1851,6 +1888,56 @@
               "url": "academics-phd-required.html"
             }
           ]
+        },
+        {
+          "id": "admission",
+          "h": "Admission",
+          "paragraphs": [
+            "International applicants apply through the university's admission system for foreign students. The Fall 2027 application period is January 27 to May 27, 2027. Requirements below follow the 2027 admission guidelines for foreign students.",
+            "Chinese-taught programs require Chinese proficiency at CEFR A2 or above (TOCFL Band A Level 2 or HSK Level 4). Programs with enough English-taught courses require English proficiency at CEFR B1 or above (TOEFL iBT 47, TOEFL ITP 457, IELTS 4.0 or TOEIC 550)."
+          ],
+          "links": [
+            {
+              "label": "Admission guidelines for foreign students (Office of Academic Affairs)",
+              "url": "https://exam2.thu.edu.tw/EXAM/index3_1_main.jsp?DOC=25"
+            },
+            {
+              "label": "Online application for international students (Office of Academic Affairs)",
+              "url": "https://exam2.thu.edu.tw/EXAM/forlist.jsp"
+            },
+            {
+              "label": "Overseas Chinese students",
+              "url": "http://oiep.thu.edu.tw/OCS/main.php"
+            },
+            {
+              "label": "Mainland Chinese students",
+              "url": "http://oiep.thu.edu.tw/page3/super_pages.php?ID=page301"
+            }
+          ],
+          "table": {
+            "head": [
+              "Program",
+              "Language of instruction",
+              "Required documents"
+            ],
+            "rows": [
+              [
+                "Bachelor's: Life Science (Biomedical Science), Life Science (Ecology and Biodiversity)",
+                "Mandarin Chinese",
+                "Autobiography of 300–500 words (Chinese or English); other supporting documents"
+              ],
+              [
+                "Master's: Life Science (Biomedical Science), Life Science (Ecology and Biodiversity)",
+                "Enough English-taught courses to meet graduation requirements",
+                "Autobiography; study plan; other supporting documents"
+              ],
+              [
+                "Doctoral: Life Science",
+                "Enough English-taught courses to meet graduation requirements",
+                "Autobiography; study plan; master's thesis abstract or publication reprints; other supporting documents"
+              ]
+            ]
+          }
         },
         {
           "id": "experiences",
@@ -1863,7 +1950,7 @@
             "The department student association organizes activities throughout the year."
           ],
           "paragraphs": [
-            "Campus life, housing and support for international students: to be added 【待確認】."
+            "Student testimonial: to be added 【待確認：需要一位境外生，或本地學長姐的就學心得】."
           ],
           "links": [
             {
@@ -1871,49 +1958,9 @@
               "url": "academics-dual-degree.html"
             }
           ]
-        },
-        {
-          "id": "prospects",
-          "h": "Prospects after Graduation",
-          "paragraphs": [
-            "About 30 graduates each year go on to graduate schools in Taiwan and abroad, in science, medicine or agriculture.",
-            "Graduates also work in the biotechnology industry, environmental impact assessment and ecological consulting, government agencies for health and forestry, secondary school teaching, and cross-disciplinary fields such as patent law, project management and bioinformatics programming."
-          ]
-        },
-        {
-          "id": "admission",
-          "h": "Admission",
-          "paragraphs": [
-            "Applications from overseas Chinese, international and mainland Chinese students are handled by the university's Office of International Education Cooperation. Please see the links below, and feel free to contact the department office.",
-            "Admission requirements for each program (bachelor's, master's and doctoral), based on the 2027 international student admission guidelines: to be added 【待確認】.",
-            "Language of instruction: Biomedical Science courses are taught mainly in Mandarin Chinese; Ecology & Biodiversity offers courses taught in English 【待確認】."
-          ],
-          "links": [
-            {
-              "label": "Foreign students (Office of International Education Cooperation)",
-              "url": "http://oiep.thu.edu.tw/INTL/main.php"
-            },
-            {
-              "label": "Overseas Chinese students",
-              "url": "http://oiep.thu.edu.tw/OCS/main.php"
-            },
-            {
-              "label": "Mainland Chinese students",
-              "url": "http://oiep.thu.edu.tw/page3/super_pages.php?ID=page301"
-            }
-          ]
-        },
-        {
-          "id": "contact",
-          "h": "Department Contact Information",
-          "list": [
-            "No. 1727, Sec. 4, Taiwan Blvd., Xitun District, Taichung 407224, Taiwan",
-            "Phone +886-4-23590121 ext. 32400",
-            "Email biology@thu.edu.tw"
-          ]
         }
       ],
-      "_核對": "12/21 依圖資處境外生專區盤點清單補齊：Faculty、University Experiences、Curriculum、Admission。待補：學位英文名稱、各學制入學條件（依 116 學年度外國學生簡章）、授課語言、校園生活與住宿。教師職稱只譯職級，未譯行政職。"
+      "_核對": "12/22 依淑文回信（116 學年度外國學生簡章）與教務處 113 學年度學位名稱一覽表補 Degree Granted 與 Admission。待補：University Experiences 需要一位學生的就學心得。"
     },
     {
       "id": "publications",
