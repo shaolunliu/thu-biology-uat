@@ -2002,16 +2002,17 @@
           "id": "testimonial",
           "h": "University Experiences: Student Testimonial",
           "paragraphs": [
-            "In the words of an international student in the department:"
+            "Through a variety of courses, including molecular biology, genetics, cell biology, histology and physiology, I built a solid foundation in the life sciences. I also developed many laboratory skills, both in the laboratory classes offered at Tunghai and by joining research in a lab.",
+            "The practical experiments let me apply and connect what I learned in class, and see how that knowledge contributes to real life. Discussions with and guidance from my advisors and peers, along with the seminars and talks offered by the department gave me a deeper understanding of scientific research.",
+            "I also took part in research seminars and poster conferences. They improved my ability to organize research data and to communicate with an audience, and they changed the way I look at my own research.",
+            "As an international student, I adapted smoothly thanks to the environment, the courses, my teachers and my friends, and everyone at the university who helped me. I am thankful for all of it.",
+            "— An international student, Department of Life Science"
           ],
-          "list": [
-            "I learned and covered a solid foundation in life science biology through a variety of courses, such as, molecular biology, genetics, cell biology, histology, physiology, etc.",
-            "I also learned and developed multiple laboratorial skills through the various laboratory classes provided by Tunghai and also by joining the laboratory research.",
-            "Through the knowledge gained from the classes, I get to apply and connect it, and understand how they contribute in real life through the practical experiments.",
-            "I also developed a deeper understanding of scientific research through discussions and also guidance from my advisors and peers, not only that, but also through seminars and talks provided by the life science major.",
-            "I get to participate in research seminars and poster conferences, which overall improved my ability to organize research data and communication with the audiences which helped alter my perspective on my research.",
-            "Overall, the environments, courses, teachers, and friends, including the school members helped me, an international student, adapt and transitioned to these smoothly, I'm thankful for it."
-          ]
+          "image": {
+            "src": "assets/img/testimonial-chapel.jpg",
+            "alt": "Pen drawing of the interior of Luce Memorial Chapel, with pews leading to the cross",
+            "caption": "Interior of Luce Memorial Chapel, Tunghai University"
+          }
         }
       ],
       "_核對": "12/22 依淑文回信（116 學年度外國學生簡章）與教務處 113 學年度學位名稱一覽表補 Degree Granted 與 Admission。待補：University Experiences 需要一位學生的就學心得。"

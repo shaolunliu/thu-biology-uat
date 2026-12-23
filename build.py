@@ -493,6 +493,9 @@ def page_sub(pid, a):
             m = b["embed"]
             emb = (f'<figure class="embed"><div class="embed-frame"><iframe src="{e(m["src"])}" title="{e(m["title"])}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
                    f'<figcaption><a href="{e(m["src"])}" target="_blank" rel="noopener">開新視窗全螢幕觀看</a></figcaption></figure>')
+        if b.get("image"):  # 區塊配圖：站內圖片加圖說
+            im = b["image"]
+            emb += f'<figure class="block-image"><img src="{e(im["src"])}" alt="{e(im["alt"])}" loading="lazy"><figcaption>{e(im.get("caption", ""))}</figcaption></figure>'
         blinks = ('<ul class="block-links">' + "".join(f"<li>{ext_link(l['url'], l['label'])}</li>" for l in b["links"]) + "</ul>") if b.get("links") else ""
         bfiles = ""
         if b.get("files"):  # 區塊內附件：引用頁面 files 的 id，放在該區塊下載
