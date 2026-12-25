@@ -577,6 +577,7 @@ def page_index():
         f'<article class="div-card div-{d["group"]}">'
         + (f'<img class="div-photo" src="{e(img_src("div-" + d["group"]))}" alt="{e(d.get("photo_alt", ""))}" loading="lazy">' if img_src("div-" + d["group"]) else "")
         + f'<p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
+        + (f'<p class="div-tagline">{e(d["tagline"])}</p>' if d.get("tagline") else "")
         + (f'<p class="div-slogan">{e(d["slogan"])}</p>' if d.get("slogan") else "")
         + (('<dl class="div-facts">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(d["facts"][k])}</dd></div>' for k in d["facts"]) + "</dl>")
            if d.get("facts") else f'<p>{e(d["text"])}</p>')
@@ -619,7 +620,9 @@ def page_about():
     src = img_src(c["photo"]) if c.get("photo") else ""
     chair_photo = (f'<img class="chair-photo" src="{e(src)}" alt="{e(c["name"])}主任" width="220" height="220">' if src else "")
     divs = "".join(
-        f'<article class="div-card div-{d["group"]}"><h3>{e(d["name"])}</h3><p>{e(d["text"])}</p></article>'
+        f'<article class="div-card div-{d["group"]}"><h3>{e(d["name"])}</h3>'
+        + (f'<p class="div-tagline">{e(d["tagline"])}</p>' if d.get("tagline") else "")
+        + f'<p>{e(d["text"])}</p></article>'
         for d in a["divisions"])
     return page_head(a["title"], a["lead"]) + f"""
 <div class="wrap content">
@@ -785,6 +788,8 @@ def page_sections(key):
             secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{course_map_html()}</section>'
             continue
         paras = "".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))
+        if s.get("list"):
+            paras += '<ul class="rule-list">' + "".join(f"<li>{e(x)}</li>" for x in s["list"]) + "</ul>"
         links = link_list(s["links"]) if s.get("links") else ""
         if s.get("pages"):
             links += page_cards(["academics-" + x if x.partition("#")[0] in ACAD else x for x in s["pages"]])
