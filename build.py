@@ -90,7 +90,36 @@ CATS = {c["id"]: c for c in NEWS["categories"]}
 e = lambda s: escape(str(s or ""), quote=True)
 # 論文標題裡的學名常帶 <i>…</i>（Crossref／OpenAlex 原樣提供）：先全部跳脫，再只放回幾個無屬性的排版標籤
 _RICH_TAGS = re.compile(r"&lt;(/?)(i|em|sub|sup)&gt;", re.I)
-rich = lambda s: _RICH_TAGS.sub(lambda m: f"<{m.group(1)}{m.group(2).lower()}>", e(s))
+# 學名斜體：data/scinames.json 列的學名與屬名在顯示時自動加 <i>，已在 <i>／<em> 裡的不重複處理
+_SCI = load("scinames") if (DATA / "scinames.json").exists() else {"names": [], "genera": []}
+_SCI_TERMS = sorted(set(_SCI.get("names", []) + _SCI.get("genera", [])), key=len, reverse=True)
+_SCI_RE = (re.compile(r"(?<![A-Za-z0-9_.])(" + "|".join(re.escape(t).replace(r"\ ", r"\s+") for t in _SCI_TERMS) + r")(?![A-Za-z0-9_])")
+           if _SCI_TERMS else None)
+_SCI_SKIP = re.compile(r"(<(i|em)>.*?</\2>|<[^>]+>)", re.S)
+_SCI_PLAIN = re.compile(r"^(var\.|subsp\.|ssp\.|f\.|cf\.|aff\.|sp\.|spp\.)$")
+
+
+def _sci_wrap(m):
+    """學名中的屬、種、種下名用斜體；var.、subsp. 等縮寫與括號不斜體"""
+    out = re.sub(r"[^\s()]+", lambda w: w.group(0) if _SCI_PLAIN.match(w.group(0)) else f"<i>{w.group(0)}</i>", m.group(1))
+    return re.sub(r"</i>(\s+)<i>", r"\1", out)
+
+
+def sci(html):
+    """對已跳脫的 HTML 加學名斜體，只處理標籤外、且不在 <i>／<em> 內的文字"""
+    if not _SCI_RE:
+        return html
+    parts = _SCI_SKIP.split(html)
+    out, i = [], 0
+    while i < len(parts):
+        out.append(_SCI_RE.sub(_sci_wrap, parts[i]))
+        if i + 1 < len(parts):
+            out.append(parts[i + 1])
+        i += 3  # split 會多回傳內層 group
+    return "".join(out)
+
+
+rich = lambda s: sci(_RICH_TAGS.sub(lambda m: f"<{m.group(1)}{m.group(2).lower()}>", e(s)))
 
 # ---------------------------------------------------------------- links
 MODE = {"preview": False}
@@ -113,11 +142,11 @@ def ext_link(url, label, cls=""):
     c = f' class="{cls}"' if cls else ""
     icon = '<span class="ext" aria-hidden="true">↗</span>' if is_ext else ""
     sr = '<span class="sr">（另開新視窗）</span>' if is_ext else ""
-    return f'<a href="{e(url)}"{c}{attrs}>{e(label)}{icon}{sr}</a>'
+    return f'<a href="{e(url)}"{c}{attrs}>{rich(label)}{icon}{sr}</a>'
 
 
 def item_link(item, inner=None):
-    label = inner if inner is not None else e(item["title"])
+    label = inner if inner is not None else rich(item["title"])
     if item.get("body"):
         return f'<a href="{href("news-" + item["id"])}">{label}</a>'
     return f'<a href="{e(item.get("url", "#"))}" target="_blank" rel="noopener">{label}</a>'
@@ -291,7 +320,7 @@ def avatar(p, cls=""):
 
 def faculty_card(p):
     g = GROUPS[p["group"]]
-    tags = "".join(f"<li>{e(t)}</li>" for t in p.get("expertise", []))
+    tags = "".join(f"<li>{rich(t)}</li>" for t in p.get("expertise", []))
     site = f'<p class="f-web">{ext_link(p["website"], "實驗室網站")}</p>' if p.get("website") else ""
     photo = avatar(p)
     return f"""<article class="f-card">
@@ -360,13 +389,13 @@ def highlights_html(home=True):
                 cards += f"""<article class="hl-card hl-mini hl-{e(g['id'])}{hidden}" data-lab="{e(it['teacher'])}">
 <a class="hl-mini-link" href="{href('research', it['id'])}"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360">
 <span class="hl-body"><span class="hl-tags"><span class="tag">{e(it['topic'])}</span></span>
-<strong class="hl-mini-h">{e(it['headline'])}</strong>
+<strong class="hl-mini-h">{rich(it['headline'])}</strong>
 <span class="hl-who">{e(t['name'])}老師實驗室</span><span class="hl-mini-p">{rich(first)}</span><span class="hl-more">閱讀全文</span></span></a></article>"""
                 continue
             cards += f"""<article class="hl-card hl-{e(g['id'])}{hidden}" id="{e(it['id'])}" data-lab="{e(it['teacher'])}">
 <figure><a href="{e(fig_path(it))}" target="_blank" rel="noopener" title="開新視窗放大圖片"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360"></a><figcaption>點圖可放大</figcaption></figure>
 <div class="hl-body"><p class="hl-tags"><span class="tag">{e(it['topic'])}</span><span class="tag tag-role">{e(it['role'])}</span></p>
-<h4>{e(it['headline'])}</h4>
+<h4>{rich(it['headline'])}</h4>
 <p class="hl-who"><a href="{href('faculty-' + t['slug'])}">{e(t['name'])}老師實驗室</a></p>{paras}
 <p class="hl-skill-h">在這個實驗室你會學到</p><ul class="tags">{skills}</ul>
 <p class="hl-cite"><a href="https://doi.org/{e(pp['doi'])}" target="_blank" rel="noopener">{rich(pp['title'])}</a>　<em>{e(pp['journal'])}</em> {e(pp['year'])}</p></div></article>"""
@@ -431,7 +460,7 @@ def page_academic(a):
     out = ""
     for b in a.get("blocks", []):
         h = f'<h2>{e(b["h"])}</h2>' if b.get("h") else ""
-        paras = "".join(f"<p>{e(x)}</p>" for x in b.get("paragraphs", []))
+        paras = "".join(f"<p>{rich(x)}</p>" for x in b.get("paragraphs", []))
         lst = ('<ul class="rule-list">' + "".join(f"<li>{e(x)}</li>" for x in b["list"]) + "</ul>") if b.get("list") else ""
         tbl = ""
         if b.get("table"):
@@ -483,7 +512,7 @@ def page_sub(pid, a):
         body += all_pubs_html()
     for b in a.get("blocks", []):
         h = f'<h2>{e(b["h"])}</h2>' if b.get("h") else ""
-        paras = "".join(f"<p>{e(x)}</p>" for x in b.get("paragraphs", []))
+        paras = "".join(f"<p>{rich(x)}</p>" for x in b.get("paragraphs", []))
         lst = ('<ul class="rule-list">' + "".join(f"<li>{rich(x)}</li>" for x in b["list"]) + "</ul>") if b.get("list") else ""
         vids = ""
         if b.get("videos"):  # YouTube 影片：使用 youtube-nocookie，延遲載入
@@ -495,7 +524,7 @@ def page_sub(pid, a):
                    f'<figcaption><a href="{e(m["src"])}" target="_blank" rel="noopener">開新視窗全螢幕觀看</a></figcaption></figure>')
         if b.get("image"):  # 區塊配圖：站內圖片加圖說
             im = b["image"]
-            emb += f'<figure class="block-image"><img src="{e(im["src"])}" alt="{e(im["alt"])}" loading="lazy"><figcaption>{e(im.get("caption", ""))}</figcaption></figure>'
+            emb += f'<figure class="block-image"><img src="{e(im["src"])}" alt="{e(im["alt"])}" loading="lazy"><figcaption>{rich(im.get("caption", ""))}</figcaption></figure>'
         blinks = ('<ul class="block-links">' + "".join(f"<li>{ext_link(l['url'], l['label'])}</li>" for l in b["links"]) + "</ul>") if b.get("links") else ""
         bfiles = ""
         if b.get("files"):  # 區塊內附件：引用頁面 files 的 id，放在該區塊下載
@@ -645,7 +674,7 @@ def page_faculty():
         return '<div class="m-grid">' + "".join(
             f'<article class="m-card">{avatar(x, "avatar-md")}<div><h3>{e(x["name"])}</h3>'
             f'<p class="f-title">{e("｜".join(v for v in [x.get("title"), x.get("affiliation")] if v))}</p>'
-            f'<ul class="tags">{"".join(f"<li>{e(t)}</li>" for t in x.get("expertise", []))}</ul></div></article>'
+            f'<ul class="tags">{"".join(f"<li>{rich(t)}</li>" for t in x.get("expertise", []))}</ul></div></article>'
             for x in lst) + "</div>"
     extra_secs = (f'<section id="adjunct"><h2>兼任教師</h2>{mini(PEOPLE.get("adjunct", []))}</section>'
                   f'<section id="honorary"><h2>榮譽講座教授</h2>{mini(PEOPLE.get("honorary", []))}</section>'
@@ -655,7 +684,7 @@ def page_faculty():
                          f'<article class="m-card mem-card">{avatar(x, "avatar-md")}<div><h3>{e(x["name"])}'
                          f'{f" <span class=mem-years>{e(x["years"])}</span>" if x.get("years") else ""}</h3>'
                          f'<p class="f-title">{e(x.get("title", ""))}</p>'
-                         f'<ul class="tags">{"".join(f"<li>{e(t)}</li>" for t in x.get("expertise", []))}</ul>'
+                         f'<ul class="tags">{"".join(f"<li>{rich(t)}</li>" for t in x.get("expertise", []))}</ul>'
                          f'{f"<p class=mem-tribute>{e(x["tribute"])}</p>" if x.get("tribute") else ""}</div></article>'
                          for x in PEOPLE["memorial"]) + "</div></section>" if PEOPLE.get("memorial") else ""))
     filt = "".join(f'<button type="button" data-filter="{g["id"]}">{e(g["name"])}</button>' for g in PEOPLE["groups"])
@@ -787,7 +816,7 @@ def page_sections(key):
         if s.get("builtin") == "coursemap":
             secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{course_map_html()}</section>'
             continue
-        paras = "".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))
+        paras = "".join(f"<p>{rich(x)}</p>" for x in s.get("paragraphs", []))
         if s.get("list"):
             paras += '<ul class="rule-list">' + "".join(f"<li>{e(x)}</li>" for x in s["list"]) + "</ul>"
         links = link_list(s["links"]) if s.get("links") else ""
@@ -851,7 +880,7 @@ def page_news_detail(item):
     paras = ""
     for x in item["body"]:  # 字串為段落；dict 為專題小節（h 標題、p 段落、figs 照片）或 YouTube 影片（youtube、title）
         if isinstance(x, str):
-            paras += f"<p>{e(x)}</p>"
+            paras += f"<p>{rich(x)}</p>"
             continue
         if x.get("youtube"):
             paras += f'<div class="story-video">{yt_fig(x)}</div>'
@@ -859,10 +888,10 @@ def page_news_detail(item):
         figs = "".join(
             (f'<figure><video src="{e(f["video"])}" poster="{e(f["src"])}" controls muted playsinline preload="none" aria-label="{e(f["caption"])}"></video>'
              if f.get("video") else f'<figure><img src="{e(f["src"])}" alt="{e(f["caption"])}" loading="lazy">')
-            + f'<figcaption>{e(f["caption"])}'
+            + f'<figcaption>{rich(f["caption"])}'
             + (f'<span class="g-credit">{e(f["credit"])}</span>' if f.get("credit") else "") + "</figcaption></figure>"
             for f in x.get("figs", []))
-        paras += (f'<section class="story-sec"><h2>{e(x["h"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in x.get("p", []))
+        paras += (f'<section class="story-sec"><h2>{rich(x["h"])}</h2>' + "".join(f"<p>{rich(t)}</p>" for t in x.get("p", []))
                   + (f'<div class="lab-photos story-figs">{figs}</div>' if figs else "") + "</section>")
     return page_head(item["title"], CATS[item["category"]]["name"]) + f"""
 <div class="wrap content narrow"><ul class="news-list">{news_row(item)}</ul>{paras}{doc_extras(item)}
@@ -927,13 +956,13 @@ def page_faculty_detail(p):
         links.append({"label": "Google Scholar", "url": sch["google_scholar"]})
     else:
         links.append({"label": "Google Scholar 搜尋", "url": "https://scholar.google.com/scholar?q=" + p["name_en"].replace(" ", "+") + "+Tunghai"})
-    tags = "".join(f"<li>{e(t)}</li>" for t in p.get("expertise", []))
+    tags = "".join(f"<li>{rich(t)}</li>" for t in p.get("expertise", []))
     photo = avatar(p, "avatar-lg")
     lab = ""
     if p.get("lab_photos"):  # 照片取自系上各年度月曆
         figs = "".join(
             f'<figure><img src="assets/img/lab/{e(x["file"])}" alt="{e(x["caption"])}" loading="lazy">'
-            f'<figcaption>{e(x["caption"])}<span class="g-credit">{e(x["credit"])}{("｜" + e(x["year"]) + " 系曆") if x.get("year") else ""}</span></figcaption></figure>'
+            f'<figcaption>{rich(x["caption"])}<span class="g-credit">{e(x["credit"])}{("｜" + e(x["year"]) + " 系曆") if x.get("year") else ""}</span></figcaption></figure>'
             for x in p["lab_photos"])
         lab = f'<section id="lab-photos"><h2>實驗室剪影</h2><div class="lab-photos">{figs}</div></section>'
     # 相關消息：消息的 links 指向這位老師個人頁者，自動列在這裡（由新到舊）
@@ -957,7 +986,7 @@ def page_faculty_detail(p):
     if pj:
         blocks = ""
         for sec in pj["sections"]:
-            li = [f'<li><strong>{e(it["name"])}</strong>{("，" + e(it["rest"])) if it["rest"] else ""}'
+            li = [f'<li><strong>{rich(it["name"])}</strong>{("，" + rich(it["rest"])) if it["rest"] else ""}'
                   f'{("（" + e(it["who"]) + "）") if it["who"] and it["who"] != p["name"] else ""}</li>'
                   for it in sec["items"]]
             more = (f'<details class="proj-more"><summary>顯示其餘 {len(li) - 10} 筆</summary><ul class="proj-list">{"".join(li[10:])}</ul></details>'
