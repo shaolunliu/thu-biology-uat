@@ -3,21 +3,21 @@
   "updated": "2026-12-27",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
   "counts": {
-    "yu-chen-tsai": 6,
+    "yu-chen-tsai": 7,
     "mingli-hsieh": 9,
     "seng-sheen-fan": 0,
     "yi-wen-liu": 2,
     "wei-ting-chao": 6,
-    "ren-shiang-chen": 2,
+    "ren-shiang-chen": 4,
     "ya-lan-chang": 3,
-    "hui-chen-lin": 11,
+    "hui-chen-lin": 10,
     "i-min-tso": 11,
-    "yi-ching-lin": 3,
+    "yi-ching-lin": 6,
     "jyh-min-chiang": 12,
     "shao-lun-liu": 23,
-    "colin-kuo-chang-wen": 18,
+    "colin-kuo-chang-wen": 17,
     "chung-te-chang": 18,
-    "li-wei-wu": 10,
+    "li-wei-wu": 11,
     "bin-yan-hsu": 16
   },
   "by_teacher": {
@@ -35,6 +35,13 @@
         "title": "Regulation of Notch signaling by miR-79 in Drosophila eye development",
         "journal": "Biochemical and Biophysical Research Communications",
         "doi": "10.1016/j.bbrc.2025.152222"
+      },
+      {
+        "year": 2025,
+        "date": "2025-07-15",
+        "title": "Spatiotemporal dynamics of histone H3K27 demethylase during development",
+        "journal": "Insect Biochemistry and Molecular Biology",
+        "doi": "10.1016/j.ibmb.2025.104360"
       },
       {
         "year": 2024,
@@ -337,6 +344,20 @@
     ],
     "ren-shiang-chen": [
       {
+        "year": 2024,
+        "date": "2024-05-08",
+        "title": "Structural basis and synergism of ATP and Na+ activation in bacterial K+ uptake system KtrAB",
+        "journal": "Nature Communications",
+        "doi": "10.1038/s41467-024-48057-y"
+      },
+      {
+        "year": 2024,
+        "date": "2024-04-21",
+        "title": "Effect of extruded djulis (Chenopodium formosanum) snacks on the ameliorative potential against diabetic cardiomyopathy",
+        "journal": "Journal of Functional Foods",
+        "doi": "10.1016/j.jff.2024.106154"
+      },
+      {
         "year": 2023,
         "date": "2023-01-01",
         "title": "The anti-platelet drug cilostazol enhances heart rate and interrenal steroidogenesis and exerts a scant effect on innate immune responses in zebrafish",
@@ -416,13 +437,6 @@
         "title": "Genetic Structure of the Endemic Fiddler Crab Uca (Xeruca) formosensis on the West Coast of Taiwan",
         "journal": "Zoological Studies",
         "doi": "10.6620/zs.2023.62-24"
-      },
-      {
-        "year": 2022,
-        "date": "2022-08-01",
-        "title": "The Experience of International Medical Evacuation for Citizens Abroad During COVID-19 Pandemic at Kaohsiung International Airport",
-        "journal": "Epidemiology bulletin",
-        "doi": "10.6525/teb.202208_38(15).0002"
       },
       {
         "year": 2022,
@@ -550,10 +564,31 @@
       },
       {
         "year": 2022,
+        "date": "2022-05-12",
+        "title": "Consistency of demographic trade‐offs across 13 (sub)tropical forests",
+        "journal": "Journal of Ecology",
+        "doi": "10.1111/1365-2745.13901"
+      },
+      {
+        "year": 2022,
         "date": "2022-01-01",
         "title": "Seedling survival simultaneously determined by conspecific, heterospecific, and phylogenetically related neighbors and habitat heterogeneity in a subtropical forest in Taiwan",
         "journal": "Ecology and Evolution",
         "doi": "10.1002/ece3.8525"
+      },
+      {
+        "year": 2021,
+        "date": "2021-05-03",
+        "title": "Consequences of spatial patterns for coexistence in species-rich plant communities",
+        "journal": "Nature Ecology & Evolution",
+        "doi": "10.1038/s41559-021-01440-0"
+      },
+      {
+        "year": 2021,
+        "date": "2021-04-19",
+        "title": "Multi‐decade tree mortality in temperate old‐growth forests of Europe and North America: Non‐equilibrial dynamics and species‐individualistic response to disturbance",
+        "journal": "Global Ecology and Biogeography",
+        "doi": "10.1111/geb.13291"
       }
     ],
     "jyh-min-chiang": [
@@ -920,13 +955,6 @@
       },
       {
         "year": 2021,
-        "date": "2021-02-24",
-        "title": "Scraping and grazing herbivorous/detritivorous fish display opposite feeding behaviours under different protection regulations",
-        "journal": "",
-        "doi": "10.21203/rs.3.rs-230129/v1"
-      },
-      {
-        "year": 2021,
         "date": "2021-01-01",
         "title": "Quantifying Coral Reef Resilience to Climate Change and Human Development: An Evaluation of Multiple Empirical Frameworks",
         "journal": "Frontiers in Marine Science",
@@ -1062,6 +1090,13 @@
       }
     ],
     "li-wei-wu": [
+      {
+        "year": 2026,
+        "date": "2026-08-02",
+        "title": "Within‐Island Diversification Generates Lineage‐Specific Climate Vulnerability: Insights From the Taiwan‐Endemic Formosan Duke",
+        "journal": "Evolutionary Applications",
+        "doi": "10.1111/eva.70309"
+      },
       {
         "year": 2025,
         "date": "2025-12-01",
