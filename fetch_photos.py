@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -18,6 +19,37 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 IMG = ROOT / "assets/img"
 TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif"}
+MAX_IMAGE_BYTES = 20 * 1024 * 1024   # 單張照片上限 20 MB
+MAX_FILE_BYTES = 50 * 1024 * 1024    # 單一附件上限 50 MB
+
+
+def _is_safe_http_url(url):
+    p = urllib.parse.urlparse(str(url or "").strip())
+    return p.scheme in ("http", "https") and bool(p.netloc)
+
+
+def _safe_id(name):
+    s = str(name or "")
+    return bool(s) and "/" not in s and "\\" not in s and ".." not in s
+
+
+def _read_limited(resp, max_bytes):
+    data = resp.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ValueError(f"檔案超過上限（>{max_bytes // (1024 * 1024)} MB）")
+    return data
+
+
+def _valid_image_magic(ctype, data):
+    if ctype == "image/jpeg":
+        return data.startswith(b"\xff\xd8\xff")
+    if ctype == "image/png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if ctype == "image/gif":
+        return data.startswith((b"GIF87a", b"GIF89a"))
+    if ctype == "image/webp":
+        return len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    return False
 
 
 def load(name):
@@ -71,10 +103,13 @@ def fetch_files():
     d.mkdir(parents=True, exist_ok=True)
     seen, todo = set(), []
     for f in items:
-        if f["id"] in seen:
+        if f["id"] in seen or not _safe_id(f["id"]):
             continue
         seen.add(f["id"])
-        out = d / (f["id"] + f.get("ext", ".pdf"))
+        ext = f.get("ext", ".pdf")
+        if not ext.startswith(".") or "/" in ext or "\\" in ext or ".." in ext:
+            continue
+        out = d / (f["id"] + ext)
         if not out.exists() and f.get("file_source"):
             todo.append((f, out))
 
@@ -82,11 +117,16 @@ def fetch_files():
         f, out = job
         t0 = time.time()
         try:
+            if not _is_safe_http_url(f["file_source"]):
+                return f"! {f['label']}: 略過非 http/https 網址"
             req = urllib.request.Request(f["file_source"], headers={"User-Agent": "THU-Biology-site"})
             with urllib.request.urlopen(req, timeout=60) as r:
-                data = r.read()
-            if len(data) < 1000 or data[:15].lower().startswith(b"<!doctype") or data[:6].lower() == b"<html>":
+                data = _read_limited(r, MAX_FILE_BYTES)
+            head = data[:15].lstrip().lower()
+            if len(data) < 1000 or head.startswith((b"<!doctype", b"<html")):
                 return f"! {f['label']}: 下載內容不是檔案（{len(data)} bytes，{r.headers.get_content_type()}，開頭 {data[:80]!r}）"
+            if out.suffix.lower() == ".pdf" and not data.lstrip().startswith(b"%PDF-"):
+                return f"! {f['label']}: 下載內容不是有效 PDF（{r.headers.get_content_type()}）"
             out.write_bytes(data)
             return f"✓ {f['label']} → {out.relative_to(ROOT)}（{len(data) // 1024} KB，{time.time() - t0:.0f} 秒）"
         except Exception as ex:
@@ -129,15 +169,17 @@ def main():
         return
     force = "--force" in sys.argv
     IMG.mkdir(parents=True, exist_ok=True)
-    jobs = [(k, u, l) for k, u, l in targets() if u and (force or not existing(k))]
+    jobs = [(k, u, l) for k, u, l in targets() if u and _safe_id(k) and (force or not existing(k))]
 
     def one(job):
         key, url, label = job
         try:
+            if not _is_safe_http_url(url):
+                return False, f"! {label}: 略過非 http/https 網址"
             req = urllib.request.Request(url, headers={"User-Agent": "THU-Biology-site"})
             with urllib.request.urlopen(req, timeout=30) as r:
-                ctype, data = r.headers.get_content_type(), r.read()
-            if ctype not in TYPES or len(data) < 1500:
+                ctype, data = r.headers.get_content_type(), _read_limited(r, MAX_IMAGE_BYTES)
+            if ctype not in TYPES or len(data) < 1500 or not _valid_image_magic(ctype, data):
                 return False, f"! {label}: 不是有效圖片（{ctype}, {len(data)} bytes）"
             for old in existing(key):
                 old.unlink()

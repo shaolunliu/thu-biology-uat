@@ -88,6 +88,23 @@ GROUPS = {g["id"]: g for g in PEOPLE["groups"]}
 CATS = {c["id"]: c for c in NEWS["categories"]}
 
 e = lambda s: escape(str(s or ""), quote=True)
+_SAFE_SCHEME = re.compile(r"^(https?|mailto|tel):", re.I)
+
+
+def safe_url(u, fallback="#"):
+    """只允許 https/http/mailto/tel、錨點或相對路徑，阻斷 javascript:/data: 等危險協定。"""
+    s = str(u or "").strip()
+    if not s:
+        return fallback
+    norm = re.sub(r"[\x00-\x20]+", "", s)
+    if norm.startswith("//"):
+        return fallback
+    head_part = norm.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+    if ":" in head_part:
+        return s if _SAFE_SCHEME.match(norm) else fallback
+    return s
+
+
 # 論文標題裡的學名常帶 <i>…</i>（Crossref／OpenAlex 原樣提供）：先全部跳脫，再只放回幾個無屬性的排版標籤
 _RICH_TAGS = re.compile(r"&lt;(/?)(i|em|sub|sup)&gt;", re.I)
 # 學名斜體：data/scinames.json 列的學名與屬名在顯示時自動加 <i>，已在 <i>／<em> 裡的不重複處理
@@ -134,11 +151,12 @@ def href(page, anchor=""):
 
 
 def ext_link(url, label, cls=""):
-    is_ext = url.startswith("http")
+    url = safe_url(url)
+    is_ext = url.startswith(("http://", "https://"))
     if not is_ext and url.endswith(".html") or (".html#" in url and not is_ext):
         page, _, anc = url.partition("#")   # 站內頁面：預覽版也要能切換
         url = href(page[:-5], anc)
-    attrs = ' target="_blank" rel="noopener"' if is_ext else ""
+    attrs = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
     c = f' class="{cls}"' if cls else ""
     icon = '<span class="ext" aria-hidden="true">↗</span>' if is_ext else ""
     sr = '<span class="sr">（另開新視窗）</span>' if is_ext else ""
@@ -149,7 +167,7 @@ def item_link(item, inner=None):
     label = inner if inner is not None else rich(item["title"])
     if item.get("body"):
         return f'<a href="{href("news-" + item["id"])}">{label}</a>'
-    return f'<a href="{e(item.get("url", "#"))}" target="_blank" rel="noopener">{label}</a>'
+    return f'<a href="{e(safe_url(item.get("url", "#")))}" target="_blank" rel="noopener noreferrer">{label}</a>'
 
 
 # ---------------------------------------------------------------- nav
@@ -290,7 +308,7 @@ def img_src(key, source=""):
     for ext in IMG_EXT:
         if (ROOT / "assets/img" / (key + ext)).exists():
             return f"assets/img/{key}{ext}"
-    return source or ""
+    return safe_url(source, fallback="")
 
 
 def photo_url(p):
@@ -393,12 +411,12 @@ def highlights_html(home=True):
 <span class="hl-who">{e(t['name'])}老師實驗室</span><span class="hl-mini-p">{rich(first)}</span><span class="hl-more">閱讀全文</span></span></a></article>"""
                 continue
             cards += f"""<article class="hl-card hl-{e(g['id'])}{hidden}" id="{e(it['id'])}" data-lab="{e(it['teacher'])}">
-<figure><a href="{e(fig_path(it))}" target="_blank" rel="noopener" title="開新視窗放大圖片"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360"></a><figcaption>點圖可放大</figcaption></figure>
+<figure><a href="{e(fig_path(it))}" target="_blank" rel="noopener noreferrer" title="開新視窗放大圖片"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360"></a><figcaption>點圖可放大</figcaption></figure>
 <div class="hl-body"><p class="hl-tags"><span class="tag">{e(it['topic'])}</span><span class="tag tag-role">{e(it['role'])}</span></p>
 <h4>{rich(it['headline'])}</h4>
 <p class="hl-who"><a href="{href('faculty-' + t['slug'])}">{e(t['name'])}老師實驗室</a></p>{paras}
 <p class="hl-skill-h">在這個實驗室你會學到</p><ul class="tags">{skills}</ul>
-<p class="hl-cite"><a href="https://doi.org/{e(pp['doi'])}" target="_blank" rel="noopener">{rich(pp['title'])}</a>　<em>{e(pp['journal'])}</em> {e(pp['year'])}</p></div></article>"""
+<p class="hl-cite"><a href="https://doi.org/{e(pp['doi'])}" target="_blank" rel="noopener noreferrer">{rich(pp['title'])}</a>　<em>{e(pp['journal'])}</em> {e(pp['year'])}</p></div></article>"""
         groups += f'<div class="hl-group"><h3 class="hl-gh hl-gh-{e(g["id"])}">{e(g["name"])}</h3><div class="hl-grid">{cards}</div></div>'
     n_labs = len({x["teacher"] for x in H["items"]})
     ctrl = (f'<div class="pub-ctrl hl-ctrl"><button type="button" class="hl-next">換一批</button>'
@@ -415,7 +433,7 @@ def file_href(f):
     for ext in (f.get("ext", ""), ".pdf", ".doc", ".docx"):
         if ext and (ROOT / "assets/files" / (f["id"] + ext)).exists():
             return f"assets/files/{f['id']}{ext}"
-    return f.get("file_source", "")
+    return safe_url(f.get("file_source", ""), fallback="")
 
 
 def course_map_html():
@@ -471,7 +489,7 @@ def page_academic(a):
     for g in a.get("groups", []):
         out += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("images"):
-        imgs = "".join(f'<figure class="doc-img"><a href="{e(img_src(i["id"], i.get("image_source")))}" target="_blank" rel="noopener">'
+        imgs = "".join(f'<figure class="doc-img"><a href="{e(img_src(i["id"], i.get("image_source")))}" target="_blank" rel="noopener noreferrer">'
                        f'<img src="{e(img_src(i["id"], i.get("image_source")))}" alt="{e(i.get("alt", ""))}" loading="lazy" referrerpolicy="no-referrer"></a>'
                        f'<figcaption>{e(i.get("alt", ""))}（點圖可放大）</figcaption></figure>' for i in a["images"])
         out += f'<section class="doc-imgs">{imgs}</section>'
@@ -520,11 +538,12 @@ def page_sub(pid, a):
         emb = ""
         if b.get("embed"):  # 站內互動頁（如招生短劇），用 iframe 嵌入並提供開新視窗連結
             m = b["embed"]
-            emb = (f'<figure class="embed"><div class="embed-frame"><iframe src="{e(m["src"])}" title="{e(m["title"])}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
-                   f'<figcaption><a href="{e(m["src"])}" target="_blank" rel="noopener">開新視窗全螢幕觀看</a></figcaption></figure>')
+            msrc = safe_url(m["src"])
+            emb = (f'<figure class="embed"><div class="embed-frame"><iframe src="{e(msrc)}" title="{e(m["title"])}" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>'
+                   f'<figcaption><a href="{e(msrc)}" target="_blank" rel="noopener noreferrer">開新視窗全螢幕觀看</a></figcaption></figure>')
         if b.get("image"):  # 區塊配圖：站內圖片加圖說
             im = b["image"]
-            emb += f'<figure class="block-image"><img src="{e(im["src"])}" alt="{e(im["alt"])}" loading="lazy"><figcaption>{rich(im.get("caption", ""))}</figcaption></figure>'
+            emb += f'<figure class="block-image"><img src="{e(safe_url(im["src"], ""))}" alt="{e(im["alt"])}" loading="lazy"><figcaption>{rich(im.get("caption", ""))}</figcaption></figure>'
         blinks = ('<ul class="block-links">' + "".join(f"<li>{ext_link(l['url'], l['label'])}</li>" for l in b["links"]) + "</ul>") if b.get("links") else ""
         bfiles = ""
         if b.get("files"):  # 區塊內附件：引用頁面 files 的 id，放在該區塊下載
@@ -561,9 +580,10 @@ def page_sub(pid, a):
 
 
 def page_index():
+    ext_attrs = ' target="_blank" rel="noopener noreferrer"'
     quick = "".join(
-        f'<li><a class="quick" href="{href(q["page"], q.get("anchor", "")) if q.get("page") else e(q["url"])}"'
-        f'{"" if q.get("page") else " target=_blank rel=noopener"}>'
+        f'<li><a class="quick" href="{href(q["page"], q.get("anchor", "")) if q.get("page") else e(safe_url(q["url"]))}"'
+        f'{"" if q.get("page") else ext_attrs}>'
         + (f'<img class="q-img" src="{e(img_src(q["id"], q.get("image_source")))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if q.get("image_source") or img_src(q.get("id", "")) else "")
         + f'<strong>{e(q["label"])}</strong><span>{e(q["desc"])}</span></a></li>'
         for q in SITE["quick_links"])
@@ -622,7 +642,7 @@ def page_index():
   <p class="hero-cta"><a class="btn" href="{href('admissions')}">招生資訊</a>
   <a class="btn btn-ghost" href="{href('admissions-highschool')}">高中生專區</a>
   <a class="btn btn-ghost" href="{href('admissions-prospective')}" lang="en">Prospective Students</a>
-  <a class="btn btn-ghost" href="{e(SITE['quick_links'][1]['url'])}" target="_blank" rel="noopener">線上參觀系館</a></p></div>
+  <a class="btn btn-ghost" href="{e(safe_url(SITE['quick_links'][1]['url']))}" target="_blank" rel="noopener noreferrer">線上參觀系館</a></p></div>
 </div></section>
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>
 {stat_band()}
@@ -801,7 +821,7 @@ def collab_html(s):
         f'<article class="collab-case hl-{e(c["group"])}"><h3>{e(c["title"])}</h3><p>{e(c["text"])}</p></article>'
         for c in s.get("cases", []))
     return f"""<section id="{s['id']}" class="collab"><h2>{e(s['title'])}</h2><p>{e(s['lead'])}</p>
-<figure><a href="{e(s['figure'])}" target="_blank" rel="noopener" title="開新視窗放大圖片">{svg}</a>
+<figure><a href="{e(s['figure'])}" target="_blank" rel="noopener noreferrer" title="開新視窗放大圖片">{svg}</a>
 <figcaption>{e(s['caption'])}</figcaption></figure><div class="collab-cases">{cases}</div></section>"""
 
 
@@ -852,13 +872,13 @@ def doc_extras(a):
                 + "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table></div>")
     if a.get("images"):
         out += '<section class="doc-imgs">' + "".join(
-            f'<figure class="doc-img"><a href="{e(img_src(i["id"], i.get("image_source")))}" target="_blank" rel="noopener">'
+            f'<figure class="doc-img"><a href="{e(img_src(i["id"], i.get("image_source")))}" target="_blank" rel="noopener noreferrer">'
             f'<img src="{e(img_src(i["id"], i.get("image_source")))}" alt="{e(i.get("alt", ""))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.parentNode.remove()"></a>'
             f'<figcaption>{e(i.get("alt", ""))}（點圖可放大）</figcaption></figure>' for i in a["images"]) + "</section>"
     previews = [f for f in a.get("files", []) if f.get("preview") and img_src(f["id"] + "-preview")]
     if previews:
         out += '<section class="doc-imgs">' + "".join(
-            f'<figure class="doc-img"><a href="{e(file_href(f))}" target="_blank" rel="noopener">'
+            f'<figure class="doc-img"><a href="{e(file_href(f))}" target="_blank" rel="noopener noreferrer">'
             f'<img src="{e(img_src(f["id"] + "-preview"))}" alt="{e(f["label"])}" loading="lazy"></a>'
             f'<figcaption>{e(f["label"])}（點圖可開啟 PDF）</figcaption></figure>' for f in previews) + "</section>"
     if a.get("files"):
@@ -901,7 +921,8 @@ def page_news_detail(item):
 def pub_li(i, who=None):
     doi = i.get("doi")
     url = f"https://doi.org/{doi}" if doi else i.get("url")
-    t = (f'<a href="{e(url)}" target="_blank" rel="noopener">{rich(i["title"])}</a>' if url else rich(i["title"]))
+    safe = safe_url(url, fallback="") if url else ""
+    t = (f'<a href="{e(safe)}" target="_blank" rel="noopener noreferrer">{rich(i["title"])}</a>' if safe else rich(i["title"]))
     w = f'<span class="p-who">{who}</span>' if who else ""
     return f'<li class="pub">{w}<span class="p-title">{t}</span><span class="p-meta"><em>{e(i.get("journal", ""))}</em> {e(i.get("year", ""))}</span></li>'
 
@@ -925,7 +946,7 @@ def latest_pubs_html(n=6, recent_years=3):
     first.sort(key=lambda x: x[0], reverse=True)
 
     def li(r):
-        t = (f'<a href="https://doi.org/{e(r["d"])}" target="_blank" rel="noopener">{rich(r["t"])}</a>' if r["d"] else rich(r["t"]))
+        t = (f'<a href="https://doi.org/{e(r["d"])}" target="_blank" rel="noopener noreferrer">{rich(r["t"])}</a>' if r["d"] else rich(r["t"]))
         return (f'<li class="pub"><span class="p-who"><a href="{e(r["u"])}">{e(r["n"])}</a>'
                 f'<span class="p-group">｜{e(r["g"])}</span></span><span class="p-title">{t}</span>'
                 f'<span class="p-meta"><em>{e(r["j"])}</em> {e(r["y"])}</span></li>')
@@ -994,7 +1015,7 @@ def page_faculty_detail(p):
             shown = li if len(li) <= 12 else li[:10]
             blocks += f'<h3>{e(sec["title"])}（{len(li)} 筆）</h3><ul class="proj-list">{"".join(shown)}</ul>{more}'
         proj_sec = (f'<section id="projects"><h2>研究計畫</h2>{blocks}'
-                    f'<p class="note">資料來源：<a href="{e(pj["url"])}">東海大學教師歷程系統</a>（最近更新 {e(PROJECTS.get("updated", ""))}）。</p></section>')
+                    f'<p class="note">資料來源：<a href="{e(safe_url(pj["url"]))}" target="_blank" rel="noopener noreferrer">東海大學教師歷程系統</a>（最近更新 {e(PROJECTS.get("updated", ""))}）。</p></section>')
     # 代表著作：老師指定的 DOI（people.json scholar.selected），列在近期論文之前
     sel = [x for x in sch.get("selected", []) if x.get("title")]
     sel_sec = (f'<section id="selected-publications"><h2>代表著作</h2><ul class="pub-list">{"".join(pub_li(x) for x in sel)}</ul></section>'
@@ -1206,6 +1227,7 @@ def head(title, css, pid="index", preview=False):
     return f"""<!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8">
 {'' if preview else f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'}
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t)}</title>
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex, nofollow">' if STAGING else ''}{seo}
@@ -1262,7 +1284,7 @@ def write_seo_files(page_ids):
     # 404.html：靜態主機（GitHub Pages）以 JS 轉址舊網址
     js_map = json.dumps(OLD_MAP, ensure_ascii=False)
     (DIST / "404.html").write_text(f"""<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>頁面已搬移｜{e(SITE['name'])}</title>
-<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="{BASE_PATH}assets/style.css"></head>
+<meta name="referrer" content="strict-origin-when-cross-origin"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="{BASE_PATH}assets/style.css"></head>
 <body><main class="wrap content"><h1>頁面已搬移</h1><p>系網已改版，正在帶您前往新頁面……</p><p><a href="{BASE_PATH}">回到首頁</a></p></main>
 <script>(function(){{var m={js_map};var q=new URLSearchParams(location.search),id=q.get("ID")||"",p=location.pathname,t="";
 if(/member/i.test(p))t="faculty.html";else if(/coursemap/i.test(p))t="academics.html#map";else if(/contact/i.test(p))t="contact.html";
@@ -1272,10 +1294,19 @@ var snpage={{"1595":"research.html#hl-tsai-3"}};
 if(sn){{if(snpage[sn])t=snpage[sn];else if(alias[sn])t="news-"+alias[sn]+".html";else if(known.indexOf(sn)>=0)t="news-"+sn+".html";}}
 if(!t&&/member5/i.test(p))t="faculty.html#assistants";
 if(t)location.replace("{BASE_PATH}"+t);}})();</script></body></html>""", encoding="utf-8")
-    # .htaccess：若放在學校 Apache 主機，提供真正的 301 轉址（對 Google 排名最好）
+    # .htaccess：若放在學校 Apache 主機，提供 301 轉址與基礎 HTTP 安全標頭
+    sec_headers = (
+        "<IfModule mod_headers.c>\n"
+        'Header always set X-Content-Type-Options "nosniff"\n'
+        'Header always set X-Frame-Options "SAMEORIGIN"\n'
+        'Header always set Referrer-Policy "strict-origin-when-cross-origin"\n'
+        'Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"\n'
+        "</IfModule>\n\n"
+    )
     rules = "".join(f"RewriteCond %{{QUERY_STRING}} (^|&)ID={k}[^&]*(&|$) [NC]\nRewriteRule ^redirect\\.php$ /{v.split('#')[0]}? [R=301,L]\n"
                     for k, v in OLD_MAP)
-    (DIST / ".htaccess").write_text("RewriteEngine On\n" + rules
+    (DIST / ".htaccess").write_text(sec_headers
+                                    + "RewriteEngine On\n" + rules
                                     + "RewriteRule ^(en/)?front/member/ /faculty.html? [R=301,L,NC]\n"
                                     + "RewriteRule ^(en/)?front/test/coursemap /academics.html? [R=301,L,NC]\n"
                                     + "ErrorDocument 404 /404.html\n", encoding="utf-8")

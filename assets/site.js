@@ -60,13 +60,19 @@
         return c[Math.floor(Math.random() * c.length)];
       });
     }
+    function safeUrl(u) {
+      var s = String(u == null ? "" : u).trim(), n = s.replace(/[\x00-\x20]+/g, "");
+      if (!s || n.indexOf("//") === 0) return "#";
+      var head = n.split(/[/?#]/)[0];
+      return head.indexOf(":") >= 0 ? (/^(https?|mailto|tel):/i.test(n) ? s : "#") : s;
+    }
     function render() {
       var picks = pick(); last = picks.map(function (p) { return p.t; });
       list.classList.add("fading");
       setTimeout(function () {
         list.innerHTML = picks.map(function (p) {
-          var t = p.d ? '<a href="https://doi.org/' + esc(p.d) + '" target="_blank" rel="noopener">' + rich(p.t) + "</a>" : rich(p.t);
-          return '<li class="pub"><span class="p-who"><a href="' + esc(p.u) + '">' + esc(p.n) + '</a><span class="p-group">｜' + esc(p.g) +
+          var t = p.d ? '<a href="' + esc(safeUrl("https://doi.org/" + p.d)) + '" target="_blank" rel="noopener noreferrer">' + rich(p.t) + "</a>" : rich(p.t);
+          return '<li class="pub"><span class="p-who"><a href="' + esc(safeUrl(p.u)) + '">' + esc(p.n) + '</a><span class="p-group">｜' + esc(p.g) +
             '</span></span><span class="p-title">' + t + '</span><span class="p-meta"><em>' + esc(p.j) + "</em> " + esc(p.y) + "</span></li>";
         }).join("");
         list.classList.remove("fading");
@@ -181,16 +187,27 @@
   var input = form.querySelector("input"), list = document.querySelector(".search-results"),
       count = document.querySelector(".search-count"), data = null;
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function safeUrl(u) {
+    var s = String(u == null ? "" : u).trim(), n = s.replace(/[\x00-\x20]+/g, "");
+    if (!s || n.indexOf("//") === 0) return "#";
+    var head = n.split(/[/?#]/)[0];
+    return head.indexOf(":") >= 0 ? (/^(https?|mailto|tel):/i.test(n) ? s : "#") : s;
+  }
   function terms(q) { return q.toLowerCase().split(/\s+/).filter(Boolean); }
   function snippet(x, ts) {
     var lx = x.toLowerCase(), i = lx.indexOf(ts[0]); if (i < 0) i = 0;
     var a = Math.max(0, i - 40), s = (a ? "…" : "") + x.slice(a, i + 80) + (i + 80 < x.length ? "…" : "");
-    var h = esc(s);
-    ts.forEach(function (t) {
-      var re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/&/g, "&amp;").replace(/</g, "&lt;"), "gi");
-      h = h.replace(re, function (m) { return "<mark>" + m + "</mark>"; });
-    });
-    return h;
+    var pat = ts.slice().sort(function (u, v) { return v.length - u.length; }).map(function (t) {
+      return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).filter(Boolean);
+    if (!pat.length) return esc(s);
+    var re = new RegExp(pat.join("|"), "gi"), out = "", last = 0, m;
+    while ((m = re.exec(s)) !== null) {
+      if (m.index > last) out += esc(s.slice(last, m.index));
+      out += "<mark>" + esc(m[0]) + "</mark>";
+      last = m.index + m[0].length;
+    }
+    return out + esc(s.slice(last));
   }
   function run(q) {
     var ts = terms(q); list.innerHTML = "";
@@ -210,7 +227,7 @@
     count.textContent = hits.length ? "找到 " + hits.length + " 筆結果" : "找不到符合「" + q + "」的內容，試試其他關鍵字。";
     list.innerHTML = hits.slice(0, 60).map(function (h) {
       var d = h[1];
-      return '<li><span class="sr-kind">' + esc(d.k) + '</span><a href="' + esc(d.u) + '">' + esc(d.t) + "</a><p>" + snippet(d.x, ts) + "</p></li>";
+      return '<li><span class="sr-kind">' + esc(d.k) + '</span><a href="' + esc(safeUrl(d.u)) + '">' + esc(d.t) + "</a><p>" + snippet(d.x, ts) + "</p></li>";
     }).join("");
   }
   var q = new URLSearchParams(location.search).get("q") || "";
