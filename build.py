@@ -38,6 +38,7 @@ PUBS = load("publications")["by_teacher"]
 PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
 INAT = load("inat") if (DATA / "inat.json").exists() else None
+ROADKILL = load("roadkill") if (DATA / "roadkill.json").exists() else None
 
 
 def npubs(slug):
@@ -1131,8 +1132,107 @@ def page_campus_nature():
 <section id="top"><h2>物種排行</h2><p>校園裡被記錄最多次的 {len(d["top"])} 個物種。</p>
 <div class="table-wrap"><table class="data-table inat-top"><thead><tr><th scope="col">名次</th><th scope="col">物種</th><th scope="col">紀錄數</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section id="join"><h2>一起記錄</h2><p>用 iNaturalist App 在東海校園拍照上傳，紀錄就會出現在這裡。照片版權屬拍攝者，依各圖標示的授權使用。</p>
-<p>{ext_link(INAT_PLACE_URL, "在 iNaturalist 看全部校園紀錄", "btn")}</p></section>
+<p>{ext_link(INAT_PLACE_URL, "在 iNaturalist 看全部校園紀錄", "btn")}</p>
+{f'<p>想知道校園道路上的路殺情形，可以看{ext_link("roadkill.html", "東海路殺觀察")}。</p>' if ROADKILL else ""}</section>
 <p class="note">資料更新：{e(fmt_date(d["updated"]))}。只收研究級與待鑑定紀錄，物種數以 iNaturalist 統計為準。</p>
+</div>"""
+
+
+# ---------------------------------------------------------------- 東海路殺觀察（台灣動物路死觀察網公開資料）
+import math
+
+RK_STYLE = {  # Okabe-Ito 色盲友善配色，另用形狀區分
+    "鳥類": ("#0072B2", "circle"), "爬行類": ("#D55E00", "triangle"),
+    "兩棲類": ("#009E73", "square"), "哺乳類": ("#CC79A7", "diamond"), "其他": ("#555555", "circle")}
+RK_ZOOM = 15
+
+
+def _merc(lat, lng, z=RK_ZOOM):
+    n = 256 * 2 ** z
+    x = (lng + 180) / 360 * n
+    y = (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * n
+    return x, y
+
+
+def _rk_shape(kind, x, y, s, color):
+    st = f'fill="{color}" stroke="#fff" stroke-width="2.5"'
+    if kind == "triangle":
+        return f'<polygon points="{x:.1f},{y - s * 1.2:.1f} {x - s * 1.1:.1f},{y + s * .8:.1f} {x + s * 1.1:.1f},{y + s * .8:.1f}" {st}/>'
+    if kind == "square":
+        return f'<rect x="{x - s * .85:.1f}" y="{y - s * .85:.1f}" width="{s * 1.7:.1f}" height="{s * 1.7:.1f}" {st}/>'
+    if kind == "diamond":
+        return f'<polygon points="{x:.1f},{y - s * 1.2:.1f} {x + s * 1.2:.1f},{y:.1f} {x:.1f},{y + s * 1.2:.1f} {x - s * 1.2:.1f},{y:.1f}" {st}/>'
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{s:.1f}" {st}/>'
+
+
+def rk_map(d):
+    s, w, n, east = d["area"]
+    x0, y0 = _merc(n, w)
+    x1, y1 = _merc(s, east)
+    W, H = x1 - x0, y1 - y0
+    tiles = ""
+    for tx in range(int(x0 // 256), int(x1 // 256) + 1):
+        for ty in range(int(y0 // 256), int(y1 // 256) + 1):
+            tiles += (f'<img src="https://tile.openstreetmap.org/{RK_ZOOM}/{tx}/{ty}.png" alt="" loading="lazy" '
+                      f'style="left:{(tx * 256 - x0) / W * 100:.3f}%;top:{(ty * 256 - y0) / H * 100:.3f}%;'
+                      f'width:{256 / W * 100:.3f}%;height:{256 / H * 100:.3f}%">')
+    P = lambda lat, lng: (lambda p: (p[0] - x0, p[1] - y0))(_merc(lat, lng))
+    campus = ""
+    for poly in d.get("campus_polygons", []):
+        for ring in poly:
+            pts = " ".join("%.1f,%.1f" % P(lat, lng) for lng, lat in ring)
+            campus += f'<polygon points="{pts}" fill="rgba(255,255,255,.18)" stroke="#1d2320" stroke-width="3" stroke-dasharray="10 6"/>'
+    hot = ""
+    for i, h in enumerate(d["hotspots"], 1):
+        x, y = P(h["lat"], h["lng"])
+        hot += (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="30" fill="none" stroke="#1d2320" stroke-width="3"/>'
+                f'<circle cx="{x + 26:.1f}" cy="{y - 26:.1f}" r="13" fill="#1d2320"/>'
+                f'<text x="{x + 26:.1f}" y="{y - 21:.1f}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">{i}</text>')
+    pts = "".join(_rk_shape(RK_STYLE.get(r["group"], RK_STYLE["其他"])[1], *P(r["lat"], r["lng"]), 8,
+                            RK_STYLE.get(r["group"], RK_STYLE["其他"])[0]) for r in d["records"])
+    svg = (f'<svg viewBox="0 0 {W:.1f} {H:.1f}" role="img" aria-label="東海校園與周邊道路的路殺紀錄地圖">'
+           f'{campus}{pts}{hot}</svg>')
+    groups = [g for g in RK_STYLE if any(r["group"] == g for r in d["records"])]
+    legend = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{_rk_shape(RK_STYLE[g][1], 12, 12, 7, RK_STYLE[g][0])}</svg>{e(g)}</li>' for g in groups)
+    legend += '<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" fill="none" stroke="#1d2320" stroke-width="2.5" stroke-dasharray="5 3"/></svg>東海校園</li>'
+    legend += '<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#1d2320" stroke-width="2.5"/></svg>熱點路段</li>'
+    return (f'<figure class="rk-map"><div class="rk-canvas" style="aspect-ratio:{W:.0f}/{H:.0f}">{tiles}{svg}</div>'
+            f'<figcaption><ul class="rk-legend">{legend}</ul><span class="rk-osm">底圖 © '
+            f'{ext_link("https://www.openstreetmap.org/copyright", "OpenStreetMap")} 貢獻者</span></figcaption></figure>')
+
+
+def rk_name(t):
+    sci_name = f"<i>{e(t['name'])}</i>" if t.get("rank") in INAT_ITALIC else e(t["name"])
+    return f'{e(t["zh"])} {sci_name}' if t.get("zh") else sci_name
+
+
+def page_roadkill():
+    d = ROADKILL
+    y0, y1 = d["years"]
+    stats = "".join(f'<li><strong>{v}</strong><span>{e(k)}</span></li>' for k, v in [
+        ("筆路殺紀錄", d["total"]), ("筆在校園內", d["in_campus"]), ("類動物", d["species"]), ("資料年份", f"{y0}–{y1}")])
+    top = [t for t in d["top"] if t["count"] >= 2]
+    rest = len(d["top"]) - len(top)
+    rows = "".join(f'<tr><td>{rk_name(t)}</td><td>{e(t["group"])}</td><td>{t["count"]}</td></tr>' for t in top)
+    hot = "".join(f'<li><strong>{i}．{"校園內" if h["campus"] else "校園外"}</strong>，{h["count"]} 筆'
+                  f'{("，靠近" + e(h["road"])) if h["road"] else ""}（{e("、".join(h["groups"]))}）</li>'
+                  for i, h in enumerate(d["hotspots"], 1))
+    recs = "".join(f'<tr><td>{e(fmt_date(r["date"]))}</td><td>{rk_name(r)}</td><td>{"校園內" if r["campus"] else "周邊"}</td>'
+                   f'<td>{ext_link(r["url"], "iNaturalist") if r.get("url") else "路死觀察網"}</td></tr>'
+                   for r in sorted(d["records"], key=lambda r: r["date"], reverse=True))
+    return page_head("東海路殺觀察", f"東海校園與周邊道路的野生動物路殺紀錄，主要資料是台灣動物路死觀察網 {y0}–{y1} 年的公開資料。") + f"""
+<div class="wrap content">
+<ul class="inat-stats">{stats}</ul>
+<section id="map"><h2>路殺地圖</h2><p>每個符號是一筆紀錄，形狀和顏色代表動物類群；粗圈是紀錄比較集中的熱點路段。</p>{rk_map(d)}</section>
+<section id="hotspots"><h2>熱點路段</h2><p>以約 150 公尺的格子統計，有 2 筆以上紀錄的地點。路名依 OpenStreetMap 查最近的道路。</p><ol class="rk-hot">{hot}</ol></section>
+<section id="species"><h2>常見的受害物種</h2><p>記錄 2 次以上的物種，另有 {rest} 類各記錄 1 次。</p>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">物種</th><th scope="col">類群</th><th scope="col">紀錄數</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section id="records"><details><summary>全部 {d["total"]} 筆紀錄</summary>
+<div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">日期</th><th scope="col">物種</th><th scope="col">位置</th><th scope="col">來源</th></tr></thead><tbody>{recs}</tbody></table></div></details></section>
+<section id="source"><h2>資料來源</h2>
+<p>台灣動物路死觀察網公開資料集（Lin T, The Taiwan Roadkill Observation Network Data Set，CC BY 4.0），目前公開到 {y1} 年，{ext_link(d["dataset_doi"], "資料集頁面")}。另收 {d["inat"]} 筆 iNaturalist 上註明遭車輛撞擊的紀錄。校園範圍依 iNaturalist 的東海大學地點邊界。</p>
+<p>開車、騎車經過校園道路時請放慢速度。看到路殺動物，可以拍照上傳到{ext_link("https://roadkill.tw/", "台灣動物路死觀察網")}。</p>
+<p>{ext_link("campus-nature.html", "看東海校園生物觀察")}</p></section>
 </div>"""
 
 
@@ -1155,6 +1255,8 @@ def all_pages():
     }
     if INAT:
         pages["campus-nature"] = ("東海校園生物觀察", page_campus_nature())
+    if ROADKILL:
+        pages["roadkill"] = ("東海路殺觀察", page_roadkill())
     for aid, a in ACAD.items():
         pages["academics-" + aid] = (a["title"], page_academic(a))
     for sid, a in SUB.items():

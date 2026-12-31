@@ -1,0 +1,977 @@
+{
+ "area": [
+  24.16,
+  120.58,
+  24.2,
+  120.62
+ ],
+ "campus_polygons": [
+  [
+   [
+    [
+     120.59478,
+     24.18282
+    ],
+    [
+     120.59353,
+     24.18254
+    ],
+    [
+     120.59293,
+     24.18195
+    ],
+    [
+     120.59302,
+     24.18144
+    ],
+    [
+     120.59302,
+     24.18062
+    ],
+    [
+     120.59383,
+     24.18004
+    ],
+    [
+     120.59452,
+     24.17941
+    ],
+    [
+     120.59516,
+     24.17831
+    ],
+    [
+     120.59619,
+     24.17792
+    ],
+    [
+     120.59718,
+     24.17718
+    ],
+    [
+     120.59774,
+     24.17671
+    ],
+    [
+     120.59855,
+     24.17616
+    ],
+    [
+     120.60014,
+     24.17667
+    ],
+    [
+     120.60126,
+     24.17636
+    ],
+    [
+     120.60177,
+     24.17624
+    ],
+    [
+     120.6022,
+     24.17632
+    ],
+    [
+     120.60332,
+     24.17581
+    ],
+    [
+     120.60439,
+     24.17522
+    ],
+    [
+     120.60486,
+     24.17479
+    ],
+    [
+     120.60546,
+     24.17444
+    ],
+    [
+     120.60697,
+     24.17412
+    ],
+    [
+     120.60851,
+     24.17436
+    ],
+    [
+     120.61015,
+     24.17484
+    ],
+    [
+     120.61127,
+     24.17374
+    ],
+    [
+     120.6128,
+     24.17279
+    ],
+    [
+     120.61456,
+     24.18356
+    ],
+    [
+     120.6134,
+     24.18442
+    ],
+    [
+     120.61156,
+     24.18497
+    ],
+    [
+     120.60851,
+     24.18462
+    ],
+    [
+     120.59855,
+     24.18238
+    ],
+    [
+     120.59611,
+     24.18246
+    ],
+    [
+     120.59478,
+     24.18282
+    ]
+   ]
+  ]
+ ],
+ "dataset_doi": "https://doi.org/10.15468/cidkqi",
+ "years": [
+  2013,
+  2017
+ ],
+ "total": 42,
+ "taiRON": 40,
+ "inat": 2,
+ "in_campus": 26,
+ "species": 29,
+ "records": [
+  {
+   "src": "TaiRON",
+   "id": "1864117330",
+   "date": "2013-11-20",
+   "year": 2013,
+   "lat": 24.16388,
+   "lng": 120.61833,
+   "name": "Turdus pallidus",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "白腹鶇",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864117492",
+   "date": "2013-12-10",
+   "year": 2013,
+   "lat": 24.1667,
+   "lng": 120.61334,
+   "name": "Streptopelia tranquebarica",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "紅鳩",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864117939",
+   "date": "2014-01-21",
+   "year": 2014,
+   "lat": 24.16886,
+   "lng": 120.60818,
+   "name": "Suncus murinus",
+   "rank": "species",
+   "group": "哺乳類",
+   "zh": "臭鼩",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864118715",
+   "date": "2014-04-19",
+   "year": 2014,
+   "lat": 24.18259,
+   "lng": 120.60255,
+   "name": "Polypedates megacephalus",
+   "rank": "species",
+   "group": "兩棲類",
+   "zh": "斑腿泛樹蛙",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864121341",
+   "date": "2014-06-30",
+   "year": 2014,
+   "lat": 24.18051,
+   "lng": 120.60155,
+   "name": "Duttaphrynus melanostictus",
+   "rank": "species",
+   "group": "兩棲類",
+   "zh": "黑眶蟾蜍",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864121651",
+   "date": "2014-07-03",
+   "year": 2014,
+   "lat": 24.18054,
+   "lng": 120.60155,
+   "name": "Diploderma swinhonis",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "斯文豪氏攀蜥",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864121977",
+   "date": "2014-07-14",
+   "year": 2014,
+   "lat": 24.18032,
+   "lng": 120.60155,
+   "name": "Diploderma swinhonis",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "斯文豪氏攀蜥",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864123921",
+   "date": "2014-09-22",
+   "year": 2014,
+   "lat": 24.17894,
+   "lng": 120.6001,
+   "name": "Duttaphrynus melanostictus",
+   "rank": "species",
+   "group": "兩棲類",
+   "zh": "黑眶蟾蜍",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864124876",
+   "date": "2014-10-18",
+   "year": 2014,
+   "lat": 24.1775,
+   "lng": 120.612,
+   "name": "Amphiesma stolatum",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "花浪蛇",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864125899",
+   "date": "2015-01-09",
+   "year": 2015,
+   "lat": 24.16672,
+   "lng": 120.61338,
+   "name": "Streptopelia tranquebarica",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "紅鳩",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864126582",
+   "date": "2015-03-22",
+   "year": 2015,
+   "lat": 24.18139,
+   "lng": 120.61105,
+   "name": "Passer montanus",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "麻雀",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864129630",
+   "date": "2015-07-02",
+   "year": 2015,
+   "lat": 24.18685,
+   "lng": 120.59951,
+   "name": "Paguma larvata",
+   "rank": "species",
+   "group": "哺乳類",
+   "zh": "白鼻心",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864131725",
+   "date": "2015-09-09",
+   "year": 2015,
+   "lat": 24.16297,
+   "lng": 120.60003,
+   "name": "Naja atra",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "舟山眼鏡蛇",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864132115",
+   "date": "2015-09-14",
+   "year": 2015,
+   "lat": 24.1632,
+   "lng": 120.59822,
+   "name": "Elaphe carinata",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "王錦蛇",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864133036",
+   "date": "2015-10-20",
+   "year": 2015,
+   "lat": 24.17902,
+   "lng": 120.61886,
+   "name": "Amphiesma stolatum",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "花浪蛇",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864133958",
+   "date": "2015-12-06",
+   "year": 2015,
+   "lat": 24.17856,
+   "lng": 120.61884,
+   "name": "Spilopelia chinensis",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "珠頸斑鳩",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864134742",
+   "date": "2016-02-03",
+   "year": 2016,
+   "lat": 24.1799,
+   "lng": 120.59616,
+   "name": "Apus nipalensis",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "小雨燕",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864135244",
+   "date": "2016-02-25",
+   "year": 2016,
+   "lat": 24.17827,
+   "lng": 120.59761,
+   "name": "Suncus murinus",
+   "rank": "species",
+   "group": "哺乳類",
+   "zh": "臭鼩",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864135050",
+   "date": "2016-03-19",
+   "year": 2016,
+   "lat": 24.18112,
+   "lng": 120.60983,
+   "name": "Mauremys sinensis",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "斑龜",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864135730",
+   "date": "2016-04-08",
+   "year": 2016,
+   "lat": 24.17855,
+   "lng": 120.60448,
+   "name": "Passer montanus",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "麻雀",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864137774",
+   "date": "2016-06-08",
+   "year": 2016,
+   "lat": 24.17775,
+   "lng": 120.59952,
+   "name": "Oligodon formosanus",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "赤背松柏根",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864138524",
+   "date": "2016-07-03",
+   "year": 2016,
+   "lat": 24.18177,
+   "lng": 120.61009,
+   "name": "Gorsachius melanolophus",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "黑冠麻鷺",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864139128",
+   "date": "2016-07-19",
+   "year": 2016,
+   "lat": 24.1808,
+   "lng": 120.60194,
+   "name": "Passer montanus",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "麻雀",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864139268",
+   "date": "2016-07-19",
+   "year": 2016,
+   "lat": 24.17786,
+   "lng": 120.60733,
+   "name": "Oligodon formosanus",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "赤背松柏根",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864140589",
+   "date": "2016-09-04",
+   "year": 2016,
+   "lat": 24.19794,
+   "lng": 120.59435,
+   "name": "Lanius cristatus",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "紅尾伯勞",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864142040",
+   "date": "2016-10-22",
+   "year": 2016,
+   "lat": 24.17915,
+   "lng": 120.59579,
+   "name": "Diploderma swinhonis",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "斯文豪氏攀蜥",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864144185",
+   "date": "2017-02-16",
+   "year": 2017,
+   "lat": 24.18379,
+   "lng": 120.61411,
+   "name": "Streptopelia tranquebarica",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "紅鳩",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864146389",
+   "date": "2017-05-09",
+   "year": 2017,
+   "lat": 24.17938,
+   "lng": 120.5955,
+   "name": "Duttaphrynus melanostictus",
+   "rank": "species",
+   "group": "兩棲類",
+   "zh": "黑眶蟾蜍",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864146549",
+   "date": "2017-05-11",
+   "year": 2017,
+   "lat": 24.17854,
+   "lng": 120.59681,
+   "name": "Ranidae",
+   "rank": "family",
+   "group": "兩棲類",
+   "zh": "赤蛙科",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864146561",
+   "date": "2017-05-11",
+   "year": 2017,
+   "lat": 24.17842,
+   "lng": 120.59715,
+   "name": "Polypedates megacephalus",
+   "rank": "species",
+   "group": "兩棲類",
+   "zh": "斑腿泛樹蛙",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864146672",
+   "date": "2017-05-11",
+   "year": 2017,
+   "lat": 24.17856,
+   "lng": 120.59684,
+   "name": "Gekkonidae",
+   "rank": "family",
+   "group": "爬行類",
+   "zh": "壁虎科",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864146704",
+   "date": "2017-05-11",
+   "year": 2017,
+   "lat": 24.17831,
+   "lng": 120.59746,
+   "name": "Anura",
+   "rank": "order",
+   "group": "兩棲類",
+   "zh": "無尾目",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864146727",
+   "date": "2017-05-15",
+   "year": 2017,
+   "lat": 24.1771,
+   "lng": 120.61729,
+   "name": "Hirundinidae",
+   "rank": "family",
+   "group": "鳥類",
+   "zh": "燕科",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864147527",
+   "date": "2017-05-24",
+   "year": 2017,
+   "lat": 24.17802,
+   "lng": 120.59856,
+   "name": "Aves",
+   "rank": "class",
+   "group": "鳥類",
+   "zh": "鳥類",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864147774",
+   "date": "2017-06-03",
+   "year": 2017,
+   "lat": 24.18093,
+   "lng": 120.60606,
+   "name": "Nycticorax nycticorax",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "夜鷺",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864149104",
+   "date": "2017-06-26",
+   "year": 2017,
+   "lat": 24.17806,
+   "lng": 120.59806,
+   "name": "Pycnonotus sinensis",
+   "rank": "species",
+   "group": "鳥類",
+   "zh": "白頭鵯",
+   "campus": true
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864150698",
+   "date": "2017-07-19",
+   "year": 2017,
+   "lat": 24.16364,
+   "lng": 120.58629,
+   "name": "Bungarus multicinctus",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "雨傘節",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864153876",
+   "date": "2017-09-12",
+   "year": 2017,
+   "lat": 24.19231,
+   "lng": 120.59991,
+   "name": "Ptyas mucosa",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "南蛇",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864157629",
+   "date": "2017-11-26",
+   "year": 2017,
+   "lat": 24.19866,
+   "lng": 120.58898,
+   "name": "Ptyas korros",
+   "rank": "species",
+   "group": "爬行類",
+   "zh": "細紋南蛇",
+   "campus": false
+  },
+  {
+   "src": "TaiRON",
+   "id": "1864157918",
+   "date": "2017-11-27",
+   "year": 2017,
+   "lat": 24.19895,
+   "lng": 120.59602,
+   "name": "Callosciurus erythraeus",
+   "rank": "species",
+   "group": "哺乳類",
+   "zh": "赤腹松鼠",
+   "campus": false
+  },
+  {
+   "src": "iNaturalist",
+   "id": 99104036,
+   "date": "2019-05-15",
+   "year": 2019,
+   "lat": 24.18165,
+   "lng": 120.59772,
+   "name": "Paguma larvata",
+   "rank": "species",
+   "group": "哺乳類",
+   "url": "https://www.inaturalist.org/observations/99104036",
+   "zh": "白鼻心",
+   "campus": true
+  },
+  {
+   "src": "iNaturalist",
+   "id": 380325530,
+   "date": "2026-07-10",
+   "year": 2026,
+   "lat": 24.18653,
+   "lng": 120.59544,
+   "name": "Columba livia",
+   "rank": "species",
+   "group": "鳥類",
+   "url": "https://www.inaturalist.org/observations/380325530",
+   "zh": "野鴿",
+   "campus": false
+  }
+ ],
+ "top": [
+  {
+   "name": "Diploderma swinhonis",
+   "zh": "斯文豪氏攀蜥",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 3
+  },
+  {
+   "name": "Duttaphrynus melanostictus",
+   "zh": "黑眶蟾蜍",
+   "rank": "species",
+   "group": "兩棲類",
+   "count": 3
+  },
+  {
+   "name": "Passer montanus",
+   "zh": "麻雀",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 3
+  },
+  {
+   "name": "Streptopelia tranquebarica",
+   "zh": "紅鳩",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 3
+  },
+  {
+   "name": "Amphiesma stolatum",
+   "zh": "花浪蛇",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 2
+  },
+  {
+   "name": "Oligodon formosanus",
+   "zh": "赤背松柏根",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 2
+  },
+  {
+   "name": "Paguma larvata",
+   "zh": "白鼻心",
+   "rank": "species",
+   "group": "哺乳類",
+   "count": 2
+  },
+  {
+   "name": "Polypedates megacephalus",
+   "zh": "斑腿泛樹蛙",
+   "rank": "species",
+   "group": "兩棲類",
+   "count": 2
+  },
+  {
+   "name": "Suncus murinus",
+   "zh": "臭鼩",
+   "rank": "species",
+   "group": "哺乳類",
+   "count": 2
+  },
+  {
+   "name": "Anura",
+   "zh": "無尾目",
+   "rank": "order",
+   "group": "兩棲類",
+   "count": 1
+  },
+  {
+   "name": "Apus nipalensis",
+   "zh": "小雨燕",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Aves",
+   "zh": "鳥類",
+   "rank": "class",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Bungarus multicinctus",
+   "zh": "雨傘節",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Callosciurus erythraeus",
+   "zh": "赤腹松鼠",
+   "rank": "species",
+   "group": "哺乳類",
+   "count": 1
+  },
+  {
+   "name": "Columba livia",
+   "zh": "野鴿",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Elaphe carinata",
+   "zh": "王錦蛇",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Gekkonidae",
+   "zh": "壁虎科",
+   "rank": "family",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Gorsachius melanolophus",
+   "zh": "黑冠麻鷺",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Hirundinidae",
+   "zh": "燕科",
+   "rank": "family",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Lanius cristatus",
+   "zh": "紅尾伯勞",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Mauremys sinensis",
+   "zh": "斑龜",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Naja atra",
+   "zh": "舟山眼鏡蛇",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Nycticorax nycticorax",
+   "zh": "夜鷺",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Ptyas korros",
+   "zh": "細紋南蛇",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Ptyas mucosa",
+   "zh": "南蛇",
+   "rank": "species",
+   "group": "爬行類",
+   "count": 1
+  },
+  {
+   "name": "Pycnonotus sinensis",
+   "zh": "白頭鵯",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Ranidae",
+   "zh": "赤蛙科",
+   "rank": "family",
+   "group": "兩棲類",
+   "count": 1
+  },
+  {
+   "name": "Spilopelia chinensis",
+   "zh": "珠頸斑鳩",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  },
+  {
+   "name": "Turdus pallidus",
+   "zh": "白腹鶇",
+   "rank": "species",
+   "group": "鳥類",
+   "count": 1
+  }
+ ],
+ "hotspots": [
+  {
+   "lat": 24.18054,
+   "lng": 120.60165,
+   "count": 4,
+   "road": "約農路",
+   "groups": [
+    "兩棲類",
+    "爬行類",
+    "鳥類"
+   ],
+   "campus": true
+  },
+  {
+   "lat": 24.17904,
+   "lng": 120.5964,
+   "count": 4,
+   "road": "科技路",
+   "groups": [
+    "兩棲類",
+    "爬行類",
+    "鳥類"
+   ],
+   "campus": true
+  },
+  {
+   "lat": 24.17826,
+   "lng": 120.59757,
+   "count": 4,
+   "road": "科技路",
+   "groups": [
+    "兩棲類",
+    "哺乳類",
+    "鳥類"
+   ],
+   "campus": true
+  },
+  {
+   "lat": 24.16671,
+   "lng": 120.61336,
+   "count": 2,
+   "road": "協和南巷",
+   "groups": [
+    "鳥類"
+   ],
+   "campus": false
+  },
+  {
+   "lat": 24.17879,
+   "lng": 120.61885,
+   "count": 2,
+   "road": "中工三路",
+   "groups": [
+    "爬行類",
+    "鳥類"
+   ],
+   "campus": false
+  },
+  {
+   "lat": 24.17788,
+   "lng": 120.59904,
+   "count": 2,
+   "road": "科技路",
+   "groups": [
+    "爬行類",
+    "鳥類"
+   ],
+   "campus": true
+  }
+ ]
+}

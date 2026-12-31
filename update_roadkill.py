@@ -56,7 +56,8 @@ def in_campus(lng, lat, polys):
     return any(in_ring(lng, lat, p[0]) and not any(in_ring(lng, lat, h) for h in p[1:]) for p in polys)
 
 
-ZH = {}
+# iNaturalist 的中文名與台灣常用名不同，或查不到時補上
+ZH = {"Paguma larvata": "白鼻心", "Apus nipalensis": "小雨燕"}
 
 
 def zh_name(name, rank):
