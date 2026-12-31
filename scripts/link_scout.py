@@ -1,6 +1,7 @@
-"""一次性：找失效連結的官方新網址（只讀）。"""
+"""一次性：找失效連結的官方新網址（只讀）。第二輪：列出各站全部連結。"""
 import json, re, ssl, urllib.request, urllib.parse, html
-H = {"User-Agent": "Mozilla/5.0 (link scout)"}
+H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
+     "Accept": "text/html,application/xhtml+xml", "Accept-Language": "zh-TW,zh;q=0.9"}
 ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
 def get(u):
     try:
@@ -10,31 +11,20 @@ def get(u):
         return e.code, u, ""
     except Exception as e:
         return 0, u, type(e).__name__
-SCOUT = {
- "https://oir.thu.edu.tw/": r"僑生|陸生|外國|境外|Overseas|Mainland|International|Degree",
- "https://www.thu.edu.tw/": r"交通|地圖|Map|新生|獎學金",
- "https://registcourse.thu.edu.tw/": r"輔系|雙主修|學程|跨校",
- "https://agr.thu.edu.tw/": r"生物技術|學程",
- "https://aca.thu.edu.tw/": r"實習|職涯|isac",
- "https://isac.thu.edu.tw/": r"實習|職涯",
- "https://career.thu.edu.tw/": r"實習|職涯",
- "https://stulife.thu.edu.tw/": r"獎學金|新生",
- "https://admission.thu.edu.tw/": r"獎學金|新生|僑生|陸生",
-}
-CHECK = ["https://tai2.ntu.edu.tw/", "https://about.ebsco.com/products/research-databases/biosis-previews",
- "https://mycology.sinica.edu.tw/TaiwanMycoSoc/", "https://www.thu.edu.tw/web/guide/", "https://oir.thu.edu.tw/"]
-out = {"scout": {}, "check": {}}
-for u, pat in SCOUT.items():
+def links(fin, body):
+    out = []
+    for m in re.finditer(r'<a\b([^>]*)>(.*?)</a>', body, re.S | re.I):
+        h = re.search(r'href=["\']([^"\']+)["\']', m.group(1))
+        if not h: continue
+        t = html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))
+        ti = re.search(r'title=["\']([^"\']+)["\']', m.group(1))
+        t = re.sub(r"\s+", " ", (t + " " + (ti.group(1) if ti else ""))).strip()
+        out.append([t[:60], urllib.parse.urljoin(fin, html.unescape(h.group(1)))])
+    return out
+SITES = ["https://www.thu.edu.tw/", "https://www.thu.edu.tw/web/", "https://registcourse.thu.edu.tw/", "https://agr.thu.edu.tw/",
+         "https://aca.thu.edu.tw/", "https://stulife.thu.edu.tw/", "https://aca.thu.edu.tw/web/isac/"]
+out = {}
+for u in SITES:
     st, fin, body = get(u)
-    hits = []
-    for m in re.finditer(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', body, re.S | re.I):
-        t = html.unescape(re.sub(r"<[^>]+>", " ", m.group(2))).strip()
-        t = re.sub(r"\s+", " ", t)
-        if re.search(pat, t + " " + m.group(1)):
-            hits.append([t[:60], urllib.parse.urljoin(fin, html.unescape(m.group(1)))])
-    out["scout"][u] = {"status": st, "final": fin, "hits": hits[:60], "len": len(body)}
-for u in CHECK:
-    st, fin, body = get(u)
-    t = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
-    out["check"][u] = [st, fin, (t.group(1).strip()[:80] if t else "")]
+    out[u] = {"status": st, "final": fin, "len": len(body), "links": links(fin, body)[:400]}
 print("JSONOUT" + json.dumps(out, ensure_ascii=False))
