@@ -1396,10 +1396,6 @@
               "url": "admissions-scholarships.html"
             },
             {
-              "label": "東海大學新生獎學金",
-              "url": "http://cdn.thu.edu.tw/web/freshmen/detail.php?scid=60&sid=92"
-            },
-            {
               "label": "姊妹校交換學習補助",
               "url": "http://ic.thu.edu.tw/web/abroad/page.php?scid=24&sid=35"
             }
@@ -1953,11 +1949,11 @@
             },
             {
               "label": "Overseas Chinese students",
-              "url": "http://oiep.thu.edu.tw/OCS/main.php"
+              "url": "https://oir.thu.edu.tw/front/600_admission/600_2_admission/pages.php?ID=dGh1X29zYSY2MDBfMl9hZG1pc3Npb24="
             },
             {
               "label": "Mainland Chinese students",
-              "url": "http://oiep.thu.edu.tw/page3/super_pages.php?ID=page301"
+              "url": "https://oir.thu.edu.tw/front/600_admission/admission_03/pages.php?ID=dGh1X29zYSZhZG1pc3Npb25fMDM="
             }
           ],
           "table": {
@@ -2466,7 +2462,7 @@
           "items": [
             [
               "實習與學生成就中心｜實習辦法與流程",
-              "https://aca.thu.edu.tw/web/isac/page.php?scid=112&sid=109"
+              "https://isac-net.thu.edu.tw/web/page/page.php?lang=zh_tw&scid=117&sid=109"
             ],
             [
               "東海實習資源整合平台",

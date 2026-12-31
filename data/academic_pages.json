@@ -242,7 +242,7 @@
       "links": [
         {
           "label": "東海大學輔系、雙主修、學分學程資訊",
-          "url": "http://cross.mythu.org/law#"
+          "url": "https://cross.service.thu.edu.tw/"
         }
       ]
     },
@@ -415,10 +415,6 @@
         {
           "label": "國際處雙聯學位專頁",
           "url": "https://oir.thu.edu.tw/front/303_dual_Joint_/303_1_OutDual/pages.php?ID=dGh1X29zYSYzMDNfMV9PdXREdWFs"
-        },
-        {
-          "label": "UNSW 雙聯學位資訊（Google Drive）",
-          "url": "https://drive.google.com/file/d/1X7rb5mL-mYMC81ZFqEzn5phpf65NQL4d/view?usp=sharing"
         },
         {
           "label": "ESC Rennes 系所介紹（Google Drive）",
@@ -1049,16 +1045,11 @@
       "blocks": [
         {
           "paragraphs": [
-            "學程的修讀資格、課程與學分規定，請見學程網頁或洽開設單位。"
+            "學程的修讀資格、課程與學分規定，請洽開設單位。"
           ]
         }
       ],
-      "links": [
-        {
-          "label": "生物技術學程網頁",
-          "url": "http://agr.thu.edu.tw/bio01.htm"
-        }
-      ],
+      "links": [],
       "_核對": "舊站此項連到農學院網頁，目前無法讀取；請提供學程的開設單位與修業規定，以便整合成完整內容。"
     },
     {
@@ -1114,7 +1105,7 @@
             ],
             [
               "BIOSIS Previews 生命科學資料庫",
-              "https://www.ebsco.com/e/zh-tw/products-and-services/research-databases/biosis-previews"
+              "https://about.ebsco.com/products/research-databases/biosis-previews"
             ],
             [
               "臺灣博碩士論文知識加值系統",
@@ -1168,15 +1159,7 @@
             ],
             [
               "台灣植物資訊整合查詢系統",
-              "http://tai2.ntu.edu.tw/index.php"
-            ],
-            [
-              "台灣常見蜘蛛圖鑑",
-              "http://subject.forest.gov.tw/species/twspider/index.htm"
-            ],
-            [
-              "台灣苔類、蘚類、海藻彩色植物圖鑑",
-              "http://subject.forest.gov.tw/species/mosses/index.htm"
+              "https://tai2.ntu.edu.tw/"
             ],
             [
               "青蛙小站",
@@ -1192,16 +1175,12 @@
           "h": "學會與保育團體",
           "items": [
             [
-              "台灣哺乳動物學會",
-              "http://www.mammal.url.tw/"
-            ],
-            [
               "台灣昆蟲學會",
               "http://140.112.100.36/tes/index.php?lang=chinese"
             ],
             [
               "中華民國真菌學會",
-              "http://web2.nmns.edu.tw/TFungi/chinese/"
+              "https://mycology.sinica.edu.tw/TaiwanMycoSoc/"
             ],
             [
               "台灣濕地保護聯盟",

@@ -172,10 +172,6 @@
       ],
       "links": [
         {
-          "label": "東海大學交通與地圖",
-          "url": "http://www.thu.edu.tw/web/guide/detail.php?scid=22&sid=34"
-        },
-        {
           "label": "停車費查詢與繳費",
           "url": "https://ithu.tw/23598900"
         }
@@ -246,10 +242,6 @@
         }
       ],
       "links": [
-        {
-          "label": "台積電生物多樣性獎學金網站",
-          "url": "https://ecoplusbiodiversityaward.com"
-        },
         {
           "label": "說明會報名表",
           "url": "https://forms.gle/Lf8wWMqhE3grwDS69"
@@ -1054,7 +1046,7 @@
         },
         {
           "label": "研究亮點：替澎湖的石斑與鸚哥魚找到育嬰房",
-          "url": "index.html#hl-wen"
+          "url": "research.html#hl-wen"
         }
       ]
     },
