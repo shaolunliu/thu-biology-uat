@@ -1166,7 +1166,8 @@ def _rk_shape(kind, x, y, s, color):
 
 
 def rk_map(d):
-    s, w, n, east = d["area"]
+    pad = 0.002  # 邊緣留白，熱點圈與編號才不會被切掉
+    s, w, n, east = d["area"][0] - pad, d["area"][1] - pad, d["area"][2] + pad, d["area"][3] + pad
     x0, y0 = _merc(n, w)
     x1, y1 = _merc(s, east)
     W, H = x1 - x0, y1 - y0
