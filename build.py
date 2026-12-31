@@ -899,6 +899,18 @@ def yt_fig(v):
             f'<figcaption>{e(v["title"])}</figcaption></figure>')
 
 
+def profile_hero(item):
+    """人物特寫：專題開頭放老師照片、職稱與專長。"""
+    pf = item.get("profile")
+    if not pf:
+        return ""
+    tags = "".join(f"<li>{rich(t)}</li>" for t in pf.get("tags", []))
+    lead = f'<p class="ph-lead">{rich(item["summary"])}</p>' if item.get("summary") else ""
+    return (f'<div class="profile-hero"><img src="{e(pf["photo"])}" alt="{e(pf["name"])}老師" width="375" height="500">'
+            f'<div><p class="ph-kicker">人物特寫</p><p class="ph-name">{e(pf["name"])}<span>{e(pf["role"])}</span></p>{lead}'
+            + (f'<ul class="tags">{tags}</ul>' if tags else "") + "</div></div>")
+
+
 def page_news_detail(item):
     paras = ""
     for x in item["body"]:  # 字串為段落；dict 為專題小節（h 標題、p 段落、figs 照片）或 YouTube 影片（youtube、title）
@@ -907,6 +919,9 @@ def page_news_detail(item):
             continue
         if x.get("youtube"):
             paras += f'<div class="story-video">{yt_fig(x)}</div>'
+            continue
+        if x.get("pull"):  # 人物特寫的重點句（不是引言，不標說話者）
+            paras += f'<p class="story-pull">{rich(x["pull"])}</p>'
             continue
         figs = "".join(
             (f'<figure><video src="{e(f["video"])}" poster="{e(f["src"])}" controls muted playsinline preload="none" aria-label="{e(f["caption"])}"></video>'
@@ -917,7 +932,7 @@ def page_news_detail(item):
         paras += (f'<section class="story-sec"><h2>{rich(x["h"])}</h2>' + "".join(f"<p>{rich(t)}</p>" for t in x.get("p", []))
                   + (f'<div class="lab-photos story-figs">{figs}</div>' if figs else "") + "</section>")
     return page_head(item["title"], CATS[item["category"]]["name"]) + f"""
-<div class="wrap content narrow"><ul class="news-list">{news_row(item)}</ul>{paras}{doc_extras(item)}
+<div class="wrap content narrow"><ul class="news-list">{news_row(item)}</ul>{profile_hero(item)}{paras}{doc_extras(item)}
 <p><a href="{href('news', item['category'])}">← 回到{e(CATS[item['category']]['name'])}</a></p></div>"""
 
 
