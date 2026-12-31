@@ -2,7 +2,9 @@
 (function () {
   var T = window.SITE_THEMES; if (!T) return;
   var now = new Date(), q = "";
-  try { q = new URLSearchParams(location.search).get("theme") || ""; } catch (e) {}
+  var sq = "";
+  try { var U = new URLSearchParams(location.search); q = U.get("theme") || ""; sq = U.get("season") || ""; } catch (e) {}
+  if (!q && sq && T.palettes[sq]) q = sq;
   function parts(cal) {
     var opt = { timeZone: "Asia/Taipei", month: "numeric", day: "numeric", year: "numeric" };
     var fmt = new Intl.DateTimeFormat(cal === "lunar" ? "en-u-ca-chinese" : "en-US", opt), o = {};
@@ -74,7 +76,94 @@
     label(); document.body.appendChild(btn);
     if (!off) EVTS.forEach(function (t) { document.addEventListener(t, go, true); });
   }
+
+  /* 首頁季節飄落：冬（12–2 月）雪花、春（3–5 月）櫻花、夏（6–8 月）鳳凰花瓣、秋（9–11 月）落葉。
+     網址加 ?season=winter|spring|summer|autumn 可預覽，?season=off 關閉。訪客按左下角按鈕可關閉，記在 localStorage。 */
+  var FX = { winter: { icon: "❄", label: "飄雪" }, spring: { icon: "🌸", label: "櫻花" }, autumn: { icon: "🍂", label: "落葉" }, summer: { icon: "🌺", label: "鳳凰花" } };
+  function seasonFx() {
+    if (document.body.getAttribute("data-page") !== "index") return;
+    try { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) {}
+    var kind = sq || ({ 12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring", 6: "summer", 7: "summer", 8: "summer", 9: "autumn", 10: "autumn", 11: "autumn" })[solar.m];
+    var cfg = FX[kind]; if (!cfg) return;
+    var KEY = "season-fx-off", off = false;
+    try { off = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (sq) off = false;
+    var cv = document.createElement("canvas"); cv.className = "season-fx"; cv.setAttribute("aria-hidden", "true");
+    var ctx = cv.getContext("2d"); if (!ctx) return;
+    var W = 0, H = 0, dpr = 1, ps = [], raf = 0, last = 0;
+    var LEAF = ["#D55E00", "#E69F00", "#B5651D", "#A63D1A"], FLAME = ["#D9381E", "#E5502A", "#C62A12", "#EE6A2C"];
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function make(top) {
+      var r = kind === "winter" ? rnd(4, 8) : rnd(6, 10);
+      return { x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(0, H), r: r, vy: kind === "winter" ? rnd(18, 38) : rnd(26, 48),
+        sw: rnd(10, 30), ph: rnd(0, 6.28), fq: rnd(.4, 1), a: rnd(0, 6.28), va: rnd(-1.2, 1.2), c: (kind === "summer" ? FLAME : LEAF)[(Math.random() * 4) | 0] };
+    }
+    function init() { ps = []; var n = W < 700 ? 12 : 22; for (var i = 0; i < n; i++) ps.push(make(false)); }
+    function flake(p) {
+      ctx.strokeStyle = "rgba(90,135,180,.75)"; ctx.lineWidth = 1.3; ctx.lineCap = "round"; ctx.beginPath();
+      for (var k = 0; k < 6; k++) {
+        var t = p.a + k * Math.PI / 3, cx = Math.cos(t), sy = Math.sin(t);
+        ctx.moveTo(0, 0); ctx.lineTo(cx * p.r, sy * p.r);
+        var bx = cx * p.r * .55, by = sy * p.r * .55, t1 = t + .6, t2 = t - .6, b = p.r * .3;
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(t1) * b, by + Math.sin(t1) * b);
+        ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(t2) * b, by + Math.sin(t2) * b);
+      }
+      ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.arc(0, 0, p.r * .22, 0, 6.28); ctx.fill();
+    }
+    function petal(p) {
+      var r = p.r; ctx.rotate(p.a); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.ph)));
+      ctx.beginPath(); ctx.moveTo(0, r); ctx.bezierCurveTo(r * .9, r * .5, r * .8, -r * .7, r * .2, -r);
+      ctx.lineTo(0, -r * .7); ctx.lineTo(-r * .2, -r); ctx.bezierCurveTo(-r * .8, -r * .7, -r * .9, r * .5, 0, r); ctx.closePath();
+      ctx.fillStyle = "rgba(246,183,201,.88)"; ctx.fill(); ctx.strokeStyle = "rgba(205,110,140,.75)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+    function leaf(p) {
+      var r = p.r * 1.1; ctx.rotate(p.a); ctx.scale(.6 + .4 * Math.abs(Math.cos(p.ph)), 1);
+      ctx.beginPath(); ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * .75, -r * .1, 0, r); ctx.quadraticCurveTo(-r * .75, -r * .1, 0, -r); ctx.closePath();
+      ctx.globalAlpha = .85; ctx.fillStyle = p.c; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(70,35,10,.6)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, r * 1.25); ctx.stroke();
+    }
+    function flame(p) {
+      var r = p.r * 1.05; ctx.rotate(p.a); ctx.scale(.55 + .45 * Math.abs(Math.sin(p.ph)), 1);
+      ctx.beginPath(); ctx.moveTo(0, r); ctx.bezierCurveTo(r * .25, r * .3, r * 1, -r * .2, r * .7, -r * .75);
+      ctx.bezierCurveTo(r * .45, -r * 1.1, -r * .45, -r * 1.1, -r * .7, -r * .75); ctx.bezierCurveTo(-r * 1, -r * .2, -r * .25, r * .3, 0, r); ctx.closePath();
+      ctx.globalAlpha = .88; ctx.fillStyle = p.c; ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = "rgba(120,20,5,.6)"; ctx.lineWidth = 1; ctx.stroke();
+    }
+    var draw = kind === "winter" ? flake : kind === "spring" ? petal : kind === "summer" ? flame : leaf;
+    function frame(ts) {
+      var dt = last ? Math.min((ts - last) / 1000, .05) : .016; last = ts;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < ps.length; i++) {
+        var p = ps[i]; p.ph += p.fq * dt; p.y += p.vy * dt; p.a += p.va * dt;
+        var x = p.x + Math.sin(p.ph) * p.sw;
+        if (p.y > H + 20) { ps[i] = make(true); ps[i].y = -20; continue; }
+        ctx.save(); ctx.translate(x, p.y); draw(p); ctx.restore();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (raf || off || document.hidden) return; last = 0; cv.style.display = ""; raf = requestAnimationFrame(frame); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "season-fx-toggle";
+    function label() { btn.textContent = cfg.icon + (off ? " 開啟" : " 關閉") + cfg.label; btn.setAttribute("aria-pressed", off ? "false" : "true"); }
+    btn.addEventListener("click", function () {
+      off = !off; try { if (off) localStorage.setItem(KEY, "1"); else localStorage.removeItem(KEY); } catch (e) {}
+      if (off) { stop(); ctx.clearRect(0, 0, W, H); cv.style.display = "none"; } else start();
+      label();
+    });
+    size(); init(); label();
+    document.body.appendChild(cv); document.body.appendChild(btn);
+    if (off) cv.style.display = "none";
+    var rt = 0;
+    window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { var w = W; size(); if (Math.abs(W - w) > 80) init(); }, 150); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else start(); });
+    start();
+  }
   document.addEventListener("DOMContentLoaded", function () {
+    seasonFx();
     var M = T.music, mq = false;
     try { mq = new URLSearchParams(location.search).get("music") === "1"; } catch (e) {}
     if (M && (mq || (ymd >= M.start && ymd <= M.end))) music(M);
