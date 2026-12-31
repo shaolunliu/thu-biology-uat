@@ -23,6 +23,13 @@
       em.textContent = "目前沒有進行中的消息，已截止的消息請見過往消息。"; ul.appendChild(em);
     }
   });
+  // 過往消息只保留截止後兩個月內的（data-keep 個月）；更早的從列表拿掉，內容頁仍在
+  if (pastUl) {
+    var cut = new Date(today); cut.setDate(1); cut.setMonth(cut.getMonth() - (+pastUl.dataset.keep || 2));
+    cut.setDate(Math.min(today.getDate(), new Date(cut.getFullYear(), cut.getMonth() + 1, 0).getDate()));
+    Array.prototype.slice.call(pastUl.children).forEach(function (li) { if (li.dataset.dl && parse(li.dataset.dl) < cut) li.remove(); });
+    if (!pastUl.children.length) document.querySelectorAll("#past, .toc-past").forEach(function (x) { x.hidden = true; });
+  }
   document.querySelectorAll(".nc-list[data-show]").forEach(function (ul) {
     var n = +ul.dataset.show, k = 0;
     Array.prototype.slice.call(ul.children).forEach(function (li) {

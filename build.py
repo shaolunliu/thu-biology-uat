@@ -8,6 +8,7 @@
 用法：python3 build.py
 只用 Python 標準函式庫，不需安裝任何套件。
 """
+import calendar
 import json
 import re
 import os
@@ -289,8 +290,21 @@ def is_past(item):
     return bool(item.get("deadline")) and item["deadline"] < TODAY_TW
 
 
+PAST_MONTHS = 2  # 過往消息只列截止後兩個月內的；更早的從列表拿掉，內容頁仍保留
+
+
+def months_ago(iso, n):
+    y, m, d = map(int, iso.split("-"))
+    m -= n
+    while m < 1:
+        m += 12
+        y -= 1
+    return f"{y:04d}-{m:02d}-{min(d, calendar.monthrange(y, m)[1]):02d}"
+
+
 def past_items():
-    return sorted((i for i in NEWS["items"] if is_past(i)), key=lambda i: i["deadline"], reverse=True)
+    cut = months_ago(TODAY_TW, PAST_MONTHS)
+    return sorted((i for i in NEWS["items"] if is_past(i) and i["deadline"] >= cut), key=lambda i: i["deadline"], reverse=True)
 
 
 def items_of(cat):
@@ -742,8 +756,8 @@ def page_news():
         f'{"".join(news_row(i) for i in items_of(c["id"])) or empty}</ul></section>'
         for c in NEWS["categories"])
     past = past_items()
-    secs += (f'<section id="past"{"" if past else " hidden"}><h2>過往消息</h2><p class="news-note">截止日已過的消息會自動移到這裡，內容頁面都保留。</p>'
-             f'<ul class="news-list past-list">{"".join(news_row(i, show_cat=True) for i in past)}</ul></section>')
+    secs += (f'<section id="past"{"" if past else " hidden"}><h2>過往消息</h2><p class="news-note">截止日已過的消息會移到這裡保留兩個月，之後從列表拿掉，內容頁面仍保留。</p>'
+             f'<ul class="news-list past-list" data-keep="{PAST_MONTHS}">{"".join(news_row(i, show_cat=True) for i in past)}</ul></section>')
     toc = "".join(f'<li><a href="{href("news", c["id"])}">{e(c["name"])}</a></li>' for c in NEWS["categories"])
     toc += f'<li class="toc-past"{"" if past else " hidden"}><a href="{href("news", "past")}">過往消息</a></li>'
     return page_head("最新消息", "公告、課務實習、專題演講與專題報導。") + f"""
