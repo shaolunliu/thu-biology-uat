@@ -98,13 +98,13 @@
     }
     function rnd(a, b) { return a + Math.random() * (b - a); }
     function make(top) {
-      var r = kind === "winter" ? rnd(4, 8) : rnd(6, 10);
+      var r = kind === "winter" ? rnd(5, 10) : rnd(6, 10);
       return { x: rnd(0, W), y: top ? rnd(-H, 0) : rnd(0, H), r: r, vy: kind === "winter" ? rnd(18, 38) : rnd(26, 48),
         sw: rnd(10, 30), ph: rnd(0, 6.28), fq: rnd(.4, 1), a: rnd(0, 6.28), va: rnd(-1.2, 1.2), c: (kind === "summer" ? FLAME : LEAF)[(Math.random() * 4) | 0] };
     }
     function init() { ps = []; var n = W < 700 ? 12 : 22; for (var i = 0; i < n; i++) ps.push(make(false)); }
     function flake(p) {
-      ctx.strokeStyle = "rgba(90,135,180,.75)"; ctx.lineWidth = 1.3; ctx.lineCap = "round"; ctx.beginPath();
+      ctx.lineCap = "round"; ctx.beginPath();
       for (var k = 0; k < 6; k++) {
         var t = p.a + k * Math.PI / 3, cx = Math.cos(t), sy = Math.sin(t);
         ctx.moveTo(0, 0); ctx.lineTo(cx * p.r, sy * p.r);
@@ -112,7 +112,8 @@
         ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(t1) * b, by + Math.sin(t1) * b);
         ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(t2) * b, by + Math.sin(t2) * b);
       }
-      ctx.stroke(); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.arc(0, 0, p.r * .22, 0, 6.28); ctx.fill();
+      ctx.strokeStyle = "rgba(60,100,140,.55)"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 1.4; ctx.stroke();
     }
     function petal(p) {
       var r = p.r; ctx.rotate(p.a); ctx.scale(1, .55 + .45 * Math.abs(Math.sin(p.ph)));
