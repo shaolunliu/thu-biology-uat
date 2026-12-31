@@ -274,7 +274,7 @@ def news_row(item, show_cat=False):
     speaker = f'<span class="speaker">{e(item["speaker"])}</span>' if item.get("speaker") else ""
     src = img_src("news-" + item["id"], item.get("image_source"))
     if src:
-        thumb = f'<img class="n-thumb" src="{e(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
+        thumb = f'<img class="n-thumb" src="{e(src)}" alt="{e(item.get("image_alt", ""))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
         return (f'<li class="news-row has-thumb"{dl}>{thumb}<div><div class="meta">{"".join(meta)}</div>'
                 f'<div class="news-title">{speaker}{item_link(item)}</div></div></li>')
     return f'<li class="news-row"{dl}><div class="meta">{"".join(meta)}</div><div class="news-title">{speaker}{item_link(item)}</div></li>'
@@ -599,7 +599,7 @@ def page_index():
             return ""
         c = CATS[cat]["name"]
         src = img_src("news-" + its[0]["id"], its[0].get("image_source"))
-        top = (f'<img class="nc-img" src="{e(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if src and n == 1 else "")
+        top = (f'<img class="nc-img" src="{e(src)}" alt="{e(its[0].get("image_alt", ""))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if src and n == 1 else "")
         rows = ""
         for it in its:
             when = it.get("event_date") or it.get("date")
