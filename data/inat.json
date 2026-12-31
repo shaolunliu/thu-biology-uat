@@ -1,0 +1,929 @@
+{
+ "place_id": 128110,
+ "updated": "2026-12-31",
+ "week_from": "2026-12-25",
+ "total": 16996,
+ "species": 997,
+ "week_total": 447,
+ "week_species": 127,
+ "recent": [
+  {
+   "id": 422771110,
+   "url": "https://www.inaturalist.org/observations/422771110",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Triadica sebifera",
+    "rank": "species",
+    "zh": "烏桕",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783867/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422770976,
+   "url": "https://www.inaturalist.org/observations/422770976",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Mikania micrantha",
+    "rank": "species",
+    "zh": "小花蔓澤蘭",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783449/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759788,
+   "url": "https://www.inaturalist.org/observations/422759788",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Stapelia gigantea",
+    "rank": "species",
+    "zh": "大花犀角",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779760300/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759432,
+   "url": "https://www.inaturalist.org/observations/422759432",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Macaranga tanarius",
+    "rank": "species",
+    "zh": "血桐",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779759307/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422759271,
+   "url": "https://www.inaturalist.org/observations/422759271",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Fabaceae",
+    "rank": "family",
+    "zh": "豆科",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758870/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759143,
+   "url": "https://www.inaturalist.org/observations/422759143",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Fabaceae",
+    "rank": "family",
+    "zh": "豆科",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758458/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758842,
+   "url": "https://www.inaturalist.org/observations/422758842",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757935/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758667,
+   "url": "https://www.inaturalist.org/observations/422758667",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "莊東穎",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757467/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759058,
+   "url": "https://www.inaturalist.org/observations/422759058",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Oxalis debilis",
+    "rank": "species",
+    "zh": "紅花酢漿草 (紫花酢漿草)",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758116/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758852,
+   "url": "https://www.inaturalist.org/observations/422758852",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Ageratum houstonianum",
+    "rank": "species",
+    "zh": "熊耳草",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757969/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758874,
+   "url": "https://www.inaturalist.org/observations/422758874",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Bidens alba",
+    "rank": "species",
+    "zh": "大花咸豐草",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757987/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758910,
+   "url": "https://www.inaturalist.org/observations/422758910",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Syngonium angustatum",
+    "rank": "species",
+    "zh": "狹葉合果芋",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758006/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  }
+ ],
+ "week": [
+  {
+   "id": 422771110,
+   "url": "https://www.inaturalist.org/observations/422771110",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Triadica sebifera",
+    "rank": "species",
+    "zh": "烏桕",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783867/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422770976,
+   "url": "https://www.inaturalist.org/observations/422770976",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Mikania micrantha",
+    "rank": "species",
+    "zh": "小花蔓澤蘭",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783449/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759788,
+   "url": "https://www.inaturalist.org/observations/422759788",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Stapelia gigantea",
+    "rank": "species",
+    "zh": "大花犀角",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779760300/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759432,
+   "url": "https://www.inaturalist.org/observations/422759432",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Macaranga tanarius",
+    "rank": "species",
+    "zh": "血桐",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779759307/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422759271,
+   "url": "https://www.inaturalist.org/observations/422759271",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Fabaceae",
+    "rank": "family",
+    "zh": "豆科",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758870/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759143,
+   "url": "https://www.inaturalist.org/observations/422759143",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Fabaceae",
+    "rank": "family",
+    "zh": "豆科",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758458/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758842,
+   "url": "https://www.inaturalist.org/observations/422758842",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757935/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758667,
+   "url": "https://www.inaturalist.org/observations/422758667",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "莊東穎",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757467/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422759058,
+   "url": "https://www.inaturalist.org/observations/422759058",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Oxalis debilis",
+    "rank": "species",
+    "zh": "紅花酢漿草 (紫花酢漿草)",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758116/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758852,
+   "url": "https://www.inaturalist.org/observations/422758852",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Ageratum houstonianum",
+    "rank": "species",
+    "zh": "熊耳草",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757969/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758874,
+   "url": "https://www.inaturalist.org/observations/422758874",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Bidens alba",
+    "rank": "species",
+    "zh": "大花咸豐草",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779757987/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758910,
+   "url": "https://www.inaturalist.org/observations/422758910",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Syngonium angustatum",
+    "rank": "species",
+    "zh": "狹葉合果芋",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758006/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758944,
+   "url": "https://www.inaturalist.org/observations/422758944",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758031/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758973,
+   "url": "https://www.inaturalist.org/observations/422758973",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Ficus",
+    "rank": "genus",
+    "zh": "榕屬",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779758046/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758338,
+   "url": "https://www.inaturalist.org/observations/422758338",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756719/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758347,
+   "url": "https://www.inaturalist.org/observations/422758347",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756750/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758109,
+   "url": "https://www.inaturalist.org/observations/422758109",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Caesalpinioideae",
+    "rank": "subfamily",
+    "zh": "蘇木亞科",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756305/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758119,
+   "url": "https://www.inaturalist.org/observations/422758119",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756319/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758128,
+   "url": "https://www.inaturalist.org/observations/422758128",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Macaranga tanarius",
+    "rank": "species",
+    "zh": "血桐",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756338/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758137,
+   "url": "https://www.inaturalist.org/observations/422758137",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Cichorieae",
+    "rank": "tribe",
+    "zh": "菊苣族",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756358/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758144,
+   "url": "https://www.inaturalist.org/observations/422758144",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Fabaceae",
+    "rank": "family",
+    "zh": "豆科",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756376/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422757654,
+   "url": "https://www.inaturalist.org/observations/422757654",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Melia azedarach",
+    "rank": "species",
+    "zh": "苦楝",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779755225/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422757626,
+   "url": "https://www.inaturalist.org/observations/422757626",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Pinus morrisonicola",
+    "rank": "species",
+    "zh": "台灣五葉松",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779755159/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422758149,
+   "url": "https://www.inaturalist.org/observations/422758149",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Bidens alba",
+    "rank": "species",
+    "zh": "大花咸豐草",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756397/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422758155,
+   "url": "https://www.inaturalist.org/observations/422758155",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Magnoliopsida",
+    "rank": "class",
+    "zh": "木蘭綱",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779756530/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422757597,
+   "url": "https://www.inaturalist.org/observations/422757597",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Murraya paniculata",
+    "rank": "species",
+    "zh": "月橘",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779755069/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422757288,
+   "url": "https://www.inaturalist.org/observations/422757288",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Pinus",
+    "rank": "genus",
+    "zh": "松屬",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779754354/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422757158,
+   "url": "https://www.inaturalist.org/observations/422757158",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Acacia confusa",
+    "rank": "species",
+    "zh": "台灣相思",
+    "group": "Plantae"
+   },
+   "observer": "yoxijuun",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779754009/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422757174,
+   "url": "https://www.inaturalist.org/observations/422757174",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Musa",
+    "rank": "genus",
+    "zh": "芭蕉屬",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779754081/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "needs_id"
+  },
+  {
+   "id": 422756925,
+   "url": "https://www.inaturalist.org/observations/422756925",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Lantana camara",
+    "rank": "species",
+    "zh": "馬櫻丹",
+    "group": "Plantae"
+   },
+   "observer": "Liang Xin",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779753178/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  }
+ ],
+ "top": [
+  {
+   "count": 592,
+   "taxon": {
+    "name": "Bidens alba",
+    "rank": "species",
+    "zh": "大花咸豐草",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/1095846"
+  },
+  {
+   "count": 485,
+   "taxon": {
+    "name": "Acacia confusa",
+    "rank": "species",
+    "zh": "台灣相思",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/47444"
+  },
+  {
+   "count": 442,
+   "taxon": {
+    "name": "Broussonetia papyrifera",
+    "rank": "species",
+    "zh": "構樹",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/128032"
+  },
+  {
+   "count": 439,
+   "taxon": {
+    "name": "Ficus microcarpa",
+    "rank": "species",
+    "zh": "細葉榕",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/54982"
+  },
+  {
+   "count": 424,
+   "taxon": {
+    "name": "Ipomoea cairica",
+    "rank": "species",
+    "zh": "槭葉牽牛",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/77494"
+  },
+  {
+   "count": 413,
+   "taxon": {
+    "name": "Alpinia zerumbet",
+    "rank": "species",
+    "zh": "月桃",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/154776"
+  },
+  {
+   "count": 387,
+   "taxon": {
+    "name": "Gorsachius melanolophus",
+    "rank": "species",
+    "zh": "黑冠麻鷺",
+    "group": "Aves"
+   },
+   "url": "https://www.inaturalist.org/taxa/5043"
+  },
+  {
+   "count": 341,
+   "taxon": {
+    "name": "Alocasia odora",
+    "rank": "species",
+    "zh": "海芋",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/362126"
+  },
+  {
+   "count": 319,
+   "taxon": {
+    "name": "Macaranga tanarius",
+    "rank": "species",
+    "zh": "血桐",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/165027"
+  },
+  {
+   "count": 244,
+   "taxon": {
+    "name": "Koelreuteria elegans",
+    "rank": "species",
+    "zh": "斐濟欒樹",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/164356"
+  },
+  {
+   "count": 229,
+   "taxon": {
+    "name": "Murraya paniculata",
+    "rank": "species",
+    "zh": "月橘",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/287316"
+  },
+  {
+   "count": 223,
+   "taxon": {
+    "name": "Megathyrsus maximus",
+    "rank": "species",
+    "zh": "大黍",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/1064938"
+  },
+  {
+   "count": 207,
+   "taxon": {
+    "name": "Morus indica",
+    "rank": "species",
+    "zh": "小葉桑",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/773801"
+  },
+  {
+   "count": 203,
+   "taxon": {
+    "name": "Camphora officinarum",
+    "rank": "species",
+    "zh": "樟樹",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/1591063"
+  },
+  {
+   "count": 187,
+   "taxon": {
+    "name": "Callosciurus erythraeus",
+    "rank": "species",
+    "zh": "赤腹松鼠",
+    "group": "Mammalia"
+   },
+   "url": "https://www.inaturalist.org/taxa/45952"
+  },
+  {
+   "count": 183,
+   "taxon": {
+    "name": "Leucaena leucocephala",
+    "rank": "species",
+    "zh": "銀合歡",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/47447"
+  },
+  {
+   "count": 183,
+   "taxon": {
+    "name": "Oxalis debilis",
+    "rank": "species",
+    "zh": "紅花酢漿草 (紫花酢漿草)",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/61963"
+  },
+  {
+   "count": 156,
+   "taxon": {
+    "name": "Cyanthillium cinereum",
+    "rank": "species",
+    "zh": "一枝香",
+    "group": "Plantae"
+   },
+   "url": "https://www.inaturalist.org/taxa/130374"
+  },
+  {
+   "count": 152,
+   "taxon": {
+    "name": "Copsychus malabaricus",
+    "rank": "species",
+    "zh": "白腰鵲鴝",
+    "group": "Aves"
+   },
+   "url": "https://www.inaturalist.org/taxa/204490"
+  },
+  {
+   "count": 143,
+   "taxon": {
+    "name": "Felis catus",
+    "rank": "species",
+    "zh": "家貓",
+    "group": "Mammalia"
+   },
+   "url": "https://www.inaturalist.org/taxa/118552"
+  }
+ ]
+}

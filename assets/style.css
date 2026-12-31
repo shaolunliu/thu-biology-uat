@@ -565,3 +565,19 @@ body:has(.xmas-music){padding-bottom:64px}
 
 .block-image{margin:1.2rem 0;max-width:640px}.block-image img{width:100%;height:auto;border-radius:6px;display:block}.block-image figcaption{font-size:.95rem;color:var(--muted,#555);margin-top:.4rem}
 .div-tagline{font-weight:700;letter-spacing:.04em;color:var(--green-2);margin:-2px 0 6px;font-size:.95rem}
+/* 東海校園生物觀察（iNaturalist） */
+.inat-home{margin-top:32px}
+.inat-lead{color:var(--muted);margin:10px 0 14px;font-size:1.02rem}
+.inat-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.inat-card a{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-decoration:none;color:var(--ink)}
+.inat-card a:hover,.inat-card a:focus-visible{border-color:var(--green)}
+.inat-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.inat-name{display:flex;flex-direction:column;padding:10px 12px 2px;font-size:1.05rem;line-height:1.4}
+.inat-sci{font-size:.95rem;color:var(--muted)}
+.inat-meta{padding:4px 12px 12px;font-size:.85rem;color:var(--muted);margin-top:auto}
+.inat-stats{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.inat-stats li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.inat-stats strong{display:block;font-size:1.8rem;color:var(--green)}
+.inat-stats span{color:var(--muted)}
+.inat-top td a{display:flex;flex-direction:column;text-decoration:none}
+.inat-top td:first-child,.inat-top td:last-child{white-space:nowrap}

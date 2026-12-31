@@ -37,6 +37,7 @@ PAGES = load("pages")
 PUBS = load("publications")["by_teacher"]
 PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
+INAT = load("inat") if (DATA / "inat.json").exists() else None
 
 
 def npubs(slug):
@@ -654,6 +655,7 @@ def page_index():
 {highlights_html()}
 <section class="wrap news-home"><div class="box-head"><h2>最新消息</h2><a class="more" href="{href('news')}">全部消息</a></div>
 <div class="news-cards">{news_card('announce')}{news_card('course')}{news_card('seminar')}{news_card('feature', 1)}</div></section>
+{inat_home()}
 {gallery_html()}
 <section class="wrap chair-teaser">
   <div><p class="eyebrow">系主任的話</p><h2 class="chair-name">{chair_avatar}{e(chair['name'])} {e(chair['title'])}</h2>
@@ -1071,6 +1073,68 @@ def research_by_faculty():
     return f'<section id="by-faculty"><h2>各實驗室研究與論文</h2>{rows}</section>'
 
 
+# ---------------------------------------------------------------- 東海校園生物觀察（iNaturalist）
+INAT_ITALIC = {"genus", "subgenus", "section", "subsection", "complex", "species", "hybrid", "subspecies", "variety", "form"}
+INAT_PLACE_URL = "https://www.inaturalist.org/observations?place_id=128110&subview=grid"
+
+
+def inat_name(t):
+    sci_name = f"<i>{e(t['name'])}</i>" if t.get("rank") in INAT_ITALIC else e(t["name"])
+    return (f'<strong>{e(t["zh"])}</strong><span class="inat-sci">{sci_name}</span>' if t.get("zh")
+            else f'<strong class="inat-sci-only">{sci_name}</strong>')
+
+
+def inat_card(o):
+    t = o["taxon"]
+    return (f'<li class="inat-card"><a href="{e(safe_url(o["url"]))}" target="_blank" rel="noopener noreferrer">'
+            f'<img src="{e(safe_url(o["photo"]["url"]))}" alt="{e(t.get("zh") or t["name"])}" loading="lazy" referrerpolicy="no-referrer">'
+            f'<span class="inat-name">{inat_name(t)}</span>'
+            f'<span class="inat-meta">{e(fmt_date(o["date"]))}｜{e(o["observer"])} 攝 · {e(o["photo"]["license"])}</span></a></li>')
+
+
+def inat_pick(items, n):
+    """挑不同物種、同一位拍攝者最多兩張，畫面比較多樣"""
+    out, taxa, by = [], set(), {}
+    for o in items:
+        if o["taxon"]["name"] in taxa or by.get(o["observer"], 0) >= 2:
+            continue
+        out.append(o)
+        taxa.add(o["taxon"]["name"])
+        by[o["observer"]] = by.get(o["observer"], 0) + 1
+        if len(out) == n:
+            break
+    return out
+
+
+def inat_home():
+    if not INAT or not INAT.get("recent"):
+        return ""
+    cards = "".join(inat_card(o) for o in inat_pick(INAT["recent"], 6))
+    return (f'<section class="wrap inat-home"><div class="box-head"><h2>東海校園生物觀察</h2>'
+            f'<a class="more" href="{href("campus-nature")}">本週紀錄與物種排行</a></div>'
+            f'<p class="inat-lead">師生在校園拍下的動植物，透過 iNaturalist 記錄，目前累積 {INAT["total"]:,} 筆、{INAT["species"]:,} 種。</p>'
+            f'<ul class="inat-grid">{cards}</ul></section>')
+
+
+def page_campus_nature():
+    d = INAT
+    stats = "".join(f'<li><strong>{v:,}</strong><span>{e(k)}</span></li>' for k, v in [
+        ("筆校園紀錄", d["total"]), ("個物種", d["species"]), ("筆本週紀錄", d["week_total"]), ("個本週物種", d["week_species"])])
+    week = inat_pick(d["week"], 12) or inat_pick(d["recent"], 12)
+    rows = "".join(f'<tr><td>{i}</td><td><a href="{e(safe_url(x["url"]))}" target="_blank" rel="noopener noreferrer">{inat_name(x["taxon"])}</a></td>'
+                   f'<td>{x["count"]:,}</td></tr>' for i, x in enumerate(d["top"], 1))
+    return page_head("東海校園生物觀察", "師生在東海校園拍下的動植物紀錄，資料來自 iNaturalist，每天自動更新。") + f"""
+<div class="wrap content">
+<ul class="inat-stats">{stats}</ul>
+<section id="week"><h2>本週新紀錄</h2><p>{e(fmt_date(d["week_from"]))} 起拍到的紀錄，點照片可到 iNaturalist 看完整資料。</p><ul class="inat-grid">{''.join(inat_card(o) for o in week)}</ul></section>
+<section id="top"><h2>物種排行</h2><p>校園裡被記錄最多次的 {len(d["top"])} 個物種。</p>
+<div class="table-wrap"><table class="data-table inat-top"><thead><tr><th scope="col">名次</th><th scope="col">物種</th><th scope="col">紀錄數</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+<section id="join"><h2>一起記錄</h2><p>用 iNaturalist App 在東海校園拍照上傳，紀錄就會出現在這裡。照片版權屬拍攝者，依各圖標示的授權使用。</p>
+<p>{ext_link(INAT_PLACE_URL, "在 iNaturalist 看全部校園紀錄", "btn")}</p></section>
+<p class="note">資料更新：{e(fmt_date(d["updated"]))}。只收研究級與待鑑定紀錄，物種數以 iNaturalist 統計為準。</p>
+</div>"""
+
+
 def page_research():
     base = page_sections("research")
     return base[:-6] + research_by_faculty() + "</div>" + highlights_html(False)
@@ -1088,6 +1152,8 @@ def all_pages():
         "careers": ("實習與就業", page_sections("careers")),
         "contact": ("聯絡我們", page_contact()),
     }
+    if INAT:
+        pages["campus-nature"] = ("東海校園生物觀察", page_campus_nature())
     for aid, a in ACAD.items():
         pages["academics-" + aid] = (a["title"], page_academic(a))
     for sid, a in SUB.items():

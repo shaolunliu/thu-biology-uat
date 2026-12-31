@@ -80,8 +80,7 @@ def main():
     top = []
     for x in sc["results"]:
         t = x["taxon"]
-        top.append({"count": x["count"], "taxon": taxon(t), "url": f"https://www.inaturalist.org/taxa/{int(t['id'])}",
-                    "photo": photo(t.get("default_photo"), "square")})
+        top.append({"count": x["count"], "taxon": taxon(t), "url": f"https://www.inaturalist.org/taxa/{int(t['id'])}"})
     data = {"place_id": PLACE, "updated": datetime.now(TW).strftime("%Y-%m-%d"), "week_from": d1,
             "total": total, "species": species, "week_total": week_total, "week_species": week_species,
             "recent": recent, "week": week, "top": top}

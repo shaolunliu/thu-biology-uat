@@ -4,6 +4,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 18 * * 0"   # 每週一 02:17（台灣時間）自動更新論文
+    - cron: "47 21 * * *"   # 每天 05:47（台灣時間）更新校園生物觀察
   workflow_dispatch:
 
 # 預設不給任何權限，各工作只拿需要的
@@ -31,7 +32,7 @@ jobs:
 
       # 正式 repo 才更新資料並推回 main；fork（UAT 測試站）只建置、不推送，避免兩邊打架
       - name: Update publications (weekly run only)
-        if: github.repository == 'thu-biology/thu-biology-site' && github.event_name != 'push'
+        if: github.repository == 'thu-biology/thu-biology-site' && (github.event_name == 'workflow_dispatch' || github.event.schedule == '17 18 * * 0')
         run: |
           python3 update_publications.py
           git config user.name "thu-biology-bot"
@@ -56,6 +57,24 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "更新研究計畫資料 [skip ci]"
             git push origin HEAD:main || echo "::warning::研究計畫資料推送失敗，下次建置會再試"
+          fi
+
+      # 東海校園生物觀察：抓 iNaturalist 公開資料；連不上時保留上次的 data/inat.json
+      - name: Update campus observations from iNaturalist
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 -u update_inat.py
+
+      - name: Commit campus observations
+        if: github.repository == 'thu-biology/thu-biology-site'
+        continue-on-error: true
+        run: |
+          git config user.name "thu-biology-bot"
+          git config user.email "biology@thu.edu.tw"
+          git add data/inat.json
+          if ! git diff --cached --quiet; then
+            git commit -m "更新校園生物觀察資料 [skip ci]"
+            git push origin HEAD:main || echo "::warning::校園生物觀察資料推送失敗，下次建置會再試"
           fi
 
       - name: Install pdftoppm
