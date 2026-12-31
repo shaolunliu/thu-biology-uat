@@ -1,0 +1,39 @@
+name: Monthly external link check
+# 每月 1 日檢查系網所有對外連結；有失效就開／更新 issue 通知負責人，全部正常時自動關閉舊 issue。
+# 排程只在正式 repo 跑；UAT fork 只能手動觸發（Actions → 本工作 → Run workflow）。
+# 通知對象：repo 變數 LINKCHECK_ASSIGNEE（GitHub 帳號），沒設時用 shaolunliu。
+on:
+  schedule:
+    - cron: "23 1 1 * *"   # 每月 1 日 09:23（台灣時間）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: linkcheck
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name != 'schedule' || github.repository == 'thu-biology/thu-biology-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Build site
+        run: python3 build.py
+
+      - name: Check external links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LINKCHECK_ASSIGNEE: ${{ vars.LINKCHECK_ASSIGNEE || 'shaolunliu' }}
+        run: python3 -u check_links.py --issue
