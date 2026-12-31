@@ -1,6 +1,6 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex；老師確認過 ORCID 者另以 OpenAlex 依 ORCID 補齊。",
   "counts": {
     "yu-chen-tsai": 7,
