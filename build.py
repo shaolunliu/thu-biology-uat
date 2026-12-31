@@ -1108,13 +1108,32 @@ def inat_pick(items, n, per_observer=2):
     return out
 
 
+def nature_tabs(active):
+    tabs = [("week", "本週新紀錄", href("campus-nature", "week")), ("top", "物種排行", href("campus-nature", "top"))]
+    if ROADKILL:
+        tabs.append(("roadkill", "路殺觀察", href("roadkill")))
+    items = "".join(f'<li><a href="{u}"{" aria-current=page" if k == active else ""}>{e(t)}</a></li>' for k, t, u in tabs)
+    return f'<nav class="nature-tabs" aria-label="校園生物觀察"><ul>{items}</ul></nav>'
+
+
+def rk_card():
+    if not ROADKILL:
+        return ""
+    d = ROADKILL
+    return (f'<aside class="rk-card"><div><h2>路殺觀察</h2><p>校園道路上的野生動物路殺紀錄，'
+            f'<strong>{d["total"]}</strong> 筆、<strong>{d["species"]}</strong> 類、<strong>{len(d["hotspots"])}</strong> 處熱點路段。</p></div>'
+            f'<a class="btn" href="{href("roadkill")}">看路殺地圖</a></aside>')
+
+
 def inat_home():
     if not INAT or not INAT.get("recent"):
         return ""
     cards = "".join(inat_card(o) for o in inat_pick(INAT["recent"], 6))
     return (f'<section class="wrap inat-home"><div class="box-head"><h2>東海校園生物觀察</h2>'
-            f'<a class="more" href="{href("campus-nature")}">本週紀錄與物種排行</a></div>'
+            f'</div>'
             f'<p class="inat-lead">師生在校園拍下的動植物，透過 iNaturalist 記錄，目前累積 {INAT["total"]:,} 筆、{INAT["species"]:,} 種。</p>'
+            f'<p class="inat-cta"><a class="btn" href="{href("campus-nature")}">本週紀錄與物種排行</a>'
+            + (f'<a class="btn btn-ghost" href="{href("roadkill")}">路殺觀察</a>' if ROADKILL else "") + '</p>'
             f'<ul class="inat-grid">{cards}</ul></section>')
 
 
@@ -1127,13 +1146,14 @@ def page_campus_nature():
                    f'<td>{x["count"]:,}</td></tr>' for i, x in enumerate(d["top"], 1))
     return page_head("東海校園生物觀察", "師生在東海校園拍下的動植物紀錄，資料來自 iNaturalist，每天自動更新。") + f"""
 <div class="wrap content">
+{nature_tabs("")}
+{rk_card()}
 <ul class="inat-stats">{stats}</ul>
 <section id="week"><h2>本週新紀錄</h2><p>{e(fmt_date(d["week_from"]))} 起拍到的紀錄，點照片可到 iNaturalist 看完整資料。</p><ul class="inat-grid">{''.join(inat_card(o) for o in week)}</ul></section>
 <section id="top"><h2>物種排行</h2><p>校園裡被記錄最多次的 {len(d["top"])} 個物種。</p>
 <div class="table-wrap"><table class="data-table inat-top"><thead><tr><th scope="col">名次</th><th scope="col">物種</th><th scope="col">紀錄數</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section id="join"><h2>一起記錄</h2><p>用 iNaturalist App 在東海校園拍照上傳，紀錄就會出現在這裡。照片版權屬拍攝者，依各圖標示的授權使用。</p>
-<p>{ext_link(INAT_PLACE_URL, "在 iNaturalist 看全部校園紀錄", "btn")}</p>
-{f'<p>想知道校園道路上的路殺情形，可以看{ext_link("roadkill.html", "東海路殺觀察")}。</p>' if ROADKILL else ""}</section>
+<p>{ext_link(INAT_PLACE_URL, "在 iNaturalist 看全部校園紀錄", "btn")}</p></section>
 <p class="note">資料更新：{e(fmt_date(d["updated"]))}。只收研究級與待鑑定紀錄，物種數以 iNaturalist 統計為準。</p>
 </div>"""
 
@@ -1223,6 +1243,7 @@ def page_roadkill():
                    for r in sorted(d["records"], key=lambda r: r["date"], reverse=True))
     return page_head("東海路殺觀察", f"東海校園與周邊道路的野生動物路殺紀錄，主要資料是台灣動物路死觀察網 {y0}–{y1} 年的公開資料。") + f"""
 <div class="wrap content">
+{nature_tabs("roadkill")}
 <ul class="inat-stats">{stats}</ul>
 <section id="map"><h2>路殺地圖</h2><p>每個符號是一筆紀錄，形狀和顏色代表動物類群；粗圈是紀錄比較集中的熱點路段。</p>{rk_map(d)}</section>
 <section id="hotspots"><h2>熱點路段</h2><p>以約 150 公尺的格子統計，有 2 筆以上紀錄的地點。路名依 OpenStreetMap 查最近的道路。</p><ol class="rk-hot">{hot}</ol></section>
@@ -1232,8 +1253,7 @@ def page_roadkill():
 <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">日期</th><th scope="col">物種</th><th scope="col">位置</th><th scope="col">來源</th></tr></thead><tbody>{recs}</tbody></table></div></details></section>
 <section id="source"><h2>資料來源</h2>
 <p>台灣動物路死觀察網公開資料集（Lin T, The Taiwan Roadkill Observation Network Data Set，CC BY 4.0），目前公開到 {y1} 年，{ext_link(d["dataset_doi"], "資料集頁面")}。另收 {d["inat"]} 筆 iNaturalist 上註明遭車輛撞擊的紀錄。校園範圍依 iNaturalist 的東海大學地點邊界。</p>
-<p>開車、騎車經過校園道路時請放慢速度。看到路殺動物，可以拍照上傳到{ext_link("https://roadkill.tw/", "台灣動物路死觀察網")}。</p>
-<p>{ext_link("campus-nature.html", "看東海校園生物觀察")}</p></section>
+<p>開車、騎車經過校園道路時請放慢速度。看到路殺動物，可以拍照上傳到{ext_link("https://roadkill.tw/", "台灣動物路死觀察網")}。</p></section>
 </div>"""
 
 
