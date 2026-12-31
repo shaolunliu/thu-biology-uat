@@ -1120,7 +1120,7 @@ def rk_card():
     if not ROADKILL:
         return ""
     d = ROADKILL
-    return (f'<aside class="rk-card"><div><h2>路殺觀察</h2><p>校園道路上的野生動物路殺紀錄，'
+    return (f'<aside class="rk-card"><div><h2>路殺觀察</h2><p>東海校園與周邊道路的野生動物路殺紀錄，'
             f'<strong>{d["total"]}</strong> 筆、<strong>{d["species"]}</strong> 類、<strong>{len(d["hotspots"])}</strong> 處熱點路段。</p></div>'
             f'<a class="btn" href="{href("roadkill")}">看路殺地圖</a></aside>')
 
