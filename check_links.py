@@ -55,6 +55,9 @@ class _Links(HTMLParser):
         self.page, self.out = page, out
 
     def handle_starttag(self, tag, attrs):
+        rel = (dict(attrs).get("rel") or "").lower()
+        if tag == "link" and ("preconnect" in rel or "dns-prefetch" in rel):
+            return  # 只是預先連線，不是給人點的連結
         for k, v in attrs:
             if k in ("href", "src") and v and v.startswith(("http://", "https://")):
                 if host_of(v) not in SKIP_HOSTS:
@@ -230,7 +233,12 @@ def main():
     print(md)
     print("JSONOUT" + json.dumps({k: len(v) for k, v in by.items()}))
     if a.issue:
-        notify(md, len(by["broken"]))
+        try:
+            notify(md, len(by["broken"]))
+        except urllib.error.HTTPError as e:
+            if e.code == 410:
+                sys.exit("::error::這個 repo 沒有開啟 Issues，無法發通知（Settings → General → Features → Issues）")
+            raise
 
 
 if __name__ == "__main__":
