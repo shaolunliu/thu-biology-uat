@@ -1419,7 +1419,9 @@ CSP = "; ".join([
 
 
 def head(title, css, pid="index", preview=False):
-    t = SITE["seo"]["home_title"] if pid == "index" else f"{title}｜{SITE['name']}"
+    # 消息可用 seo_title 另訂較短的搜尋標題（頁面內文標題不變）
+    seo_t = next((i.get("seo_title") for i in NEWS["items"] if pid == f"news-{i['id']}"), None)
+    t = SITE["seo"]["home_title"] if pid == "index" else (seo_t or f"{title}｜{SITE['name']}")
     desc = description_for(pid)
     seo = "" if preview else f"""
 <link rel="canonical" href="{e(page_url(pid))}">

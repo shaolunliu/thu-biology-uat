@@ -71,7 +71,7 @@
 
 ## 資料格式
 
-- 消息 `items`：`id`（唯一，用舊站 Sn 或日期如 `20261205-1`）、`category`（announce／course／seminar／feature）、`title`，可選 `date`、`deadline`、`event_date`（皆為 YYYY-MM-DD）、`speaker`、`pinned`、`url`。
+- 消息 `items`：`id`（唯一，用舊站 Sn 或日期如 `20261205-1`）、`category`（announce／course／seminar／feature）、`title`，可選 `date`、`deadline`、`event_date`（皆為 YYYY-MM-DD）、`speaker`、`pinned`、`url`、`seo_title`（標題太長時另訂的搜尋標題，約 30 字內，只影響 <title> 與 og:title）。
   - 有 `body`（段落陣列）時會產生站內頁 `news-<id>.html`；沒有就連到 `url`。新消息請優先寫 `body`，逐步脫離舊站。
   - `deadline` 過期、`event_date` 已過，網頁會自動標示「已截止」「已結束」，不需手動改。
 - 教師：`group` 為 `biomed` 或 `ecology`；`photo` 可填 `assets/img/xxx.jpg`，沒填會顯示姓氏圓章。
