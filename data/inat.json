@@ -4,26 +4,9 @@
  "week_from": "2026-12-25",
  "total": 16996,
  "species": 997,
- "week_total": 447,
- "week_species": 127,
+ "week_total": 441,
+ "week_species": 125,
  "recent": [
-  {
-   "id": 422771110,
-   "url": "https://www.inaturalist.org/observations/422771110",
-   "date": "2026-12-31",
-   "taxon": {
-    "name": "Triadica sebifera",
-    "rank": "species",
-    "zh": "烏桕",
-    "group": "Plantae"
-   },
-   "observer": "yoxijuun",
-   "photo": {
-    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783867/medium.jpg",
-    "license": "CC BY-NC"
-   },
-   "grade": "needs_id"
-  },
   {
    "id": 422770976,
    "url": "https://www.inaturalist.org/observations/422770976",
@@ -39,7 +22,7 @@
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783449/medium.jpg",
     "license": "CC BY-NC"
    },
-   "grade": "needs_id"
+   "grade": "research"
   },
   {
    "id": 422759788,
@@ -686,26 +669,26 @@
     "license": "CC BY-NC"
    },
    "grade": "research"
+  },
+  {
+   "id": 422752761,
+   "url": "https://www.inaturalist.org/observations/422752761",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Chloris barbata",
+    "rank": "species",
+    "zh": "虎尾草",
+    "group": "Plantae"
+   },
+   "observer": "姵",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779745225/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
   }
  ],
  "week": [
-  {
-   "id": 422771110,
-   "url": "https://www.inaturalist.org/observations/422771110",
-   "date": "2026-12-31",
-   "taxon": {
-    "name": "Triadica sebifera",
-    "rank": "species",
-    "zh": "烏桕",
-    "group": "Plantae"
-   },
-   "observer": "yoxijuun",
-   "photo": {
-    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783867/medium.jpg",
-    "license": "CC BY-NC"
-   },
-   "grade": "needs_id"
-  },
   {
    "id": 422770976,
    "url": "https://www.inaturalist.org/observations/422770976",
@@ -721,7 +704,7 @@
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779783449/medium.jpg",
     "license": "CC BY-NC"
    },
-   "grade": "needs_id"
+   "grade": "research"
   },
   {
    "id": 422759788,
@@ -2368,6 +2351,23 @@
    "observer": "姵",
    "photo": {
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779660279/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
+  },
+  {
+   "id": 422711783,
+   "url": "https://www.inaturalist.org/observations/422711783",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Alpinia zerumbet",
+    "rank": "species",
+    "zh": "月桃",
+    "group": "Plantae"
+   },
+   "observer": "姵",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779660143/medium.jpg",
     "license": "CC BY-NC"
    },
    "grade": "research"
