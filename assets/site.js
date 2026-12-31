@@ -4,6 +4,32 @@
   function parse(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
 
   // 截止日：過期自動標示
+  // 過往消息：建置後才過截止日的消息，依瀏覽當天日期移到「過往消息」（最新消息頁）或從首頁卡片拿掉
+  function expired(li) { return li.dataset.dl && parse(li.dataset.dl) < today; }
+  var pastUl = document.querySelector("#past .past-list");
+  document.querySelectorAll("ul[data-current]").forEach(function (ul) {
+    Array.prototype.slice.call(ul.children).forEach(function (li) {
+      if (!expired(li) || !pastUl) return;
+      var meta = li.querySelector(".meta"), tag = document.createElement("span");
+      tag.className = "tag"; tag.textContent = li.dataset.cat || "";
+      if (meta) meta.insertBefore(tag, meta.firstChild);
+      var pin = li.querySelector(".tag-pin"); if (pin) pin.remove();
+      var after = Array.prototype.find.call(pastUl.children, function (x) { return (x.dataset.dl || "") < li.dataset.dl; });
+      pastUl.insertBefore(li, after || null);
+      document.querySelectorAll("#past, .toc-past").forEach(function (x) { x.hidden = false; });
+    });
+    if (!ul.children.length) {
+      var em = document.createElement("li"); em.className = "news-empty";
+      em.textContent = "目前沒有進行中的消息，已截止的消息請見過往消息。"; ul.appendChild(em);
+    }
+  });
+  document.querySelectorAll(".nc-list[data-show]").forEach(function (ul) {
+    var n = +ul.dataset.show, k = 0;
+    Array.prototype.slice.call(ul.children).forEach(function (li) {
+      if (expired(li)) { li.remove(); return; }
+      li.hidden = k++ >= n;
+    });
+  });
   // 課務／實習：依當天日期重新排序（未截止依截止日由近到遠 → 無截止日 → 已截止），置頂優先
   document.querySelectorAll('ul[data-sort="deadline"]').forEach(function (ul) {
     var lis = Array.prototype.slice.call(ul.children), t = today.getTime();

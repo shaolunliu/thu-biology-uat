@@ -13,7 +13,7 @@ import re
 import os
 import figgen
 import shutil
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
@@ -262,7 +262,7 @@ def news_row(item, show_cat=False):
     meta = []
     if show_cat:
         meta.append(f'<span class="tag">{e(CATS[item["category"]]["name"])}</span>')
-    if item.get("pinned"):
+    if item.get("pinned") and not is_past(item):
         meta.append('<span class="tag tag-pin">置頂</span>')
     if item.get("event_date"):
         meta.append(f'<time class="when" datetime="{e(item["event_date"])}" data-event="{e(item["event_date"])}">{fmt_date(item["event_date"])}</time>')
@@ -270,7 +270,8 @@ def news_row(item, show_cat=False):
         meta.append(f'<time class="when" datetime="{e(item["date"])}">{fmt_date(item["date"])}</time>')
     if item.get("deadline"):
         meta.append(f'<span class="deadline" data-deadline="{e(item["deadline"])}">截止 {fmt_date(item["deadline"])}</span>')
-    dl = f' data-dl="{e(item.get("deadline", ""))}" data-date="{e(item.get("date", ""))}"' + (' data-pin="1"' if item.get("pinned") else "")
+    dl = (f' data-dl="{e(item.get("deadline", ""))}" data-date="{e(item.get("date", ""))}" data-cat="{e(CATS[item["category"]]["name"])}"'
+          + (' data-pin="1"' if item.get("pinned") and not is_past(item) else ""))
     speaker = f'<span class="speaker">{e(item["speaker"])}</span>' if item.get("speaker") else ""
     src = img_src("news-" + item["id"], item.get("image_source"))
     if src:
@@ -280,8 +281,20 @@ def news_row(item, show_cat=False):
     return f'<li class="news-row"{dl}><div class="meta">{"".join(meta)}</div><div class="news-title">{speaker}{item_link(item)}</div></li>'
 
 
+# 有截止日的消息過了截止日（台灣時間）就收進「過往消息」：建置時先分好，網頁再依瀏覽當天日期補做（見 site.js）
+TODAY_TW = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+
+
+def is_past(item):
+    return bool(item.get("deadline")) and item["deadline"] < TODAY_TW
+
+
+def past_items():
+    return sorted((i for i in NEWS["items"] if is_past(i)), key=lambda i: i["deadline"], reverse=True)
+
+
 def items_of(cat):
-    its = [i for i in NEWS["items"] if i["category"] == cat]
+    its = [i for i in NEWS["items"] if i["category"] == cat and not is_past(i)]
     if cat == "seminar":
         its.sort(key=lambda i: i.get("event_date", ""), reverse=True)
     if cat == "course":  # 課務／實習：尚未截止的依截止日由近到遠，其次無截止日（新的在前），已截止的放最後
@@ -594,21 +607,22 @@ def page_index():
         for h in SITE["highlights"])
 
     def news_card(cat, n=2):
-        its = items_of(cat)[:n]
+        its = items_of(cat)[:n + 3]  # 多放 3 則備用：瀏覽當天有消息剛截止時，site.js 拿掉它並補上下一則
         if not its:
             return ""
         c = CATS[cat]["name"]
         src = img_src("news-" + its[0]["id"], its[0].get("image_source"))
         top = (f'<img class="nc-img" src="{e(src)}" alt="{e(its[0].get("image_alt", ""))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if src and n == 1 else "")
         rows = ""
-        for it in its:
+        for k, it in enumerate(its):
             when = it.get("event_date") or it.get("date")
             meta = (f'<time class="when" datetime="{e(when)}"{f" data-event={e(when)}" if it.get("event_date") else ""}>{fmt_date(when)}</time>' if when else "")
             if it.get("deadline"):
                 meta += f'<span class="deadline" data-deadline="{e(it["deadline"])}">截止 {fmt_date(it["deadline"])}</span>'
             sp = f'<span class="speaker">{e(it["speaker"])}</span>' if it.get("speaker") else ""
-            rows += f'<li><div class="meta">{meta}</div><h3 class="news-title">{sp}{item_link(it)}</h3></li>'
-        return (f'<article class="news-card nc-{e(cat)}"><p class="nc-cat">{e(c)}</p>{top}<div class="nc-body"><ul class="nc-list">{rows}</ul>'
+            dl = f' data-dl="{e(it["deadline"])}"' if it.get("deadline") else ""
+            rows += f'<li{dl}{" hidden" if k >= n else ""}><div class="meta">{meta}</div><h3 class="news-title">{sp}{item_link(it)}</h3></li>'
+        return (f'<article class="news-card nc-{e(cat)}"><p class="nc-cat">{e(c)}</p>{top}<div class="nc-body"><ul class="nc-list" data-show="{n}">{rows}</ul>'
                 f'<a class="more" href="{href("news", cat)}">更多{e(c)}</a></div></article>')
 
     def stat_band():
@@ -722,10 +736,16 @@ def page_faculty():
 
 
 def page_news():
+    empty = '<li class="news-empty">目前沒有進行中的消息，已截止的消息請見過往消息。</li>'
     secs = "".join(
-        f'<section id="{c["id"]}"><h2>{e(c["name"])}</h2><ul class="news-list"{' data-sort="deadline"' if c["id"] == "course" else ""}>{"".join(news_row(i) for i in items_of(c["id"]))}</ul></section>'
+        f'<section id="{c["id"]}"><h2>{e(c["name"])}</h2><ul class="news-list" data-current{' data-sort="deadline"' if c["id"] == "course" else ""}>'
+        f'{"".join(news_row(i) for i in items_of(c["id"])) or empty}</ul></section>'
         for c in NEWS["categories"])
+    past = past_items()
+    secs += (f'<section id="past"{"" if past else " hidden"}><h2>過往消息</h2><p class="news-note">截止日已過的消息會自動移到這裡，內容頁面都保留。</p>'
+             f'<ul class="news-list past-list">{"".join(news_row(i, show_cat=True) for i in past)}</ul></section>')
     toc = "".join(f'<li><a href="{href("news", c["id"])}">{e(c["name"])}</a></li>' for c in NEWS["categories"])
+    toc += f'<li class="toc-past"{"" if past else " hidden"}><a href="{href("news", "past")}">過往消息</a></li>'
     return page_head("最新消息", "公告、課務實習、專題演講與專題報導。") + f"""
 <div class="wrap content"><ul class="toc">{toc}</ul>{secs}
 </div>"""

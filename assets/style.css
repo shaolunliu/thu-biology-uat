@@ -98,6 +98,8 @@ ul.plain{list-style:none;padding:0;margin:0}
 .deadline,.status{border:1px solid currentColor;border-radius:6px;padding:0 6px;font-size:.8rem}
 .deadline{color:#8a4b00}
 .deadline.closed,.status.past{color:#6b6b6b;text-decoration:line-through}
+.news-empty{padding:12px 0;color:var(--muted)}.news-note{color:var(--muted);margin:0 0 6px}.toc [hidden],section[hidden],.nc-list li[hidden]{display:none}
+#past{border-top:1px solid var(--line);margin-top:32px}
 .status.upcoming{color:var(--green);font-weight:700;text-decoration:none}
 
 /* 兩組 */
