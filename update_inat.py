@@ -74,8 +74,8 @@ def main():
     species = get("observations/species_counts", place_id=PLACE, quality_grade=QG, per_page=1)["total_results"]
     week_total = get("observations", place_id=PLACE, quality_grade=QG, d1=d1, per_page=1)["total_results"]
     week_species = get("observations/species_counts", place_id=PLACE, quality_grade=QG, d1=d1, per_page=1)["total_results"]
-    recent = obs_list(per_page=12)
-    week = obs_list(d1=d1, per_page=30)
+    recent = obs_list(per_page=40)
+    week = obs_list(d1=d1, per_page=100)
     sc = get("observations/species_counts", place_id=PLACE, quality_grade=QG, locale="zh-TW", per_page=20)
     top = []
     for x in sc["results"]:

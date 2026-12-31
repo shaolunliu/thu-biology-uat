@@ -1092,11 +1092,12 @@ def inat_card(o):
             f'<span class="inat-meta">{e(fmt_date(o["date"]))}｜{e(o["observer"])} 攝 · {e(o["photo"]["license"])}</span></a></li>')
 
 
-def inat_pick(items, n):
-    """挑不同物種、同一位拍攝者最多兩張，畫面比較多樣"""
+def inat_pick(items, n, per_observer=2):
+    """挑鑑定到屬以下、不同物種的紀錄，同一位拍攝者有上限，畫面比較多樣"""
     out, taxa, by = [], set(), {}
     for o in items:
-        if o["taxon"]["name"] in taxa or by.get(o["observer"], 0) >= 2:
+        if (o["taxon"].get("rank") not in INAT_ITALIC or o["taxon"]["name"] in taxa
+                or by.get(o["observer"], 0) >= per_observer):
             continue
         out.append(o)
         taxa.add(o["taxon"]["name"])
@@ -1120,7 +1121,7 @@ def page_campus_nature():
     d = INAT
     stats = "".join(f'<li><strong>{v:,}</strong><span>{e(k)}</span></li>' for k, v in [
         ("筆校園紀錄", d["total"]), ("個物種", d["species"]), ("筆本週紀錄", d["week_total"]), ("個本週物種", d["week_species"])])
-    week = inat_pick(d["week"], 12) or inat_pick(d["recent"], 12)
+    week = inat_pick(d["week"], 12, 4) or inat_pick(d["recent"], 12, 4)
     rows = "".join(f'<tr><td>{i}</td><td><a href="{e(safe_url(x["url"]))}" target="_blank" rel="noopener noreferrer">{inat_name(x["taxon"])}</a></td>'
                    f'<td>{x["count"]:,}</td></tr>' for i, x in enumerate(d["top"], 1))
     return page_head("東海校園生物觀察", "師生在東海校園拍下的動植物紀錄，資料來自 iNaturalist，每天自動更新。") + f"""

@@ -575,7 +575,7 @@ body:has(.xmas-music){padding-bottom:64px}
 .inat-name{display:flex;flex-direction:column;padding:10px 12px 2px;font-size:1.05rem;line-height:1.4}
 .inat-sci{font-size:.95rem;color:var(--muted)}
 .inat-meta{padding:4px 12px 12px;font-size:.85rem;color:var(--muted);margin-top:auto}
-.inat-stats{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.inat-stats{list-style:none;padding:0;margin:1.5rem 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .inat-stats li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
 .inat-stats strong{display:block;font-size:1.8rem;color:var(--green)}
 .inat-stats span{color:var(--muted)}
